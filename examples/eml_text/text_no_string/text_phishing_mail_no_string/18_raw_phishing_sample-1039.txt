@@ -1,0 +1,44 @@
+Received: from PH7PR19MB5941.namprd19.prod.outlook.com (::1) by MN0PR19MB6312.namprd19.prod.outlook.com with HTTPS; Wed, 2 Aug 2023 17:30:53 +0000
+Received: from SN7P222CA0002.NAMP222.PROD.OUTLOOK.COM (2603:10b6:806:124::14) by PH7PR19MB5941.namprd19.prod.outlook.com (2603:10b6:510:1d8::13) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6631.45; Wed, 2 Aug 2023 17:30:52 +0000
+Received: from SA1PR22MB4209.namprd22.prod.outlook.com (2603:10b6:806:124:cafe::3a) by SN7P222CA0002.outlook.office365.com (2603:10b6:806:124::14) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6652.19 via Frontend Transport; Wed, 2 Aug 2023 17:30:52 +0000
+Received: from AM6PR05CA0031.eurprd05.prod.outlook.com (2603:10a6:20b:2e::44) by SA1PR22MB4209.namprd22.prod.outlook.com (2603:10b6:806:379::15) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6609.33; Wed, 2 Aug 2023 17:30:48 +0000
+Received: from VI1EUR06FT033.eop-eur06.prod.protection.outlook.com (2603:10a6:20b:2e:cafe::c5) by AM6PR05CA0031.outlook.office365.com (2603:10a6:20b:2e::44) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6631.45 via Frontend Transport; Wed, 2 Aug 2023 17:30:47 +0000
+Authentication-Results: spf=none (sender IP is 117.121.214.50) smtp.mailfrom=central.mercfresh.com; dkim=none (message not signed) header.d=none;dmarc=none action=none header.from=central.mercfresh.com;compauth=fail reason=001
+Received-SPF: None (protection.outlook.com: central.mercfresh.com does not designate permitted sender hosts)
+Received: from mail.srv.world (117.121.214.50) by VI1EUR06FT033.mail.protection.outlook.com (10.13.6.161) with Microsoft SMTP Server id 15.20.6631.45 via Frontend Transport; Wed, 2 Aug 2023 17:30:46 +0000
+Received: from User (_gateway [192.168.0.254]) by mail.srv.world (Postfix) with SMTP id 9929943AE5C; Wed, 2 Aug 2023 23:40:08 +0700 (+07)
+Reply-To: mrwarrenb55@gmail.com
+From: "Mr.Warren Buffett Billionaire investor" <test@central.mercfresh.com>
+Subject: 52Greetings to You my good friend
+Date: Wed, 02 Aug 2023 16:40:17 -0700
+Message-ID: <04f451dd-fe33-4515-95e3-0f5a09c37d57@VI1EUR06FT033.eop-eur06.prod.protection.outlook.com>
+To: [recipient@recipientdomain]
+Return-Path: test@central.mercfresh.com
+
+------------------------------------------------------------------------
+
+Greetings to You my good friend
+
+You have been given a $5 MILLION USD donation fund. Contact us at this email for your claim: mrwarrenb55@gmail.com
+
+I hope this information meet you well as I know you will be curious to know why/how I selected you to receive a cash sum of $5,000,000,00 USD, our information below is 100% legitimate, please see the link below: http://articles.latimes.com/2013/jul/08/business/la-fi-mo-warren-buffett-gates-20130708 My wife and I decided to donate the sum of $5,000,000,00 USD to you as part of our charity project to improve the lot of 10 lucky individuals all over the world from our $12 Billion Usd I and My Wife Mapped out to help people before she died. We prayed and searched over the internet for assistance because I saw your profile on Microsoft email owners list and picked you. Susan, my wife and I have decided to make sure this is put on the internet for the world to see. My wife has cancer and she died at Colchester regional hospital, my wife just didn't die but she was a great person and I miss her so much and this is why I have decided to do one thing I promised her forever. As you could see f rom the webpage above, I
+
+You see after taken care of the needs of our immediate family members, Before she died we decided to donate the remaining of our Billions to other individuals around the world in need, the local fire department, the red cross, Haiti, hospitals in truro where Susan underwent her cancer treatment, and some other organizations in Asia and Europe that fight cancer, alzheimer's and diabetes and the bulk of the funds deposited with our payout bank of this charity donation. We have kept just 40% of the entire sum to ourselves for the remaining days because I am sick and am writing to you from the hospital computer because I don't know when I will die.
+
+To facilitate the payment process of the funds ($5,000,000.00 USD) which have been donated solely to you, you are to send us
+
+your full names.................
+
+your contact address...........
+
+your personal telephone number.........
+
+so that i can forward your payment information to you immediately. I am hoping that you will be able to use the money wisely and judiciously over there in your country. Please, you have to do your part to also alleviate the level of poverty in your region, help as many as you can once you have this money in your personal account because that is the only objective of donating this money to you in the first place.
+
+I like to re-assure you of the legitimacy of this service as we will not be involved in any fraudulent act and will never be. use the money wisely, we only want to feel good by helping people this time of the year, this is the only thing that makes my wife happy too even now that she is not here with me anymore, we have too much to give away as I only have a few months left on earth. I will advise as you as the prospective lucky Person to be calm not to lose this great opportunity which millions of people are trying to entangled but the chances just couldn't come for them because a lot of people are out there to discourage them as they don't know how it works, and have never seen such before.
+
+Thank you for accepting our offer, we are indeed grateful You Can Google my name for more information: Mr Warren Buffett.
+
+God bless you
+
+Mr.Warren Buffett Billionaire investor

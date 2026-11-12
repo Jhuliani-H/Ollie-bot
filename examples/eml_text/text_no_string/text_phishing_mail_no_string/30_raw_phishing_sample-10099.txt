@@ -1,0 +1,52 @@
+Received: from IA1PR10MB7311.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Sun, 5 Jul 2026 21:09:16 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=l5hrC4j9yAZir/CYVeH9Kg+9Ao6bnlwEAv65IrklmT2Hb4EGCK/O8pIvVcaKpKBDOBnI+VC1hfudCrjHnyzfIwRTWv5WKHOPPhHEPxGhMLtSQPkiNOptz44wORoTeSYzS6K0+CIyQ/sVbxr9T/zzzDnJpDBY7rNv8zr73DqQdHR32b/Lr1+mybcYfPEI2EqiwEglRR5tp/4a+wvQNriC2QqvoT7w4daDzq1D7qdMR+YM0KMjkS35Amf7wk7f4AC3JYUXPoJaMXB7fhC3ohFwe0yR5AzAEDwbcCks64CxXbQ5bzzVB6mXCOBHKO59wjVaDBt2y/GmVHx/oto6ZY+MYQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=pZEzdIiPveKtHJDL24dWkncQBd7SwKsWpHn6HS+YWg8=; b=QNDZyn0/+CO4URNpGmCrHs3QyUXcMPxTL1N34nfsb/Io0CzWz32tWdUOhk87Axpo08KgWqBQCtMLVxnVub9xlB85WWsSzScYRLskk1LvTYDGGRgBbMX8GVrW6PSjBGzo7ar3iXv71wfpUhvS3V2cSjcuObuKrJJudqH0UNSuUQzwMujszV1Fp0oUEbtluUQjZGIOfxFSrL3dwId+VLjlNe7+P9MTUmUF5AZ55mr4EKMH+m+8n/7/piz4VJfZ1tkFz+0RPGMcUyXqg/jJdFK1YdUuCy1se1VwR7zJYNxooanDO3Yu2dmKLznSbaUD74LcImV4Gv5IRgYDK0S6R4vxWA==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.167.53) smtp.rcpttodomain=hotmail.com smtp.mailfrom=aqwfrostbornwarriors03.onmicrosoft.com; dmarc=none action=none header.from=aqwfrostbornwarriors03.onmicrosoft.com; dkim=pass (signature was verified) header.d=aqwfrostbornwarriors03-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from DB8PR06CA0065.eurprd06.prod.outlook.com (2603:10a6:10:120::39) by IA1PR10MB7311.namprd10.prod.outlook.com (2603:10b6:208:3fa::20) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.10; Sun, 5 Jul 2026 21:09:13 +0000
+Received: from DB1PEPF000509EE.eurprd03.prod.outlook.com (2603:10a6:10:120:cafe::78) by DB8PR06CA0065.outlook.office365.com (2603:10a6:10:120::39) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.159.19 via Frontend Transport; Sun, 5 Jul 2026 21:09:10 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.167.53) smtp.mailfrom=aqwfrostbornwarriors03.onmicrosoft.com; dkim=pass (signature was verified) header.d=aqwfrostbornwarriors03-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=aqwfrostbornwarriors03.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of aqwfrostbornwarriors03.onmicrosoft.com does not designate 209.85.167.53 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.167.53; helo=mail-lf1-f53.google.com;
+Received: from mail-lf1-f53.google.com (209.85.167.53) by DB1PEPF000509EE.mail.protection.outlook.com (10.167.242.72) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Sun, 5 Jul 2026 21:09:10 +0000
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5aebba706b3so2133934e87.0 for <[recipient@recipientdomain]>; Sun, 05 Jul 2026 14:09:10 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783285750; cv=none; d=google.com; s=arc-20260327; b=WCsjQIUKUH8oOwl7ppDxYk8pLkNiiXPHIpbtQldPJXUOjR7xE2DdtThU7/3XYKASG/ S8xSLAZcO/Kgy5CvaD5QH5XQB2Gkx86ePkWyDmKcxQ2PqbcIEd+jk9AgwENkKqp16GEQ 73hI6jn+emFHb7oFCeVN7KCpW0xLu7UUkvQxBYYpfq1lbIHGIVlmbsBqL+6D6QRS5I3Z ZhHu6XKkmSlV3xgpCYASwa1kbnIbfx/Mdf0kdRi1GQ0LPC2XkOBdbcTHPF+lN4UuJJvO RUqTkuD/mSPBqXKoeZHRRd+RFtgZtp4Pg7mg0ZsAZTxF4Yu5dNZKpn8pgX+KQ4eLEAnG 3fUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=pZEzdIiPveKtHJDL24dWkncQBd7SwKsWpHn6HS+YWg8=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=AXxIa03ZinOy5/C/kDXuMR77G3MRb9/1mOeJVNVXFft6FZvY3IqMJ3nFqT/akf58Qu vd+uvSqkyNvbNFqiTgqW+p+P10lktYHCLRU3JM5kzLbLAADi0GDpIWwf83TWdzMrTCV4 1u/RWfx4LE7noJ8t0lh1UWUgdEAOIOeRdHF6IRqv5v8c5zjCYo/WK4x0mvUUUh294DmW MKWaaWUg42l5VnR6ErIN2m0XUk9yFqy+2WvCTWrdN+WgmOKVhAcYgp74wzXKCimgwppB SWCtHVa92po10ZrjeEqnxK1fMe+vhCp+Sz+8eorekm35XfUfdUcNHe1OxkaQbMzg3yG5 5w2w==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aqwfrostbornwarriors03-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1783285750; x=1783890550; darn=hotmail.com; h=content-type:to:subject:message-id:date:mime-version:from:from:to :cc:subject:date:message-id:reply-to:content-type; bh=pZEzdIiPveKtHJDL24dWkncQBd7SwKsWpHn6HS+YWg8=; b=wJVOYxSiHYkPU/lmnL8HjRDKezNs7+BNsmx5VJ8dntgopcKOR1OvhZmKcyesMhq6Wq xKPnKuiMDTh0OEMje/BfWkHRxS6hAzzY5DAAvOuflAUpz2CylAsGpqp2f+0Zz6QjynzX XVcupONYH9bYt2oE+MCaD7rago8/7eP0JsArjgM/JgHYPOVxvtN5qTagHmwdoJShgLQM QuZN6M33BGE6r9JYZYvuNF0xlNn9zYHoeYeCXo6TM0DmlN1o8x5yHZcNGjEX8LHudxj2 1GxhebLCPaNbkZUacbgF6SuHD2aaKK5p+lw/dAenW5C/cmOpAi+YSsinr93dqYckKB10 Be1g==
+Received: from 1086966055130 named unknown by gmailapi.google.com with HTTPREST; Sun, 5 Jul 2026 14:09:07 -0700
+Received: from 1086966055130 named unknown by gmailapi.google.com with HTTPREST; Sun, 5 Jul 2026 14:09:07 -0700
+From: Wildsino casino rewards <nova.wright@aqwfrostbornwarriors03.onmicrosoft.com>
+Date: Sun, 05 Jul 2026 14:09:07 -0700
+Message-ID: <CADoMF5PiEGaBYc7ygXb8BFCvM0NY02+2PW6Qa_fKLvo6QS8xJg@mail.gmail.com>
+Subject: Exclusive Offer Inside: 300 Free Spins for New Players at Wildsino bonus!
+To: [recipient@recipientdomain]
+Return-Path: nova.wright@aqwfrostbornwarriors03.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+R7HcEu9aX65pDqTSZYnSM2QPGTjJGn42lHv58M4FJGyRVDjoWGIHuj7CAkkqVZMHRLOrzjWfqMzyVGFoIoButzn33tyfqoCyIjGmZPOvidPd0e5NAs17SiRoKqrmmNviV2pPVw1Ejqclioyq7R45HPfxXI47peckYy02hFG899UZTun8u4cKxfu5eNnKTYy0PtLGq7Yk [... 213865 other characters]
+
+100% up to $750 + 200 free spins
+
+[https://woondsplay.com/index.php?search=4&d36871&kiizx=621-205&lm=164627RCTF1563009&sd=5&page=xkNK6zMk4NhA3hx]
+
+Sign Up & Play [https://woondsplay.com/index.php?search=4&d36871&xrchd=621-205&lm=164627GWCL1563009&sd=5&page=cFnBpAN2pP7gnQ3]
+
+Wildsino is just the casino you were looking for! [https://woondsplay.com/index.php?search=4&d36871&rputj=621-205&lm=164627YZQA1563009&sd=5&page=byiWhxCZASmka3T]
+
+You are guaranteed to get the most out of your playing experience every time.
+
+Wildsino offers an unprecedented level of online service: over 2,000 best slots and casino games, 24/7 live chat and impeccable VIP service.
+
+Wildsino supports deposits and withdrawals through the most popular payment systems and currencies.
+
+Wildsino is offering a whopping 100% bonus totaling up to a staggering $750 plus 200 spins.
+
+Does it get better than that? Stay on and see for yourself!
+
+DISCOVER YOUR LUCK [https://woondsplay.com/index.php?search=4&d36871&rglrz=621-205&lm=164627IMLL1563009&sd=5&page=HKGyjkM5OjfBCD7]
+
+[https://woondsplay.com/index.php?search=4&d36871&ocelo=621-205&lm=164627FDRY1563009&sd=5&page=nYrbJ6MxWrUvmGi]
+
+Offer only applies to new players. Gambling is a leisure activity. Whether you or someone you know choose to gamble, it is important to understand that gambling comes with potential risks. Pay attention to signs like an urgent need to keep gambling, growing frequency of gambling, borrowing money for the activity or unhappy feeling because of it. Playing smart and safe is very important, and if you see addiction signs, do not hesitate to ask for help.
+
+[http://woondsplay.com/index.php?search=5&d36871&krohj=621-205&lm=164627NMFS1563009&sd=5&page=wDLD44M8CfGZW2n]

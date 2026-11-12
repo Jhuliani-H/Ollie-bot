@@ -1,0 +1,47 @@
+# Files git must never upload. Note: "#" starts a comment only at the start of
+# a line, so each rule sits on its own line.
+
+# ---- Secrets ------------------------------------------------------------------
+# API keys live in .env. Each teammate copies .env.example to .env and fills in
+# their own keys; .env.example (no secrets) IS uploaded.
+.env
+.env.*
+!.env.example
+
+# ---- Local data that can contain pieces of real emails -------------------------
+# The SQLite database stores reports and evidence excerpts from analyzed emails.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ---- Python environment and caches (everyone creates their own) ---------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# ---- Personal, local-only files -------------------------------------------------
+# frontend/: a small test page kept on the author's PC only. The team's real
+# frontend is a separate app that calls the /v1 API; the server runs fine
+# without this folder (then http://localhost:8000/ redirects to /docs).
+frontend/
+# CLAUDE.md: the author's personal instructions for their AI coding assistant.
+CLAUDE.md
+.claude/settings.local.json
+
+# ---- Editor and operating-system clutter ----------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

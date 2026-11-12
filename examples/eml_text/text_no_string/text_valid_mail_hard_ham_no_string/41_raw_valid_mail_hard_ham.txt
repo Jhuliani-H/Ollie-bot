@@ -1,0 +1,141 @@
+Return-Path: <bounce-lgmac-2534372@sprocket.lockergnome.com>
+Received: from lockergnome.com (sprocket.lockergnome.com [130.94.96.247]) by dogma.slashnull.org (8.11.6/8.11.6) with SMTP id g6AIF0J27858 for <[recipient@recipientdomain]>; Wed, 10 Jul 2002 19:15:01 +0100
+Date: Wed, 10 Jul 2002 10:57:10 -0500
+Subject: [Lockergnome Apple Core] Skip Content
+To: [recipient@recipientdomain]
+From: Lockergnome Apple Core <subscriptions@lockergnome.com>
+List-Unsubscribe: <mailto:leave-lgmac-2534372C@sprocket.lockergnome.com>
+List-Subscribe: <mailto:subscribe-lgmac@sprocket.lockergnome.com>
+List-Owner: <mailto:owner-lgmac@sprocket.lockergnome.com>
+Reply-To: leave-lgmac-2534372C@sprocket.lockergnome.com
+Sender: bounce-lgmac-2534372@sprocket.lockergnome.com
+Message-Id: <LISTMANAGERSQL-2534372-1671039-2002.07.10-10.59.04--qqqqqqqqqq-lg#example.com@sprocket.lockergnome.com>
+
+------------------------------------------------------------------------
+
+[http://www.lockergnome.com/]  [http://www.gnomedex.com/]
+
+07.09.2002 GnomeREPORT
+
+Content Management Is Key: Need a reason your boss should be sending you to Gnomedex? Some of the leading experts on content management solutions (those things we affectionately call blogs) will be sharing the future of blogging and how you can adapt it to both the way you do business and the way you communicate in general. Join Evan Williams and Doc Searls as they share pearls of wisdom on blogging, Linux and other open source applications that are changing our lives. If that's not enough incentive, remind the boss that THE Internet security guru, Steve Gibson, will be sharing his wisdom as well. Register for Gnomedex today [http://www.gnomedex.com]!
+
+I've finally done it! Lockrgnome's Top 50 Mac OS X Tips [http://www.gnometomes.com/tome/cat_macintosh.html] is in publication and available for purchase at GnomeTomes.com. Less than half the tips have appeared in the Apple Core newsletter already, so purchasing them means getting mostly brand new content. This represents the first thing I've written that people might actually pay to read, so if we sell one copy, I'll be ecstatic. And hopefully, any of you who check out the tips will find them useful. I know that figuring out how to do each of the 50 things on the list has improved my personal OS X experience.
+Although this newsletter started out with Chris, Randy, and I writing sections of the newsletter, time constraints have limited the contributions of the other two guys. This does not mean either of them is truly less involved, it just means I'm doing more writing. Both Chris and Randy regularly send me links to cool Mac stuff they find, much of which will ultimately end up in upcoming issues. Since the writing will be primarily mine, I've opted to eliminate the "Review by" links at the bottom of each article. Unless otherwise noted, you can safely assume I wrote it. If you need to send me an e-mail, the E-mail The Editors Link in the sidebar will reach me, as well as putting your message in front of Chris and Randy.
+I've been doing some exploring of AppleScript over the past several months and believe I'm finally confidant enough in writing scripts that I'm going to add a section on scripting to the newsletter. I'm curious to know what your level of experience with scripting is, because I can either start with some really basic stuff, or skip the basics and dive into meatier scripting topics. Either way, I'm open to some AppleScript suggestions [mailto:jake@lockergnome.com?subject=AppleScript].
+See You in August [http://www.gnomedex.com/],
+Jake Ludington
+
+For Mac Outlook users:
+OS X Tips - http://www.gnometomes.com/tome/cat_macintosh.html
+
+GnomeDOWNLOADS
+
+Sherlock Plugins v2.2 [600k] Mac OS 9/OSX FREE
+http://www.searchstandard.com/
+While doing some research for my top 50 tips, I discovered that turning off some of Sherlock's extras, like multi-language indexing, in the preferences will speed things up considerably, particularly for local machine searches. This renewed my interest in finding ways to add-on search capabilities to the bundled sleuth, resulting in my discovery of SearchStandard.com. This bundled collection of search plug-ins makes it possible to look for almost anything using Sherlock. Their Web site won't wow you, but SearchStandard's free plugins most certainly make finding things online, including searches on your favorite Mac sites, that much easier.
+
+GnomeNETWORK
+
+Xnet v1.0.6 [216k] OSX $48
+http://bitcom.ch/products-xnet-e.html
+Dealing with servers that offer mission critical services, like intranet access, e-mail, or Web serving, means dealing with those services failing from time to time. Don't be left in the dark when one of your services go down, let Xnet keep you informed. The unregistered version of the product lets you verify http, ping, smtp, and ftp service availability, with many more service verifications included in the pro version. Xnet runs on your local machine, verifying remote service availability and sending you a message when those services go down. The interface allows for user-defined services, with alert features for both an e-mail account (mine alerts are going to my cell phone) and locally via a sound from your machine.
+
+GnomeTERMINAL
+
+For OS X installs with multiple users, there may come a time when you need to change ownership of a particular file. This is particularly useful in situations where one user created a file, but an entirely different user is the only one who will ever make future decisions relating to that file, like whether to keep it or throw it in the Trash. chown is the Terminal command designed to handle this. From the command line type:
+sudo chown username filename
+You'll of course want to substitute the username of the new owner for username. The name of the file receiving a change of ownership will replace filename.
+
+50 LINUX TIPS: From the mind behind the Penguin Shell come two more eBooks in the GnomeTome series. Whether you are a Linux newbie or command line guru, you'll want these tips as part of your information arsenal. Get your copy [http://www.gnometomes.com/tome/cat_linux.html] of Tony's Top 50 PenguinTWEAKS or Top 50 PenguinCORE tips today!
+
+GnomeFAVORITE
+
+Susan Kare
+http://www.kare.com
+As we move further into the future of Apple's Mac OS evolution, it remains important to understand where things evolved from. Susan Kare designed all the original icons for the Mac OS, way back in 1983. In fact, that smiling Mac that appears as OS X boots is her creation. Check out her collection of UI artwork, from both Windows and Mac operating systems. Also available from Kare.com are Kare designed icon apparel and collections of fonts as designed by Susan.
+
+GnomeTIP
+
+Show Info gives you access to change the application associated with a particular file type, rename files, and reassign permissions. One of the best features of Show Info is it's ability to store "comments" related to a file or application. This can be a great place to store information on recently made changes to a file, information from others who've looked at a file, or in the case of applications, serial numbers and other pertinent data you may need when dealing with tech support.
+
+http://www.lockergnome.com/issues/applecore/20020709.html
+Your subscribed e-mail address is: [[recipient@recipientdomain]] - To unsubscribe or change your delivery address, please visit the subscription management [http://www.lockergnome.com/changesub.html] page. For further information, please refer to the GnomeCREDITS in the sidebar.
+
+LOOK OVER HERE
+
+Download Tip eBooks [http://www.gnometomes.com/]
+
+Latest Windows Daily [http://windowsdaily.lockergnome.com/]
+Latest Digital Media [http://digitalmedia.lockergnome.com/]
+Latest Tech Specialist [http://techspecialist.lockergnome.com/]
+Latest Penguin Shell [http://penguinshell.lockergnome.com/]
+Latest Apple Core [http://applecore.lockergnome.com/]
+Latest Web Weekly [http://webmasterweekly.lockergnome.com/]
+Latest Bits & Bytes [http://updates.lockergnome.com/]
+Latest Audio Show [http://www.gnomeradio.com/]
+
+Low Price Search [http://lockergnome.pricegrabber.com/]
+Our Tech Conference [http://www.gnomedex.com/]
+
+Microsoft Office Tips [http://www.gnometomes.com/tome/000628.html]
+PC Productivity Tips [http://www.gnometomes.com/tome/000627.html]
+Cool Internet Tips [http://www.gnometomes.com/tome/000626.html]
+Windows 2000 Tips [http://www.gnometomes.com/tome/000625.html]
+Windows XP Tips [http://www.gnometomes.com/tome/000623.html]
+Top 50 Fun Sites [http://www.gnometomes.com/tome/001106.html]
+Must-Know Tech Terms [http://www.gnometomes.com/tome/001104.html]
+Top 50 Useful Sites [http://www.gnometomes.com/tome/001105.html]
+Top 75 Tech Sites [http://www.gnometomes.com/tome/001099.html]
+Top 50 PenguinCORE [http://www.gnometomes.com/tome/001629.html]
+Top 50 PenguinTWEAKS [http://www.gnometomes.com/tome/001630.html]
+
+[http://www.gnomedex.com/]
+Tell a Friend About Us! [http://www.lockergnome.com/recommend.html]
+Suggest a Feature [http://www.lockergnome.com/submit.html]
+Advertise With Us [http://www.lockergnome.com/advertise.html]
+High-Tech Job Search [http://www.lockergnome.com/jobs.html]
+Chat With Gnomies [http://www.lockergnome.com/chat.html]
+Watch The Webcams [http://www.lockergnome.com/webcam.html]
+Computer Power User [https://www.sandhills.com/secure/smartcomputing/cpufreetrial.asp?source=cpu235]
+
+Read Past Issues [http://www.lockergnome.com/issues/]
+Download X-Setup [http://www.xteq.com/]
+About Lockergnome [http://www.lockergnome.com/about.html]
+Our Privacy Policy [http://www.lockergnome.com/privacy.html]
+View More Options [http://www.lockergnome.com/options.html]
+Our XML / RSS Feed [http://www.lockergnome.com/lockergnome.xml]
+Syndicate Our Tips [http://www.lockergnome.com/options.html#syndicate]
+Link To Lockergnome [http://www.lockergnome.com/images/lockerlink.gif]
+Get Chris's Book [http://lockergnome.pricegrabber.com/search_getprod.php/isbn=0966103254/]
+
+General Feedback [mailto:feedback@lockergnome.com?subject=Lockergnome Site Feedback]
+E-mail the Editors [mailto:feedback@lockergnome.com?subject=Lockergnome Apple Core Comment]
+
+GNOMESPECIALS
+
+Manage Your Workgroup [http://outlook.4team.biz/?fr=gnome]
+Form Pilot [http://www.colorpilot.com/typewriter.html]
+Say the Time 5.0 [http://www.provenio.ws/saythetime/]
+Boomer - Stream Now [http://www.gfx2swf.com/gnome-special/]
+Create Web/CD catalog [http://www.hyperpublish.com/create_a_catalog_000018.htm]
+Easy Web Editor [http://www.easywebeditor.com/create_web_page_000004.htm]
+Kleptomania [http://www.structurise.com/kleptomania]
+Tag&Rename [http://www.softpointer.com/tr_2.htm]
+Pretty Good Solitaire [http://www.goodsol.com/lockergnome.html]
+Visualize Color Combos [http://www.colorcombo.com]
+FirstStop WebSearch [http://www.Firststopwebsearch.com/lockergnomeoffer.html]
+Ecobuilder [http://www.ecobuilder.com/lockergnome.cfm]
+Book Collector [http://www.collectorz.com/book?from=lockergnome]
+
+Get Listed Here [http://www.lockergnome.com/special.html]
+Question: which group is 250,000+ strong and always looking for stuff to make their personal and professional lives run smoother?
+
+[http://www.lockergnome.com/webcam.html]
+
+CLICK HERE TO ZOOM
+
+LOOK IT UP
+
+BYTE ME NOW
+
+©2002, Lockergnome LLC. ISSN: 1095-3965. All Rights Reserved. Please read our Terms of Service [http://www.lockergnome.com/terms.html]. Our Web site is hosted by DigitalDaze [http://www.digitaldaze.com/?lg]. Domain registered at DNS Central [http://www.dnscentral.com/?lg].

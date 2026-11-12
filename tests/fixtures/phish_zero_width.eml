@@ -1,0 +1,27 @@
+Return-Path: <billing@secure-billing.example>
+Authentication-Results: mx.receiver.example;
+ spf=softfail smtp.mailfrom=secure-billing.example;
+ dkim=none;
+ dmarc=none header.from=secure-billing.example
+From: Billing Team <billing@secure-billing.example>
+To: customer@example.org
+Subject: =?utf-8?q?Your_acc=E2=80=8Bount_is_sus=E2=80=8Bpended?=
+Date: Wed, 4 Nov 2026 08:30:00 +0000
+Message-ID: <zw-12@secure-billing.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Test fixture: zero-width characters. =E2=80=8B is the UTF-8 encoding of
+U+200B ZERO WIDTH SPACE. It is invisible, but it splits words so that
+keyword filters looking for "password" or "payment" don't match.
+
+Dear customer,
+
+Your acc=E2=80=8Bount has been sus=E2=80=8Bpended because of a failed pay=
+=E2=80=8Bment. Up=E2=80=8Bdate your pay=E2=80=8Bment details and confirm =
+your pass=E2=80=8Bword immediately to restore access:
+
+https://secure-billing.example/restore
+
+Billing Team

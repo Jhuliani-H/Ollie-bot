@@ -1,0 +1,34 @@
+Received: from DS0PR10MB6726.namprd10.prod.outlook.com (2603:10b6:8:139::20) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Wed, 8 Jul 2026 13:42:46 +0000
+Received: from BN8PR04CA0063.namprd04.prod.outlook.com (2603:10b6:408:d4::37) by DS0PR10MB6726.namprd10.prod.outlook.com (2603:10b6:8:139::20) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.10; Wed, 8 Jul 2026 13:42:40 +0000
+Received: from BN2PEPF000055DD.namprd21.prod.outlook.com (2603:10b6:408:d4:cafe::49) by BN8PR04CA0063.outlook.office365.com (2603:10b6:408:d4::37) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.202.10 via Frontend Transport; Wed, 8 Jul 2026 13:42:40 +0000
+Authentication-Results: spf=pass (sender IP is 50.31.205.206) smtp.mailfrom=pm-bounces.timetopet.com; dkim=pass (signature was verified) header.d=pm.mtasv.net;dkim=pass (signature was verified) header.d=timetopet.com;dmarc=pass action=none header.from=timetopet.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of pm-bounces.timetopet.com designates 50.31.205.206 as permitted sender) receiver=protection.outlook.com; client-ip=50.31.205.206; helo=mta206-ab1.mtasv.net; pr=C
+Received: from mta206-ab1.mtasv.net (50.31.205.206) by BN2PEPF000055DD.mail.protection.outlook.com (10.167.245.7) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.223.0 via Frontend Transport; Wed, 8 Jul 2026 13:42:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=pm.mtasv.net; s=pm20250806; c=relaxed/relaxed; bh=EAbtE6rPf+xiXE5ulCYaZML3pTD9kSLkSjyCyun2CyQ=; h=from:to:subject:date:mime-version:content-type:sender:cc:date:message-id; t=1783518159; x=1784122959; b=JQXfeOJ+sSvmvH2ewbej3v47JqCVPooj/vYY/t9iC/ORQF0ehBwB1AgEQODKJDquWThZ/luF0 3fekvaZrqweL11Uw79i670u7nm4gD8drawnpO3nTdNZ5oE1YxwZQxWY0mMMHcuE7p1zmvUuAX9s f0ggduMWpV8TZ5vA/oEfnoQnG/uBNoyIglNZ0WyWKfMfx+c+6a414BpAh7xGtV+dGM7HxHKIeiH HPv4zMvKdE4wr8n1OInPxFlVOoEcKpnAREieF6Q/c+k3+pzEk/lpoza1ZjbWYJy+FbMseTWJf52 gPy6ZiYnGNLZKHas+5+MQjtMag1wZ5SQcyfEq/TBHrwg==;
+Received: from ip-172-26-13-213.us-east-2.compute.internal (172.26.13.213) by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.241.228) with ESMTP id e339613a7ad211f19224021feb36948f for <[recipient@recipientdomain]>; Wed, 8 Jul 2026 13:42:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=timetopet.com; s=20160901194359pm; c=relaxed/relaxed; i=reply@timetopet.com; t=1783518159; x=1783690959; h=date:date:from:from:message-id:reply-to:reply-to:sender:subject:subject:to: to:cc:feedback-id:mime-version:content-type; bh=EAbtE6rPf+xiXE5ulCYaZML3pTD9kSLkSjyCyun2CyQ=; b=P1KySV0gyVzcVi+0ihJAwMGo4OPb3zL+9spsFqk7pr2DTvuW/jhlH/m1BkBYsmNjQSPCkXbssLP ttsit5748JBVPT76e8XPzi5CA9yi2Qk7AKSkAbK8jhi1ieEDWUGSZHKbEv/Ns1XccunldQRDzM1tg k3MC+VkUnh9GwGSi3vU=
+From: Meta Mask Institutional Notice <reply@timetopet.com>
+Date: Wed, 08 Jul 2026 13:42:39 +0000
+Subject: Welcome to Meta Mask Institutional Notice
+Reply-To: Meta Mask Institutional Notice <reply+c.thtnkdcReb5J.cl.thtnl2PjytLK.t.cc@timetopet.com>
+To: [recipient@recipientdomain]
+Message-Id: <6b78c6c4bde6cdf11513b4f97bf75fd1@email.timetopet.com>
+Feedback-ID: s2284366-ZW1haWxzLnBvcnRhbC5jbGllbnR3ZWxjb21l:s2284366:a120222:postmark
+Return-Path: pm_bounces@pm-bounces.timetopet.com
+
+------------------------------------------------------------------------
+
+--Feel Free To Reply Above This Line--
+
+[https://track.pstmrk.it/3s/t.co%2F31zh2p2l18/3TIB/kbrBAQ/AQ/447c0979-17dc-4bad-a63f-e3faedcd29ae/1/UY53p3bbZk]
+
+Activate Your Account [https://www.timetopet.com/login/authToken/d5de677cf67f1386afe9138b3a0ed38e04a7179f4c680759051b4c2568d0d84b?target=https%3A%2F%2Fwww.timetopet.com%2Fportal%2Fmeta-mask]
+
+If that doesn't work, copy and paste the following link in your browser:
+https://www.timetopet.com/login/authToken/d5de677cf67f1386afe9138b3a0ed38e04a7179f4c680759051b4c2568d0d84b?target=https%3A%2F%2Fwww.timetopet.com%2Fportal%2Fmeta-mask
+
+If you have any questions, feel free to respond to this email.
+
+Meta Mask Institutional Notice
+
+My Portal [https://www.timetopet.com/portal/meta-mask?eHash=!c.thtnkdcReb5J.cl.thtnl2PjytLK.t.cc!] || Unsubscribe [https://www.timetopet.com/portal/subscribe/settings/thtnkdcReb5J-thtnl2PjytLK]

@@ -1,0 +1,22 @@
+Received: from MW3PR19MB4251.namprd19.prod.outlook.com (::1) by MN0PR19MB6312.namprd19.prod.outlook.com with HTTPS; Thu, 3 Nov 2022 15:16:16 +0000
+Received: from AM5PR1001CA0039.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:206:15::16) by MW3PR19MB4251.namprd19.prod.outlook.com (2603:10b6:303:4a::10) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5791.22; Thu, 3 Nov 2022 15:16:15 +0000
+Received: from AM7EUR06FT021.eop-eur06.prod.protection.outlook.com (2603:10a6:206:15:cafe::64) by AM5PR1001CA0039.outlook.office365.com (2603:10a6:206:15::16) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.5654.28 via Frontend Transport; Thu, 3 Nov 2022 15:16:15 +0000
+Authentication-Results: spf=none (sender IP is 103.167.154.108) smtp.mailfrom=dokhk.com; dkim=fail (no key for signature) header.d=planbesprot.com;dmarc=none action=none header.from=planbesprot.com;compauth=fail reason=001
+Received-SPF: None (protection.outlook.com: dokhk.com does not designate permitted sender hosts)
+Received: from quidemfythe.co.uk (103.167.154.108) by AM7EUR06FT021.mail.protection.outlook.com (10.233.255.227) with Microsoft SMTP Server id 15.20.5791.20 via Frontend Transport; Thu, 3 Nov 2022 15:16:13 +0000
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; s=smtp; d=planbesprot.com; h=Date:To:From:Subject:Reply-To:Content-Type:Mime-Version:Content-Transfer-Encoding:In-Reply-To; i=yudhn@planbesprot.com; bh=nzAK5KpLpLx86Q8j6LOhsuPfrxk=; b=jv0mbuzIVggwp8udJO5+VmfR+JmrJcyYDVthefeRT00/Tte31OjDSXom3tevEQfo22HZSgHdygJK XO8n5i1Hmij+ccSGCIyDcLuHuhurYa/zwMDv0DjYvWEFu3nq5uoVjRetEqFXIqEzQa1e641fKO17 wgOZQ28jbXxBzNxou+4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; q=dns; s=smtp; d=planbesprot.com; b=fdEJYsOwLH0nZ6rkHqziRT21OHToRNiaPXH9zHMRae2H19AGPFCrAE38T5NvOX5qNogh9baoN7Ea hhKL2QDv1qSsxG3bAtcfP58buBzaLXBEyi0MJgqOaLkWVKMOhDZOfz2bFOlGJDvV0PIJCdbGb0bF jyRFE7zTzMlf13GtG1s=;
+Date: Thu, 03 Nov 2022 15:16:12 +0000
+To: [recipient@recipientdomain]
+From: Breville Smart Waffle Pro Department <yudhn@planbesprot.com>
+Subject: Re: Welcome to our Breville Smart Waffle Pro Rewards Team
+Reply-To: newsletter@planbesprot.com
+In-Reply-To: <DM4PR19MB6317A7801126BBD236418D0EB3389@planbesprot.com>
+Message-ID: <b489a767-979f-410f-9e02-d6e188be2c4b@AM7EUR06FT021.eop-eur06.prod.protection.outlook.com>
+Return-Path: bfoyz@dokhk.com
+
+------------------------------------------------------------------------
+
+Final Notice Coming for a Breville Smart Waffle Pro Reward
+[https://t.co/Mn40Dl9ywi]
+[https://t.co/j318YvJA5n]

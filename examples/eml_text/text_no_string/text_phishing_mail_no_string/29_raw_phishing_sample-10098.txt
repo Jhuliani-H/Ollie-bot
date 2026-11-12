@@ -1,0 +1,50 @@
+Received: from SJ0PR10MB7690.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Sun, 5 Jul 2026 22:55:29 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=WXJJXM0ENgJeBKt73B+hHGKA4QbjfQHKI+k9M+SVOZCUQh+t7EFpuHU8M/nqCajy7S7PMw+vEbt7zDMbLUttZORhZW3uLPuk6jmlaZM5kTv2H+Fx+mqyKOThnA6YPQ3C8h9iX33QqYe9T4zGPVOmVzY/wMj+r0R3rRxUX/QIL/ZLnI4kuREnyiKAjT0J4MqAfOdZd20PP5XurwddZ+bCn2i56KD9wTFvcgsIT6soW0eq9gnu8BTf3pT5EyMu2BqomBt7LzEz+JCDTmFX1Ei5oHw0AuFVdLmw9fz6aKu2XBFFs/zjbT1qmCdSPyHPlSoWbfoxIam0HUJ7HynlUs+ZIA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=6RSuqyQdS4ZljNsa9ZRqsGZP0phL8RcuBQwJhvJ626I=; b=otdAcbPtal7WQ6E4+dLAqjZ+0Nvx37YWRyiY3Y+Bxrx6OT7PYOwfDYOo2OB/lfqrySzD6jbacEe0NSs+kTwmNWfTLfHQxzMCi2HXITJO+912gEZD969rUQkVcbOKaK/FbivNl5uaoduScpgckbP3E58vM3IS1k77v6gqaIgFVrxn4kgVg/DfaJRz2nCI/oPDKNiM8PMY6WDHPyvbhC4n2+abWBYFTYwoGnM+p6y1az2oUD02QPYXWTaR8XSQ3WxHtM7Byjj1xeJO2jlj8AIcu3NK2LLvbW4HVxhN4uHCrILw9ZmOaJRE2a0Wenu6PLnWG9pKTWxBy/kOVX+1Qz2VYQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.160.175) smtp.rcpttodomain=hotmail.com smtp.mailfrom=aqwfrostbornwarriors03.onmicrosoft.com; dmarc=none action=none header.from=aqwfrostbornwarriors03.onmicrosoft.com; dkim=pass (signature was verified) header.d=aqwfrostbornwarriors03-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from AS8PR04CA0018.eurprd04.prod.outlook.com (2603:10a6:20b:310::23) by SJ0PR10MB7690.namprd10.prod.outlook.com (2603:10b6:a03:51a::16) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.10; Sun, 5 Jul 2026 22:55:26 +0000
+Received: from AMS0EPF000001A1.eurprd05.prod.outlook.com (2603:10a6:20b:310:cafe::1) by AS8PR04CA0018.outlook.office365.com (2603:10a6:20b:310::23) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.13 via Frontend Transport; Sun, 5 Jul 2026 22:55:25 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.160.175) smtp.mailfrom=aqwfrostbornwarriors03.onmicrosoft.com; dkim=pass (signature was verified) header.d=aqwfrostbornwarriors03-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=aqwfrostbornwarriors03.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of aqwfrostbornwarriors03.onmicrosoft.com does not designate 209.85.160.175 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.160.175; helo=mail-qt1-f175.google.com;
+Received: from mail-qt1-f175.google.com (209.85.160.175) by AMS0EPF000001A1.mail.protection.outlook.com (10.167.16.231) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Sun, 5 Jul 2026 22:55:25 +0000
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-517dc520840so18223731cf.3 for <[recipient@recipientdomain]>; Sun, 05 Jul 2026 15:55:25 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783292124; cv=none; d=google.com; s=arc-20260327; b=QDG60pR43Xn/pFNUXB5ouESwfciTneI7LBTt9fPwnJzqE5hy/7CTT3x8sjyfo5y2nI LHgM/yqiVskU6TVX6KSwWL5QLdNxyriV7/nIeI1q+cZaFk4S3fCaSlUhcw8fcNvfLsle oF8o77hWL5bhKbUqltfo5PDFEqhsBxCktgSalNmfcwwAa0Vm5MBbm5C8Kc/N8wGrp62f u2zSRj4ClcTfQhBM2g1Zfl5CVLz2nBjv+EeXJ2kVFOgKCY6MZBXugmr+RmPyKhLp4jw5 1DsYc8qiBjc0gUZDVve5PHQpmqOgvb405HQ7kQJDr/LhgPAANWRnENsynX76p+hRP1x3 yFGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=6RSuqyQdS4ZljNsa9ZRqsGZP0phL8RcuBQwJhvJ626I=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=iC94LjFMBV6cqdVZgtC3QVPEHmGidnJAdntVt5Kl6WCgOnoWBpVV9IJDOqTaQ9NBXT mpfd9f+p0dqIlkX57AvPDxtWmtNO9xt0Xm3BmlrwFpeUQGWlRBoomMo5qYZsACKUTEI5 DRkphWbPBxI+LlVKVG8zqk8L4XSbuJwUyswwVlmDae2PRMm3QqMaU6HRg+SKPohk+9rx oEAUaEudASBbGpTk4wQZxLKffm0xriqSOSaHbSLXKwASFp7iSEh1Wv8VP4lNJce5IRpb V9GyWlNFgIPz9H1PdCHGqnvv/LS6RvoyQjW5MrFaLi3LEuj75GcnyDeAg8XpYwIFL4pr miog==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aqwfrostbornwarriors03-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1783292124; x=1783896924; darn=hotmail.com; h=content-type:to:subject:message-id:date:mime-version:from:from:to :cc:subject:date:message-id:reply-to:content-type; bh=6RSuqyQdS4ZljNsa9ZRqsGZP0phL8RcuBQwJhvJ626I=; b=z1TPF9TJ4AeBOmz7h05TJ8avbfQa18lLPOdkezeQgHgXUZuBuBSyzPUFEDDh7yQMSk poS5v/GXD4EsdS+qmqpDuXRjixIYjyq/+j0/2P0BB6ABcH6cNSMGsIeT0W1OnMyEhAgw i80LXPwBhBe/DooxMZaWes0RKIYLr9/8pBPKgSjzsLW/vqho2iCsFBFctib3/8hUIa5n 11aeENKVA54M+TZPJBhhlfsFvpTosKItvViz3unmqeWcm1FsyiqefHbdUq0LBbMl2xz5 awFydieLVtKRmYBVuuzmTmAM1m3dsfkfuE7yWYwLagU/2h7oV+J7kZASnhqPLWLzIsMh 6VEw==
+Received: from 1086966055130 named unknown by gmailapi.google.com with HTTPREST; Sun, 5 Jul 2026 15:55:22 -0700
+Received: from 1086966055130 named unknown by gmailapi.google.com with HTTPREST; Sun, 5 Jul 2026 15:55:22 -0700
+From: payment code <bailey.ramirez@aqwfrostbornwarriors03.onmicrosoft.com>
+Date: Sun, 05 Jul 2026 15:55:22 -0700
+Message-ID: <CAJksJy+Htwps9Mk802EeW5HRPkvwkrfDFc1OS8L8CLSnrOjCtg@mail.gmail.com>
+Subject: Payment Code: [Username] Check Your Account for Payout Verification
+To: [recipient@recipientdomain]
+Return-Path: bailey.ramirez@aqwfrostbornwarriors03.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+ib3sDHOtEwKOdyAberuJ2xhOsXZv02uf3DfAjlmj3Drr314VzQ6mN3f9w5GLQW73XWuQbFTavnIYXe5MhZkWVJ3R8RvQ2guA6yGQXwqLHSu3gL8N3Pyq48O9GE8zSbXMCL1yqowSbDp2aQPQPhrs3P6Y1THenBH8yVURpybpZhP51NKN2bB7qU9ZPkzl0DO0zXougKIY [... 213889 other characters]
+
+Congratulations!
+
+Your exclusive Canadian player profile has been successfully credited.
+
+Hello [recipient@recipientdomain],
+Your pending bonus package is ready for activation. We require a quick confirmation to ensure these credentials belong to the correct recipient in Canada.
+
+Available Balance
+
+$1,000.00 CAD
+
++ 100 FREE SPINS (No Deposit)
+Claim Now  [https://hoopsgamezone.com/rd/index.php?search=4&d36882&jesqp=597-205&lm=164627HNBK1563014&sd=5&page=05GtmW6jkfpM8Rk]
+
+User Account: 	[recipient@recipientdomain] 	Verify [https://hoopsgamezone.com/rd/index.php?search=4&d36882&cacys=597-205&lm=164627YOUE1563014&sd=5&page=S9NgyooxR3on6ZQ]
+
+Registered Email: 	rodrigo-f-p@hotmail.com [mailto:[recipient@recipientdomain]] 	Verify [https://hoopsgamezone.com/rd/index.php?search=4&d36882&moajm=597-205&lm=164627FNFW1563014&sd=5&page=JRCcUhRV1GQsZpg]
+
+Target Region: 	Canada (CAD) 	✓ Active
+
+Offer Expiry: 	Within 24 Hours Only
+
+[http://hoopsgamezone.com/rd/index.php?search=5&d36882&wisac=597-205&lm=164627QRUY1563014&sd=5&page=E12s41BPY7jXBHw]

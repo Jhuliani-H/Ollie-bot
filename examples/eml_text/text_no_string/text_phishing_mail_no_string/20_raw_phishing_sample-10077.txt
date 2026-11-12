@@ -1,0 +1,80 @@
+Received: from CH3PR10MB7502.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Mon, 6 Jul 2026 19:27:26 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail; b=N8NTvKs5F+1ycpWeOE+bzuP+4DkIN8jXLyBftP6Yvf6NHQZVqtyvyLzrBg0ykxXnUUhmuBIyxFfHbXuD0I6cnluZn3ZYyZ4F2rYa1YwMzdKm9w5n6llukO3ArE6mIp5y1SE3BXoY4O34ILIqdLS3csCzdeCowIKiiEf1IKxEHT46bfFXuuTdL2bXe5y+trh2NN4dHzDBlcXfAjzsmNC65iR1i/OkQxaFGXxcFFEE3PGbSyFh/dA5WFa5dCvLxZjjml9m7IrTgCnpQSWyRIVw3NL6DSwAK6VZIjLM8NfYYmIrB7K8lHt5x+dRB3/i1UbDy+MmaC2rQj2h0OfuCsAHiQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=MFm96jK7g8jccCznqPlhhBFwE0MzltT7UgfNs2rl+zg=; b=Br4f9uHkm4bJYwXRAkB7OUVbeMAxKBCDLSYGnP56Ckuuu7YPKtIqvFiVti5YlMwSyhH+fjeeAGMsukeE87hbUB7agbypSitXJXYIq+ZHhgjTLkAJnqzOV2MY4ZfN+vIsfMmwvbvWPfUqXJHeA0anQb54FCXB1iF3uhXD29bZ33hRbIZBGWd/l02nhhTU0LuMFnpiptS9LHi+fTmpu1C4+fG5R1j5ZNhPCmmlz3VG34eiS/XJn2rEH7dzL+v45ZycUW0FItqvPKsO7r8C37UHGc5JTS8QVRSV+U8+A+W5zpX8B+rsorYZj3fIuJF5mKWGS2zpAH9kILg73qnK9JGHjw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.218.51) smtp.rcpttodomain=hotmail.com smtp.mailfrom=cloudmatrixtech.onmicrosoft.com; dmarc=none action=none header.from=cloudmatrixtech.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com; arc=fail (19)
+Received: from SJ0PR03CA0085.namprd03.prod.outlook.com (2603:10b6:a03:331::30) by CH3PR10MB7502.namprd10.prod.outlook.com (2603:10b6:610:163::17) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.10; Mon, 6 Jul 2026 19:27:13 +0000
+Received: from SJ1PEPF000023CE.namprd02.prod.outlook.com (2603:10b6:a03:331:cafe::4f) by SJ0PR03CA0085.outlook.office365.com (2603:10b6:a03:331::30) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.159.19 via Frontend Transport; Mon, 6 Jul 2026 19:27:12 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.218.51) smtp.mailfrom=cloudmatrixtech.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com;dmarc=none action=none header.from=cloudmatrixtech.onmicrosoft.com;compauth=fail reason=001
+Received-SPF: Fail (protection.outlook.com: domain of cloudmatrixtech.onmicrosoft.com does not designate 209.85.218.51 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.218.51; helo=mail-ej1-f51.google.com;
+Received: from mail-ej1-f51.google.com (209.85.218.51) by SJ1PEPF000023CE.mail.protection.outlook.com (10.167.244.10) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Mon, 6 Jul 2026 19:27:12 +0000
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c126eb4e003so363256466b.0 for <[recipient@recipientdomain]>; Mon, 06 Jul 2026 12:27:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783366032; cv=none; d=google.com; s=arc-20260327; b=Kpk06WBLAN/d5yBwIR4PqYeMqpD0XKI0PPAJmhvHoMPGhYUL4L8Mu6lNomnDO1chZK gX0kBTY3ExvfmXUn8Jh89jCuPZh2bdDLhrjPYIhEVk0f1C1Hlu2Nb6Rq8Rw+FOMwOy/J hbmaSe3iPKGBt5q9lyPB6cbFFJsu+fcUisRHeyJJWhSzUMreyRFTKMynIS5p2xUmdYMn hbY/AmPmAspNKX+hWuOrNU9zFr0CYv5l1584nPOzyK5iy07q8mtvk16ymQuVbT3z5+q8 bVqxd4YHHE0oTlPAS3kK6snJfUDaisoHoC8asPLSsPAJaZdEEZ3Y0oBcgL465J2yJJxA eqTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:from:dkim-signature:mime-version :feedback-id:cfbl-address :by kmta-mta-blue-0fee2b132fac4fb2d.servers.clovesoftware.com with smtp; 6 apr 2026 06; bh=MFm96jK7g8jccCznqPlhhBFwE0MzltT7UgfNs2rl+zg=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=EWUV42aR95j2ShElAnGAP4+r7FCyYGrwLQKuL3MgHZ9zqi49deyAMkrfq0mrNMSDdY gJBNDBtGeGhaAjerMahzQUSIXTtBBBEJ+ZA9iFoltKXw1jHAznn2148WmtQrg6tIvC64 ABByStcyMAFYP8QwByZDYddsT9zoT7l6xt3a4E9hG1XY6xSP0Gf9jNFOy8Z4/WwgX6QE LaMv75qQ6dBTDC9r0DRKzL4PDnoA+PCuoXe7fYVf4dh5spH/2Tvt8atME1URgmZg9GD5 EAr9SXmSAg6ujq+Bd+7/3dVybKCPfix3pTagUeAkQP1yXVMp6kSbERv5ySXB5LADPQJG 7Yyg==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from 661299424433 named unknown by gmailapi.google.com with HTTPREST; Mon, 6 Jul 2026 12:27:09 -0700
+Received: from 661299424433 named unknown by gmailapi.google.com with HTTPREST; Mon, 6 Jul 2026 12:27:09 -0700
+Received: from unknown (HELO kmta-worker-prod-go-bbc5cd8f8-nks6v) (kmta-send@vmta.klaviyomail.com@10.6.254.211)
+CFBL-Address: fbl@kmta.shared.klaviyomail.com; report=arf
+Feedback-ID: VH9hQY:WGTeYe:29020409052:kl
+DKIM-Signature: a=rsa-sha256; bh=vwsa3/osqHBr6EZOThbQg/ufPaU2X45wBkhOpEp9xto=; c=relaxed/relaxed; d=send.workwithshadow.com; h=Message-ID:List-Unsubscribe:List-Unsubscribe-Post:From:To:CFBL-Address:Feedback-ID:Date:Subject:Subject:From:To:CC:Date:CFBL-Feedback-ID:CFBL-Address; s=mtd1; t=1775458627; v=1; b=K3QdzOzqdIidq9ayn32fYfvyNxfSd2wHx88ZDhpa62RT87oBrOfslohLWeSLGGFVbi2tUYfL DCsFehwH4NuF+bHAR+wJLhOCkl2K2gh6Ynzkua5LtGwHlbpsETnAhHGq0NC63rB69fqhJpRaF5h hp6EZfOojN/oUFaWRwoX1WFA=
+From: Free Spins Alert <austin.campbell@cloudmatrixtech.onmicrosoft.com>
+Date: Mon, 06 Jul 2026 12:27:09 -0700
+Message-ID: <CAAUeg2TNVUaLh7qaBQFq-BrzD4PHDBe2=MAgZioKKB6MVb7e8A@mail.gmail.com>
+Subject: 50 spins. 0 deposit. 47 mins left. That's it.
+To: [recipient@recipientdomain]
+Return-Path: austin.campbell@cloudmatrixtech.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+vu6ABsVDu7EG2l6cP1sojW7zgBDekSI3SrUaZa6eM8P8om0dRvOCUWq0ECcPr7DpsJ4HKcWCtbwD7DVPyGDrivfwBxRtmL4lpPziNlHvYxqIMagU0MiU7TERSjG4XwE4BT0R3jwvIfRJIMBnRJFq3DbkSjwuyac2AztWvZITB4wfNIvZMcix6bqXsNsPe8MELl0uutQe [... 213937 other characters]
+
+⚠ THIS IS YOUR LAST CHANCE ⚠
+
+rodrigo-f-p@hotmail.com [mailto:[recipient@recipientdomain]] · 07-06-2026
+
+🔥
+
+— Final Notice —
+
+50 FREE
+
+SPINS
+
+… are about to be taken back.
+
+No deposit. No card. Just click — before it's gone.
+
+🔥 Offer Expires In
+
+After this, your spins will be reassigned to the next player.
+
+00
+
+HRS
+:
+47
+
+MIN
+:
+12
+
+SEC
+
+If you don't act now, you lose:
+
+✗ 	50 Free Spins — gone forever, no second offer
+
+✗ 	Real winnings — play for free, keep what you win
+
+✗ 	Zero-risk shot — no card, no deposit needed
+
+Set Your Email Here  [https://crickstrike.org/rd/4fpjLT23078UHsX1469upxuaanocl124DKGDRAVTQEEWZBT105755TUGK670754h1]
+
+🔥 CLAIM MY SPINS NOW  [https://crickstrike.org/rd/4DrWWI23078EKnB1469iiceqlxmce124RIGEGCPLYPGLKIG105755LFLK670754p1]
+
+This link expires when the timer hits zero. No extensions, no exceptions.
+
+⭐ 500K+ players 	🔒 SSL Secured 	⚡ Instant Activation
+
+18+ only. Gamble responsibly. Terms & wagering requirements apply.
+Unsubscribe [http://crickstrike.org/rd/5sPNaF23078japo1469viyiecvxjd124AACDFWGYGPDKTTJ105755ACUQ670754P1]

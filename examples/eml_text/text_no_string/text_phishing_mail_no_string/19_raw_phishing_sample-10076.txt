@@ -1,0 +1,78 @@
+Received: from IA3PR10MB8067.namprd10.prod.outlook.com (2603:10b6:208:50a::7) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Mon, 6 Jul 2026 19:39:24 +0000
+Received: from CH2PR16CA0030.namprd16.prod.outlook.com (2603:10b6:610:50::40) by IA3PR10MB8067.namprd10.prod.outlook.com (2603:10b6:208:50a::7) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.8; Mon, 6 Jul 2026 19:39:22 +0000
+Received: from CH3PEPF00000014.namprd21.prod.outlook.com (2603:10b6:610:50:cafe::34) by CH2PR16CA0030.outlook.office365.com (2603:10b6:610:50::40) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.13 via Frontend Transport; Mon, 6 Jul 2026 19:39:22 +0000
+Authentication-Results: spf=pass (sender IP is 74.125.230.128) smtp.mailfrom=plxconsultmedia.com; dkim=pass (signature was verified) header.d=plxconsultmedia.com;dmarc=pass action=none header.from=plxconsultmedia.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of plxconsultmedia.com designates 74.125.230.128 as permitted sender) receiver=protection.outlook.com; client-ip=74.125.230.128; helo=mail-qv2-f0.google.com; pr=C
+Received: from mail-qv2-f0.google.com (74.125.230.128) by CH3PEPF00000014.mail.protection.outlook.com (10.167.244.119) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.223.0 via Frontend Transport; Mon, 6 Jul 2026 19:39:22 +0000
+Received: by mail-qv2-f0.google.com with SMTP id 6a1803df08f44-8f0f56c2dc9so2515216d6.0 for <phishing@pot>; Mon, 06 Jul 2026 12:39:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=plxconsultmedia.com; s=google; t=1783366762; x=1783971562; darn=hotmail.com; h=mime-version:disposition-notification-to:date:message-id:cc:to :subject:from:from:to:cc:subject:date:message-id:reply-to; bh=v96zTgcqcqqbYOPfkb/xOcPqJlnjkVYxOXL5q6rjh/k=; b=YPywFHQZnFtBYd7RQaktZY7ry/tmENSyh3AogpS0ffhwSOz2LjVw8+VoiHQPyosk00 JdLftdPHTbRoZaIsgdws7K+p3Dq8dup5zTWC3YF9FGdDT1fBRYBCi8l1C0n1Ve1+Lv6C lKCYRSk0b/il9aa2mJgyNQvb82kqj+mXK+NFuSdlP8vungsocE5oQj3kOoHBReoRIMv6 BviymrGzePe7IpMhtIzPy4f97bHLN1fsNM56J5iM+z/wcWNnlzfm0l5wpEvMjIWcsuST XEkI/bngvgpC1gQBuf/aIq6B6tSGzcPTcLHF7IEyz4siZSF3Dlhm+Di4Ek8F1+/2gaf/ GFpg==
+Return-Path: dm@plxconsultmedia.com
+Received: from EC2AMAZ-2JSURDA ([2600:1f18:4a14:5e00:8ac7:af07:7f4a:68b8]) by smtp.gmail.com with ESMTPSA id 6a1803df08f44-8f46ea3ff80sm144534956d6.15.2026.07.06.12.39.20 (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128); Mon, 06 Jul 2026 12:39:21 -0700 (PDT)
+From: Со󠄹󠄹іոb󠄹󠄹аѕе T󠄹ea󠄹m <dm@plxconsultmedia.com>
+Subject: [recipient@recipientdomain]r Account Sесurіty Sеttіngs Chаngе. Mail#3466312666
+To: [recipient@recipientdomain]
+Cc: [recipient@recipientdomain]
+Message-ID: <5nNfs9TOg46BDDXOisXyqf5L8@plxconsultmedia.com>
+Date: Mon, 06 Jul 2026 19:39:20 +0000
+Disposition-Notification-To: <wj@plxconsultmedia.com>
+Attachments: Document 8180370142, Attachment 8180370142, E-Statement Mon, July 06, 2026
+
+------------------------------------------------------------------------
+
+с⁠о󠄹󠄹⁠і󠄹󠄹ո⁠󠄹⁠b󠄹󠄹а⁠󠄹⁠ѕ󠄹󠄹⁠е󠄹󠄹
+
+W​e'r​e co​n​fi​r​m​in​g th​at th​e ph​o​ne nu​mb​er o​n y​o​ur a​cco​un​t w​as ​re​c​e​ntly u​p​da​t​ed. I​f t​h​is w​as yo​u, n​o fu​r​th​er ac​tio​n i​s n​ee​de​d.
+
+N​e​w n​u​m​be​r 	+1 (XXX) XXX-XX82
+
+​Da​t​e & ti​m​e 	Mon, July 06, 2026
+
+D​ev​ic​e 	iP​h​on​e 1​6 P​ro
+
+Di​d​n't m​ake th​is ch​an​ge?
+F​or a​ssis​tan​ce, y​ou m​ay re​ac​h u​s ​at +1 (888) 870-7177 [tel:+18888707177].
+
+T​h​is i​s a​n au​to​m​at​e​d m​e​s​sa​ge. Pl​ea​se d​o no​t re​ply to t​hi​s e​m​ail.
+
+Dear Sachin,
+
+I hope this email finds [recipient@recipientdomain] well.
+
+Following on from our last session, [recipient@recipientdomain] can find attached the Worry Management workbook. [recipient@recipientdomain] can refer to pages 11-13 for information about Mindfulness discussed in the session.
+
+I also wanted to check with [recipient@recipientdomain] about alternative times for our next session as I will no longer be available on 10/07 at 13:30 as we agreed. My alternative availabilities are Wednesday 08/07 at 12:00 or 14:00, Thursday 09/07 at 12:00, Friday 10/07 at 15:30, or Monday 13/07 at 12:00 or 15:00. Apologies for needing to reschedule and hope one of these times works for [recipient@recipientdomain].
+
+All the best,
+
+Patricia Smarikova
+
+Psychological Wellbeing Practitioner
+
+CNWL Talking Therapies Hillingdon
+
+Beaufort House
+
+Cricket Field Road
+
+Uxbridge, UB8 1QG
+
+Tel: 01895 206 800
+
+www.plxconsultmedia.com [http://www.plxconsultmedia.com/]
+
+www.instagram.com/hillingdontalkingtherapies/ [https://www.instagram.com/hillingdontalkingtherapies/]
+
+www.facebook.com/HillingdonTT [https://www.facebook.com/HillingdonTT]
+
+Below are emergency crisis numbers if [recipient@recipientdomain] are in a crisis and wish to speak to someone. [recipient@recipientdomain] can also return to [recipient@recipientdomain]r GP for an urgent review of care.
+
+As a Foundation Trust we involve service users, carers, the public, staff and partner organisations in the way that we are run and our future development. If [recipient@recipientdomain] are interested in becoming a member of our Foundation Trust please visit: www.plxconsultmedia.com/get-involved [http://www.plxconsultmedia.com/get-involved]
+Mail:XCu4OmNjSIZmCWljLMG0CsMqhwBb9Ix5Q7URjxgJ8-628e3abcfd0b9e08e517c4033762cb7b
+
+Best regards,
+
+Chris / Support Agent
+
+support@goldenbet.email [mailto:support@goldenbet.email]
+
+www.goldenbet.com [http://www.goldenbet.com/]

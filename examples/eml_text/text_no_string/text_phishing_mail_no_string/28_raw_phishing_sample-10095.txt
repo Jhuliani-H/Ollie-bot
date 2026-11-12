@@ -1,0 +1,70 @@
+Received: from DS7PR10MB7191.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Mon, 6 Jul 2026 01:04:02 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=KqXnEy0KMu273JBE2hHornVRLXLdsFvq/ONTkzXaxvzypXOI/I82fh13Tqn/oxv3RtKqAPkL6nKpI45emOjR0WsvZ/sU9JUosX5hzrrLtoILa1b4ZBxl+MWmxlYaUZJ20XIBpDF6VKdDPDvvHtPGlH28FfROME5ZvPiU5Q4END4kWzGf/6pLlDtM/JNr68lN9PKigF+uX+Fh9z2Mgc9IDEADPjdjfoBhVJVJU8p68bjVQ7ICGWAZZWlzo0ri3pdNSldjbb0MoYihTJ9Cx5HUbgFBuP8yZId05zNmVl7B/Ymer0rsk/NQRmsI7ZoE7epPB9ZQ21LbsEWGIhht5xjctQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=S4xPrvDp+yB7uMXXz7y2enGAorOCWLMpwJ10ENqzgCQ=; b=VLrsbYrw9s+7PQYdjVC7851LLQqyrEEx9C4d2pxEiT6HeoSsvJYsl7JHa8FZ4ZupxvDvk8hEdH0pxluIVntof75nW6vLb7PY04pU6fTiNqJadtU3XAdatzXYz2oYQVJ7MN80QVSphs4HFB0w5mSrP2y6Jrw8OUIFs5BRkIWmPTOV7qM/66OWXTjpSDgYH9pAPtihjuiDEBMgqRrOXt+vpG+KNgZ2b77Uy5aVHrb7ucjlBgRWZXK4DeOPi8LizgwEHKV4XFrGx6xdkbtfHGv2iuilNVvUthBkDp0X5h6dkee/zm9suEqMvapukVjtuxNXyxTIC/XMjf8iFgToJ2ifAQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=none (sender ip is 209.85.128.176) smtp.rcpttodomain=hotmail.com smtp.mailfrom=ezagameroasin03.onmicrosoft.com; dmarc=none action=none header.from=ezagameroasin03.onmicrosoft.com; dkim=pass (signature was verified) header.d=ezagameroasin03-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from BN0PR08CA0002.namprd08.prod.outlook.com (2603:10b6:408:142::18) by DS7PR10MB7191.namprd10.prod.outlook.com (2603:10b6:8:e3::11) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.10; Mon, 6 Jul 2026 01:03:56 +0000
+Received: from BN1PEPF00006003.namprd05.prod.outlook.com (2603:10b6:408:142:cafe::39) by BN0PR08CA0002.outlook.office365.com (2603:10b6:408:142::18) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.13 via Frontend Transport; Mon, 6 Jul 2026 01:03:56 +0000
+Authentication-Results: spf=none (sender IP is 209.85.128.176) smtp.mailfrom=ezagameroasin03.onmicrosoft.com; dkim=pass (signature was verified) header.d=ezagameroasin03-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=ezagameroasin03.onmicrosoft.com;
+Received-SPF: None (protection.outlook.com: ezagameroasin03.onmicrosoft.com does not designate permitted sender hosts)
+Received: from mail-yw1-f176.google.com (209.85.128.176) by BN1PEPF00006003.mail.protection.outlook.com (10.167.243.235) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Mon, 6 Jul 2026 01:03:55 +0000
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-804e46366d7so37036157b3.2 for <[recipient@recipientdomain]>; Sun, 05 Jul 2026 18:03:55 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783299835; cv=none; d=google.com; s=arc-20260327; b=LJxdQ9r0QyMaws4b3/0pyD2K4Fc86nc/8AzKSeRY+oBI15/kqbhQiG0/VRwbrLy1oU v2Ynd/+IU2sBr3vA83dzBnro4IRHV9wH9ILf2VxqEjtA6dywbQ3Q4MYURMe5hNH8rxTl lmhYb1h99hE+e9b7o42kF1DkmtRFEzAsAVu3jVFZsfPGqE2W+7nNUVSYxqw9FaGAtOYx iRwAwuvwjS4Enb9wvbPIBLycGAQDw8hL5ASp+JcEXEZOkBTLES6h1dnimH3vF50sTudl WRVlwJ1frknbpZpbGBrypybS9tliTG5urZqNVxU8FJ1zWZsDhdt1EVET+LkAFno7WQiv oXyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=S4xPrvDp+yB7uMXXz7y2enGAorOCWLMpwJ10ENqzgCQ=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=VbZvkxth7crrXvizn2LxrAUjlQxO9j16mBhoxLL5QP0JPA2ifhZ+ZutxHkYUwgv71L rpDm4LpGxNqdyMHEg23NSM2JTZg8vk0s5AoTJf3pzk44lmrAemccw0nco6QMT+G1TmZX JwiIKLuBjEfJ9dmEpN+EfQ7XKoGzY6AcH0WA194rxQ9GR9ZeZOvlknFrRLQaOS8IXbO1 Y6j/4nDMuku9W0R8FZ3R8OyE2wwB818Uk2BTLxT1hGilVhFwvFOwiy9EZP+eFJ3RxEjJ 0Pt/vhFdJ19wyVBcRaHfEtNS9ACKpsqeqIeeuT3ZPvuPKZPMLuBP98W0Z4Km2QWNKEcv w4HA==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ezagameroasin03-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1783299835; x=1783904635; darn=hotmail.com; h=to:subject:message-id:date:mime-version:from:from:to:cc:subject :date:message-id:reply-to; bh=S4xPrvDp+yB7uMXXz7y2enGAorOCWLMpwJ10ENqzgCQ=; b=glblB3s7RJxY7AbAakJccV97zhjxr/1O64Jf6sVPIdJ/CyiN1Z3wagcWC6Hk5suHCY a85iINhL6ZANUZ2y/uKwEm++DYfCnRs6mhW1a2hps8fvGvek691EgVpS1++52x/1ll2W mfc9BLapk4s2FTbUa3QIHAuonIjWOjm5Hl1mAPEoxezolVRAoE+lWUx/QoxPzh+KfIHd m2qe5P4PQAbKiSizdCWztV3inNbpHInIc0JdYSPRghSSu870Ckf0iWAHX4Fq46tw0VjV W6VnZf/ziP/kjvVRU67IeMWXbYFwwJMDDdMbPvACMpu+caK4kW2v3FCtKwM4SDSW5W1z peSg==
+Received: from 782467050252 named unknown by gmailapi.google.com with HTTPREST; Sun, 5 Jul 2026 18:03:53 -0700
+Received: from 782467050252 named unknown by gmailapi.google.com with HTTPREST; Sun, 5 Jul 2026 18:03:53 -0700
+From: "Bank check phishing"@pot, <>
+Date: Sun, 05 Jul 2026 18:03:53 -0700
+Message-ID: <CAFFTH8uUTCF+_omzUuKfU3FnXFz8k1NxQaKKdWp39nr66j70QQ@mail.gmail.com>
+Subject: Your reward is available
+To: [recipient@recipientdomain]
+Return-Path: ocean.sanchez@ezagameroasin03.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+Bn1XCAARwgP8l7oQaeAhasj9VnCq9L7CxSDO5ML4utnRu8ssNVFrcWlT67X5wuynLDBUtZD88sBJ9GegnnnT7zZSj08uZdxQxVzMe1ZJeAwQHrfgVHUY9dycK36SiXCJzyZ4Gh5irHMTUmDYAD4djxL228niMaBmwhQdW53rFYsremmdRMmkmDk4qQucoJ09nvSOhnTR [... 213889 other characters]
+
+Dive in - 100% up to $750 + 200 FS + 1 Bonus Crab is waiting beneath the surface at Aquaspins. ​​​​​​​​​​​​​​​​
+
+[https://hoopsgamezone.com/rd/index.php?search=4&d36890&sryrq=869-109&lm=37692XQPW1612328&sd=5&page=hPPUO7ULkr35CY2]
+
+🌊 Welcome Pack 🌊
+
+100% UP TO $750
+
++ 200 FS + 1 BONUS CRAB
+
+New Players Only Dive In Now » 100% up to $750 + 200 FS + 1 Bonus Crab  [https://hoopsgamezone.com/rd/index.php?search=4&d36890&uhgdm=869-109&lm=37692UAMC1612328&sd=5&page=ydXq8N3t2LCL0qj]
+
+🍝
+
+12,000+ Games
+
+Slots, jackpots & live tables
+
+🦀
+
+Bonus Crab
+
+Crack open extra rewards
+
+🏆
+
+VIP Levels
+
+Cashback & tournaments
+
+Dive Into A Sea Of Wins
+
+Plunge into more than 12,000 games from the world’s top studios - slots, jackpots, table classics and HD live tables, all under one roof.
+
+Your welcome package rolls out across your first deposits and comes with a Bonus Crab to crack open for extra rewards. Climb the VIP levels and ride the tide of tournaments and challenges.
+
+100% up to $750 + 200 FS + 1 Bonus Crab - your adventure starts now.
+
+See All Promotions »  [https://hoopsgamezone.com/rd/index.php?search=4&d36890&dvlwr=869-109&lm=37692CUQL1612328&sd=5&page=wXyePUzsgW3W6Z9]
+
+Offer only applies to new players. Gambling is a leisure activity. Whether you or someone you know choose to gamble, it is important to understand that gambling comes with potential risks. Pay attention to signs like an urgent need to keep gambling, growing frequency of gambling, borrowing money for the activity or unhappy feeling because of it. Playing smart and safe is very important, and if you see addiction signs, do not hesitate to ask for help.
+
+[http://hoopsgamezone.com/rd/index.php?search=5&d36890&aknmz=869-109&lm=37692JWCK1612328&sd=5&page=UU1UubrurupWyV1]

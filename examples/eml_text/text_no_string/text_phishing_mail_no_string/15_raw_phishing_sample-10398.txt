@@ -1,0 +1,60 @@
+Received: from MN2PR10MB4272.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Sun, 13 Sep 2026 01:51:37 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=CX8c4XRIrXbsKyBybtNCzyUte5GyVheDgKxJ6wVXgNxJoYsCvnwdiH+TSBsE7MTHHCxP/hdCdGjq1VCr3r/q9Y/iE+PHps97T+2eYQawh6hM3moQUhQQDIjRBBA+8pppYA9wgDbKbSqC0a2r6H2lXCoZx9FAm0QYQKGkQ1Xx/KQ2QkqZQG35iljrCvx1QuvGxzZvv0rHFbKC+metJTlHfaGM3zuaAM3wh7zZ0gCuBlVggCKvXjsUhwl3ry3sq7Ci1rWBRUbuP3ux2nAB7IlHnz+TPD0RbtOtUO5UszOuqVWri7LH5rL908QL/t8x//KoLQRwuge3oibnRBDs1HvuaA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=lD8GzCTuHu1/vVNTmTuYVXV7a37Jz0Vd/brPqKVxWvo=; b=l0lXQCqEwqj0TmkFjj34XD35oP01UswAeTKd6vw3YkyYzd3TnNocSSU2M4/RjzlZa9SCA/bVnHPrj8K52jgFYb64mj2oIE9S13PUFz4c7GnbRstWdH7vr41JOTYfxx7ltzTcPSZDNlVLSn7K/jDliTHGDvfwkb9zQhv5X/YmQXOTU/BdkiGE4DDfyK+gK1MWgXFjl+FOUJrO1ZGVhxSEmYH/J/rISK6jabBQFQDu1gtnOsICOAKEI4uzP3P11Mnmco46d+dnltzbz35XhSUSd6nnEA49rSD7b+EaWqMpTlwxoa24iA+KziiFiIVZgdFzDqCVS+9+OkXr+IL9JOJWKQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.217.48) smtp.rcpttodomain=hotmail.com smtp.mailfrom=oiufencecontractorseo02.onmicrosoft.com; dmarc=none action=none header.from=oiufencecontractorseo02.onmicrosoft.com; dkim=pass (signature was verified) header.d=oiufencecontractorseo02-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from SG2P153CA0010.APCP153.PROD.OUTLOOK.COM (2603:1096::20) by MN2PR10MB4272.namprd10.prod.outlook.com (2603:10b6:208:1dc::16) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.428.7; Sun, 13 Sep 2026 01:51:31 +0000
+Received: from SG2PEPF000B66D0.apcprd03.prod.outlook.com (2603:1096::cafe:0:0:3a) by SG2P153CA0010.outlook.office365.com (2603:1096::20) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.451.3 via Frontend Transport; Sun, 13 Sep 2026 01:51:29 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.217.48) smtp.mailfrom=oiufencecontractorseo02.onmicrosoft.com; dkim=pass (signature was verified) header.d=oiufencecontractorseo02-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=oiufencecontractorseo02.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of oiufencecontractorseo02.onmicrosoft.com does not designate 209.85.217.48 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.217.48; helo=mail-vs1-f48.google.com;
+Received: from mail-vs1-f48.google.com (209.85.217.48) by SG2PEPF000B66D0.mail.protection.outlook.com (10.167.240.26) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.428.7 via Frontend Transport; Sun, 13 Sep 2026 01:51:29 +0000
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-78a338fe106so2582244137.0 for <[recipient@recipientdomain]>; Sat, 12 Sep 2026 18:51:29 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1789264289; cv=none; d=google.com; s=arc-20260327; b=Q4BRR8+WZEbziOMNSjvpJ1eBJSiWdPNvNaeTJJF/Yek0khWxCFdL8J/EjgJqkv4nsq F0v7XS0ITMQYgze1I0m1AY+h7BsYipoiDyeiAcko4rJ7Mv5swtaxrK2ADvGT20ms8o/J 6BJQt2i+DNqJgIibfscxBVOv2BvTZSSeJwd8G5BcGtWORSwY1C5BB8lk3elvrx/gtPNx v9drXaPNGspLWWuc/xs9koiCFMmm+x3+W7/T/ewY72kN4yxRZq2b5p5MzcbxjcyX+6LU uFwle4Y6kDfIocJluNVTgAqsMLIkE7qLF/fYM2NUfi//+MTz6toPJxTFUjnlHNlvUSzs I42Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=lD8GzCTuHu1/vVNTmTuYVXV7a37Jz0Vd/brPqKVxWvo=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=EvQMm5YHJFwfvew1mqH22T4kUrC6E0T+dmhMn4OfsG0vo3/4o/IUkfeKkLXFQ6r7Q1 mM9b+i/syaA6n/JrubXYWIAdNaIfm5dh1wMJVnRHakHnFgq57s3Re/nAEEgw091XW3mO 3d6atg12tWsBl+VI+409foYgvxjfDNg5f6cr6Ijc9jWIfdRvlRnVatgeIp0wSF5LfLNo Bf3IzHK42A9eI3XF1V1+SzRqN3AWFUMb9IcVUjqf2ydhWK8QJaSyTEWHm34XThN9qQ5J 4vJ/68oIRND5JGphM/1WQ7FjIPymJ/PLtGHux6HAs9T+Nml3X1L38fDx9r8Rx5ZTRCNc iSqA==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oiufencecontractorseo02-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1789264289; x=1789869089; darn=hotmail.com; h=content-type:to:subject:message-id:date:mime-version:from:from:to :cc:subject:date:message-id:reply-to:content-type; bh=lD8GzCTuHu1/vVNTmTuYVXV7a37Jz0Vd/brPqKVxWvo=; b=psqWy97Q7a2G62vXA1BmKejWyujnLmCpFl1ucX1AEvWxQR6afB2r0NlCdegpvEvSaY C8poL9f/akkzufK1VjZWPxoCOlMPCAx1PV+LxUx7k6EHNeiTooYwemLqQRNEje5uqg8Q D+hFw14qYCIPjBNmkhszTnIj7UwZDVWFv3JKUa/uFbSu7GJPXwA4fC6G+Aok088qu5Iw Kvh3d0rHHnAnf7XnQcqxcf+jrgjykJLzZbYJy3wU2d26oAyfx7jNrLFPGMctND7+VoYD kyi3Gft8UatKq2rmSiUMBy8bFD149Atb/aYGBClFlrB8tpqi8nwkC08ma1JII0TmZ9GY cxqQ==
+Received: from 6843005125 named unknown by gmailapi.google.com with HTTPREST; Sat, 12 Sep 2026 20:24:35 -0500
+Received: from 6843005125 named unknown by gmailapi.google.com with HTTPREST; Sat, 12 Sep 2026 20:24:35 -0500
+From: 12 Masks of Fire <charlie.young@oiufencecontractorseo02.onmicrosoft.com>
+Date: Sat, 12 Sep 2026 20:24:35 -0500
+Message-ID: <CAGonr+pT-D0GN+ibVDNfYLqSY1t22G-FMWRRYGsFjcJoTrT-HA@mail.gmail.com>
+Subject: 12 Masks of Fire: Night Fever Is On
+To: [recipient@recipientdomain]
+Return-Path: charlie.young@oiufencecontractorseo02.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+wHjxmFDfkkUZyo9a3IggbXuHbXocWmzs4pecLU7K2peC07ESDZZB907b6cMX87E5Oq13m7lK1PzIlvdBBwDd2jCKhI5TlazvGkA6jZ6H1qqmNCdHp093934D5kCmxfmtAOe3Y2lEP1kyplkx3LHVACFfS9tB4s5TlCwjNyrOcUCGz9Ax1SHBKlRFT21cg7IBPYzupurm [... 213913 other characters]
+
+🔥 EXCLUSIVE WELCOME OFFER 🔥
+
+12 MASKS OF FIRE
+
+NIGHT FEVER
+
+🎁 100 FREE SPINS INSIDE 🎁
+
+CLAIM YOUR
+
+FREE
+
+SPINS
+
+NO DEPOSIT REQUIRED
+
+Spin the Fire Wheel for Free & Win Real Cash!
+No risk. Pure excitement.
+
+⚡ LIMITED TIME ONLY ⚡
+
+READY TO UNLOCK THE FIRE?
+
+👉 CLAIM FREE SPINS NOW 👈  [https://casinosbonuss.com/4CNAaz60543RjCk1049ifytkksorh205ERYRERIBWTYFWCP164627LHYV2316638X4]
+
+Fast Cashouts • 100% Safe & Secure
+
+🎭 🔥 🎰 🔥 🎭
+
+18+ Only. Gambling can be addictive. Play responsibly.
+Check terms and conditions for bonus wagering requirements.
+
+[http://casinosbonuss.com/5dDXSC60543xCOv1049mmarbcubrk205CMQOWHVLSXGQHDC164627OBGQ2316638F4]

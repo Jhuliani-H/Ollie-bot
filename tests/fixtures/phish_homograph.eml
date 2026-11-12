@@ -1,0 +1,28 @@
+Return-Path: <bounce@xn--pypal-4ve.example>
+Authentication-Results: mx.receiver.example;
+ spf=fail smtp.mailfrom=xn--pypal-4ve.example;
+ dkim=none;
+ dmarc=fail header.from=xn--pypal-4ve.example
+From: PayPal Security <security@xn--pypal-4ve.example>
+Reply-To: <support@account-recovery.example>
+To: customer@example.org
+Subject: Action required: your account has been limited
+Date: Wed, 4 Nov 2026 07:45:00 +0000
+Message-ID: <limit-77@xn--pypal-4ve.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<!--
+  Test fixture: credential phishing with an IDN homograph sender domain.
+  xn--pypal-4ve.example is the punycode form of "pаypal.example", where the
+  second letter is a CYRILLIC "а" (U+0430). It looks exactly like "paypal".
+-->
+<html>
+<body>
+  <p>Dear customer,</p>
+  <p>We noticed unusual sign-in activity on your account. Your account has been limited.</p>
+  <p>Verify your account within 24 hours or it will be permanently closed.</p>
+  <p><a href="http://xn--pypal-4ve.example/signin">https://www.paypal.com/signin</a></p>
+  <p>Thank you,<br>PayPal Security</p>
+</body>
+</html>

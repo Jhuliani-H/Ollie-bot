@@ -1,0 +1,10 @@
+# How git treats line endings, so Windows, macOS and Linux teammates all get
+# the same files.
+
+# Normal text files (code, docs): git picks the right line ending per computer.
+* text=auto
+
+# Email files must stay byte-for-byte identical everywhere. Emails use CRLF
+# line endings by standard, and the parser and tests depend on the exact bytes
+# (MIME boundaries, invisible characters). "-text" tells git never to convert them.
+*.eml -text

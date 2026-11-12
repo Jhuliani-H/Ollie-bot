@@ -1,0 +1,34 @@
+Received: from PH0PR10MB5895.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Wed, 1 Jul 2026 16:28:03 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail; b=sSzMybICX5Z5T2YhhwWmYQdySpoohmhiLtPdlN65oavcoWkTPx1TKRnc8fDXvh2qeNR3k5ecdOezOVL6HLQr6R1T/awTEtM1aNCKLpKYpiOjUByv/tv0GahHZeZpIzl1ukMJBjg1nWFi/+nWQhsYXa6TlkHw6HD+bRm2mAsI1BT6G2XNd/NjOwAej1816H1CyST9NFDyi91nVf21UpSlC55zC1jhXb1J3IMhRCTTcN55jHY6JsONYceAMSgg5ZiWnSxQuHgnXf4YWyEkZkVIMG7wgum2m+L5bU+hPtKOCZMXOkMV9lBLn0C1qyDvHN+Q6bTTlEjyguORnfQ5B9/gRg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=BuPdb7ojdjrxOiBVzdBs9g2moUMbC9fJLhXPJCcx1cU=; b=cCVYimsGhtGaaw3fxO9fkphtQRnPzj1fGPRfgnv4RWvAkh+gFefhUZ6ZvUegHrwSy2O+LkPT+Y524KBJrFCqc04LBPjhRlw2JxuaXTAbX6G3RglS5K9swurjHFAN6ZCgnhNi+gab6ZsK0BrvMkma2BdA9h7mCcOZgs3FhnFaDtbGJDa63Eo0Z9XA7YGhH+uMylyJAI/2lGvsDJimtuwiXmvmxD94Hj7bnjpmNELUX4mbSdcxS1DnpHCVj0/Ets7lxWrJ8HDZrGf5A4z2n75G+1v17IWavqPdWtthadyZvNr0XyqRMpWDsr0hkUk4oQMU/tf0P9g2T/f+8Ky9VJZ0pQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 74.125.224.43) smtp.rcpttodomain=hotmail.com smtp.mailfrom=organisation82.onmicrosoft.com; dmarc=none action=none header.from=organisation82.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com; arc=fail (19)
+Received: from SN7PR04CA0011.namprd04.prod.outlook.com (2603:10b6:806:f2::16) by PH0PR10MB5895.namprd10.prod.outlook.com (2603:10b6:510:14c::22) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.8; Wed, 1 Jul 2026 16:27:59 +0000
+Received: from SA2PEPF00003AE9.namprd02.prod.outlook.com (2603:10b6:806:f2:cafe::95) by SN7PR04CA0011.outlook.office365.com (2603:10b6:806:f2::16) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.9 via Frontend Transport; Wed, 1 Jul 2026 16:27:59 +0000
+Authentication-Results: spf=fail (sender IP is 74.125.224.43) smtp.mailfrom=organisation82.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com;dmarc=none action=none header.from=organisation82.onmicrosoft.com;compauth=fail reason=001
+Received-SPF: Fail (protection.outlook.com: domain of organisation82.onmicrosoft.com does not designate 74.125.224.43 as permitted sender) receiver=protection.outlook.com; client-ip=74.125.224.43; helo=mail-yx1-f43.google.com;
+Received: from mail-yx1-f43.google.com (74.125.224.43) by SA2PEPF00003AE9.mail.protection.outlook.com (10.167.248.9) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Wed, 1 Jul 2026 16:27:59 +0000
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-664d4478a64so976357d50.3 for <[recipient@recipientdomain]>; Wed, 01 Jul 2026 09:27:59 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782923279; cv=none; d=google.com; s=arc-20260327; b=CNLNu/1Hz/oEeedopm25QahKS9tsfkzFLkyXgSXDJErH9epSuLU4XZ+KiMx9NyanB4 VzQ/viQj7d1a7/LETVwtYLk/1BK+SqBNtQgnp+AjUD2okP5FfqOiQn+c/o6qMQg+n1+V gsl9eIsfjQQx5rB9z/VssJsiVvThoVoSr2AUlfVszV+rpBKV9IxzAbn0ty1/KtnFl3Lu iC0Zstd0W+1atHwuGt0LhB7tDlP7egK3ErNJMObigZPUge9nJ2j6ubP6WuWNVCDTn3fw PDDr3bIzpCaiGUmGLndfY5rZ3lqv3jvvcXr9eqoAxpb+Tp9eogbU7qZoRZOc+0ssVIhH Mr4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:from:dkim-signature:mime-version :feedback-id:cfbl-address :by kmta-mta-blue-0fee2b132fac4fb2d.servers.clovesoftware.com with smtp; 6 apr 2026 06; bh=BuPdb7ojdjrxOiBVzdBs9g2moUMbC9fJLhXPJCcx1cU=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=elc90jY03xxsyWgGUGQtCUyID6Fp8fceImp4y5noEy8utiW2Jpzu3SEcc7nRWEPJn2 H/88IS+nL3DRFAmHjw5evLHwvbIxl6o2Jp6KS+1Ui+ReaTm41yFNOatxUNsMrmXkEYUg AMm6QlO7yJaVGMJNPhncpMoLQvcTaiuZP9r+FJzENSeN3jitTxJc1mWPOikT746UYU0m Os9gQDen0KipC10/+sMoEJCR0JvioM/UlGAH26O9i7Peu5s19Ru6vY3NRhofXuY/OeTe 2MWJk4x1fHbDjlYze7W6CqPm4hhQnohia0pK+Q1jQp9Nn8vLOZMia/NY6fIb5XUZvbCZ xuAg==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from 92038394900 named unknown by gmailapi.google.com with HTTPREST; Wed, 1 Jul 2026 12:27:56 -0400
+Received: from 92038394900 named unknown by gmailapi.google.com with HTTPREST; Wed, 1 Jul 2026 12:27:56 -0400
+Received: from unknown (HELO kmta-worker-prod-go-bbc5cd8f8-nks6v) (kmta-send@vmta.klaviyomail.com@10.6.254.211)
+CFBL-Address: fbl@kmta.shared.klaviyomail.com; report=arf
+Feedback-ID: VH9hQY:WGTeYe:29020409052:kl
+DKIM-Signature: a=rsa-sha256; bh=vwsa3/osqHBr6EZOThbQg/ufPaU2X45wBkhOpEp9xto=; c=relaxed/relaxed; d=send.workwithshadow.com; h=Message-ID:List-Unsubscribe:List-Unsubscribe-Post:From:To:CFBL-Address:Feedback-ID:Date:Subject:Subject:From:To:CC:Date:CFBL-Feedback-ID:CFBL-Address; s=mtd1; t=1775458627; v=1; b=K3QdzOzqdIidq9ayn32fYfvyNxfSd2wHx88ZDhpa62RT87oBrOfslohLWeSLGGFVbi2tUYfL DCsFehwH4NuF+bHAR+wJLhOCkl2K2gh6Ynzkua5LtGwHlbpsETnAhHGq0NC63rB69fqhJpRaF5h hp6EZfOojN/oUFaWRwoX1WFA=
+From: Transaction Notification System <rowan.johnson1@organisation82.onmicrosoft.com>
+Date: Wed, 01 Jul 2026 12:27:56 -0400
+Message-ID: <CACr9OciXYZo7f+rT8mUm88uZ2MphC3oQ57V+Jh7bwrOjw2UcLw@mail.gmail.com>
+Subject: Posting Confirmed: Funds added to your balance (Ref: #TXN-07-01-2026)
+To: [recipient@recipientdomain]
+Return-Path: rowan.johnson1@organisation82.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+7bAkVDtMhXyvpNffKycDidOKJkGxNtItqsf2Mfjyx0zXKm9p0qwN06XSN3xt9W2MxImLMKDLJLsv1In8u8Y0oznhkFZAQj3IZaykfiTQE1MVeg6SGQ2k9W4ThnmFh4HysI9rHoN3iGEDFCVvaaVWe0uTN2XUnDOHCDt1tLp9meZbZFhX27q0wq0PXeQwZeeQYBSsiAvh [... 213865 other characters]
+Your transfer B264 has been finalized – Batch #111254
+
+[http://vigit88.com/4RkmoY22650cUjM850fwpfmouqak124QXIIWJXTYLHQVPZ105755LYII632873C1]
+
+[http://vigit88.com/5pQYVx22650CGnD850rbwgsqguvm124FRJEFXTMFJQNTSW105755MUDI632873L1]

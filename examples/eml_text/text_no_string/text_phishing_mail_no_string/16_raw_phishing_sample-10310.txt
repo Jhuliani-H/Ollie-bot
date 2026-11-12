@@ -1,0 +1,52 @@
+Received: from CY8PR10MB7339.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Mon, 29 Jun 2026 00:36:41 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=w60ptwfq9InMTsAzd3V4cMNLjIiPgdQyJ/dY7vovu91wnYNYNZlobEpVHqQhzJ9TpvPW4J4ppcdCA1IaO4XfgisSNCNCoNlD3LCGUhamAOXDKFqDH/FjbxLRMcIp9ErSkJsmHSYSUw58mG9uSWdUwasAEwwqhS+SViov9EKHtZyKQQWh6jxhuh1dtzYGRJEnWtZJ+F+Jcp7sMvqPi+sNe06PV8tA5TfvzLH56q0Xcz8bziFmZQBAS8LZw+RH6F7Pc9L5Y+AGI6S5szVj21s1rZ0/LRrdwIr121WNlaep7MuUQ82xsL/Dcuy7LR5Q1C+hgpgsCMErzNQooXScxV+pHA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=Pska+XTFrC+w/wRKbPwL3cTnWKXovUIe0dQJekv64qs=; b=IdGqI6Nt1LjxD8trD6p/hC4j1fQh20yfPS1eAQomCY/gnkVB2xXFBuM1qlApFkahfhsOQ9xtaOdmK9uRHigvtOspLTDo80LYZYzFUdLHu1yQNEvZpFGS34aO4xC7CIX0omZrzuUJ2Zv4z2LuO4aLEUXUV3VDMxsplvj8OOHY/UaxS6OfydbfPO5UlOc0tpyGZ2qAUeWg5vACwGNZkvw1KH9N4TV4N6+IYJTeuAkt2ZVHomnqzKYWmeYBxFHqOlPpP0VsD1beyY5/zcj6k94RL/5dtuHTVwB8nJJUGUwBdnAjwiFD9ZWxUcxA05OmC61wXDLkHFiTFx7ZZvh3YO7keg==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.167.53) smtp.rcpttodomain=hotmail.com smtp.mailfrom=iopflashfortunepro04.onmicrosoft.com; dmarc=none action=none header.from=iopflashfortunepro04.onmicrosoft.com; dkim=pass (signature was verified) header.d=iopflashfortunepro04-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from DUZPR01CA0030.eurprd01.prod.exchangelabs.com (2603:10a6:10:46b::19) by CY8PR10MB7339.namprd10.prod.outlook.com (2603:10b6:930:7a::7) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.159.19; Mon, 29 Jun 2026 00:36:36 +0000
+Received: from DU2PEPF00028D07.eurprd03.prod.outlook.com (2603:10a6:10:46b:cafe::a2) by DUZPR01CA0030.outlook.office365.com (2603:10a6:10:46b::19) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.159.19 via Frontend Transport; Mon, 29 Jun 2026 00:36:35 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.167.53) smtp.mailfrom=iopflashfortunepro04.onmicrosoft.com; dkim=pass (signature was verified) header.d=iopflashfortunepro04-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=iopflashfortunepro04.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of iopflashfortunepro04.onmicrosoft.com does not designate 209.85.167.53 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.167.53; helo=mail-lf1-f53.google.com;
+Received: from mail-lf1-f53.google.com (209.85.167.53) by DU2PEPF00028D07.mail.protection.outlook.com (10.167.242.167) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Mon, 29 Jun 2026 00:36:35 +0000
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5aeab3465b9so1425772e87.3 for <[recipient@recipientdomain]>; Sun, 28 Jun 2026 17:36:35 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782693395; cv=none; d=google.com; s=arc-20260327; b=TR484oH5kYXdnTXmTO80WItN0OPgq/U3ENZq/bzuCWyxK2vWIrt6ZQQjr1DjKct8h9 Lf9YLoZZ+p52iSvHYRtbItR/EmhvNhNPoqjs+43GBOKA6QDavch8zR95OBgpLb2IgCtI T+xdUSrzCf1ydCQDXOaZ8Gn65Xg4vPJyk1K+cUCodlnr+ZpkOFgS/JJweYt4Z0wyDa6y pwlNJtrCA9XSnww5+xv9DgEY+vIlrfj+2MHLxpqn7QxehhUGirPDZwcltg8rjNtq81+W SguVJa8tJDxRbYDd3zAGfT65pipfaMUP4DNLB18ZUl/BfaHtThXkmKjzibWI6Jl567R0 Poyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=Pska+XTFrC+w/wRKbPwL3cTnWKXovUIe0dQJekv64qs=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=NFbsOnENyUlRX+zyt90wydTpDUsoNNJ2lvLp8hrAQ4WpOHeKR968eOmVEs4aDMecoi JHNh03HpojTNFkXQ6dKTbYB7ociQNPT+C8M1JdXnBT80ISCyOstY5kJnBxDBdhoCVt5/ 9gDw5QdVJAq0Kj+gs5mCwWzz4rRBE2AYkVpJ1HHdE5Un4ctr/+vikqmlwLgp24hunAHi 0/Tz69c59tQ5aTG97IXru19Lqv55NsbIfqFr50sKj0j1XgXd3Hw/4katERGiNQ1rv4tw 608uDPBCpVTgOJPnd6rJ0PgVYj+3iWxAFZEuWCi2kjXXLqAuPbp5D8/tVmXcJ7ufEwov fulQ==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iopflashfortunepro04-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1782693395; x=1783298195; darn=hotmail.com; h=to:subject:message-id:date:mime-version:from:from:to:cc:subject :date:message-id:reply-to; bh=Pska+XTFrC+w/wRKbPwL3cTnWKXovUIe0dQJekv64qs=; b=EabGx/VyyeSYe7p8dUTmRKAe5NSPCnUohOLCicSDLNEEUlT2EMF2o8R/esBsbbDyvO luBNSK4IsYlkNzo+OxDW3eSJNHonQU9Zj8W3FNkXhc8c43tt8lgdATq5iU8SI9YnxWTq 8HVGJihp6z8H0kidmLBRi984vBysGxPW1RX3aONidGeZw7W0eGOLODb9lbOLD+7CiEqn B+Y1PupsB0Utj4JQvDACZnZcBgnA9RTSgrqch18jm/9zugEEeZPUWHiMh0iRDDTMRpFP YfTzVF4GDWbtS62fez9bhqD/qlIgtYSGiUsopz+JdsrQvWe3bqS/AFWjSaIzT0jgm83e xqMg==
+Received: from 13979734494 named unknown by gmailapi.google.com with HTTPREST; Sun, 28 Jun 2026 17:36:33 -0700
+Received: from 13979734494 named unknown by gmailapi.google.com with HTTPREST; Sun, 28 Jun 2026 17:36:33 -0700
+From: Casino rewards <sam.campbell@iopflashfortunepro04.onmicrosoft.com>
+Date: Sun, 28 Jun 2026 17:36:33 -0700
+Message-ID: <CACHnh5haChohN4a-kpzcy4OrNi5zVH7VfSJ3WmegC7CwpEk-eg@mail.gmail.com>
+Subject: Claim Your Free 200 FREE SPINS Welcome Bonus!
+To: [recipient@recipientdomain]
+Return-Path: sam.campbell@iopflashfortunepro04.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+awOGcFhpLT1iTCEUhNmNi2fepRepSzqcxTLC2IJbeDq4ZYNUaGFAj2Qiad6GqvGd7Mxv1sLj1ElQkLevtOHeYmKBL7ZZIt4llP5vQ7gxUIR74O1z8ON9sx57p2M6iYgfv08pFGlNdEz7lSloG6zVnuuOZTf6opjVHlGdanjGI6yKDAdYpBsh1Wq8oKSrb7IVm3ztcT9M [... 213889 other characters]
+
+welcome pack $7,500 B0NUS + 250 FS
+
+[https://woondsplay.com/index.php?search=4&d35117&orzst=870-205&lm=164627AETD1598803&sd=5&page=4txvy0mzLbOzPlC]
+
+TAKE IT NOW [https://woondsplay.com/index.php?search=4&d35117&mueds=870-205&lm=164627BZOH1598803&sd=5&page=pKL2LiXynmtAJOO]
+
+Experience the Energy of ReelsOn! [https://woondsplay.com/index.php?search=4&d35117&fpioc=870-205&lm=164627LHLM1598803&sd=5&page=AaSQmditbysp3zm]
+
+If you're searching for excitement and rewarding moments, ReelsOn delivers from the very first click.
+
+Dive into a world of engaging features and diverse experiences designed to keep things fresh.
+
+Ongoing updates and new opportunities make every session feel unique.
+
+Unlock up to $7,500 + 250 FS and get your journey underway!
+
+Start today and discover everything ReelsOn has in store!
+
+DISCOVER YOUR LUCK [https://woondsplay.com/index.php?search=4&d35117&goxeo=870-205&lm=164627AAIN1598803&sd=5&page=jk0HJQxJ4bKsPaN]
+
+[https://woondsplay.com/index.php?search=4&d35117&iizfu=870-205&lm=164627ZGON1598803&sd=5&page=XnzJPnLSCQsV0iG]
+
+Offer only applies to new players. Gambling is a leisure activity. Whether you or someone you know choose to gamble, it is important to understand that gambling comes with potential risks. Pay attention to signs like an urgent need to keep gambling, growing frequency of gambling, borrowing money for the activity or unhappy feeling because of it. Playing smart and safe is very important, and if you see addiction signs, do not hesitate to ask for help.
+
+[http://woondsplay.com/rd/index.php?search=5&d35117&tmeoi=870-205&lm=164627ODPB1598803&sd=5&page=EYq8hIbK70Q56OP]

@@ -1,0 +1,23 @@
+Received: from BLAPR10MB4867.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Mon, 6 Jul 2026 15:11:11 +0000
+Received: from PH7P221CA0024.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:32a::31) by BLAPR10MB4867.namprd10.prod.outlook.com (2603:10b6:208:321::20) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.13; Mon, 6 Jul 2026 15:11:10 +0000
+Received: from SN1PEPF000397B5.namprd05.prod.outlook.com (2603:10b6:510:32a:cafe::a9) by PH7P221CA0024.outlook.office365.com (2603:10b6:510:32a::31) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.13 via Frontend Transport; Mon, 6 Jul 2026 15:11:08 +0000
+Authentication-Results: spf=pass (sender IP is 20.80.242.209) smtp.mailfrom=jwgmedia.com; dkim=pass (signature was verified) header.d=mysteryphotographer.com;dmarc=pass action=none header.from=jwgmedia.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of jwgmedia.com designates 20.80.242.209 as permitted sender) receiver=protection.outlook.com; client-ip=20.80.242.209; helo=mysteryphotographer.com; pr=M
+Received: from mysteryphotographer.com (20.80.242.209) by SN1PEPF000397B5.mail.protection.outlook.com (10.167.248.59) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Mon, 6 Jul 2026 15:11:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=mail; d=mysteryphotographer.com; h=Date:To:From:sender:Subject:Content-Transfer-Encoding:Content-Type:Reply-To; i=6xKBO60VY40lSsi@mysteryphotographer.com; bh=iySZ4tVV5QI3ZbBHY2wjneWZ11we0edxkZNuYFeQA24=; b=R45npUnMRXozGxSO3xJNOXDqUQ4KbtcluRcsOjnn6TojL2jdYsed6rOwZKVv8qxsK99EQeesd+0e OROlVBh+RPJ2mEG8W1VTAsDA2KQTdjDkd7FlQIJYnNv0tIvgDZhr5w6NtkhV+83snmp9yxsFKyDL rdY/ZLhlTAOtEvm3U0Duuu3lM4o8iphNjoFPr9IVzUdO0R1ZHDPT23ygQMpsQzkXY4Cp+ird392E xotZTB1bi8n5p6Yaq10LlkPyj2GHe9ENrPsbW32AssoCOzmsa+hYqW0Q6lPEY7dZp6RuBnmzgxiq TAnO9rKwo8+UFOMcqo8JxDvuqKrppsNwzFXUbw==
+Date: Thu, 02 Jul 2026 16:13:48 +0000
+To: [recipient@recipientdomain]
+From: HomeBuddy Partner <6xKBO60VY40lSsi@jwgmedia.com>
+sender: mrmxesk <6xKBO60VY40lSsi@mysteryphotographer.com>
+Subject: Is Your Roof Still Safe?
+Reply-To: replyto@brendamurphyrealestate.com
+Message-ID: <820a9285-db2c-4f8b-b36d-01c4aa033ced@SN1PEPF000397B5.namprd05.prod.outlook.com>
+Return-Path: Tphr2XHNR3DpLzT@jwgmedia.com
+Importance: high
+
+------------------------------------------------------------------------
+
+One Small Leak Can Mean Big Repairs
+Most Roof Damage Goes Unnoticed [https://storage.googleapis.com/uattdgngzvkulfk/zboqvtsjol.html#kr08z5I9jn6L6ljQEw8B/6Z/7fmaJ2nGskHkHTJHyvIJ2/Mdr_YBck/7SVR0KxIBiyR0nxir8OmEAWg/v5/P7uiUF0LL9XhuxpyFLcEkVmh/rveMde5/45UVw4vuKFIm2hk85IiE6H/7MreM/xiBxtRkgCWOJyfvcMgXB/vY_M/THZJMgLNmlT4e4ITfeCgi6/e5e_rx5/g8veJjKscqyaRrAmOwGsmQ/]
+
+Unsubscribe [mailto:replyto@brendamurphyrealestate.com] from all email list by replying to this email

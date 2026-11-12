@@ -1,0 +1,53 @@
+Received: from DSVPR10MB997846.namprd10.prod.outlook.com (::1) by SJ0PR10MB5743.namprd10.prod.outlook.com with HTTPS; Thu, 30 Jul 2026 20:29:54 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=nKyHlqHwV6vFUVWmQ1Ze/tc3rWkYljUA8ccrlg/39oam1qKOTPEp0HZtzxnzLih94DAydI7xR/vkfq8ePa+tPtqCHotHOEGc4Dn9bn/ZKCktRAldhICEmLyM3CA6FQPePAU3/Mtk6CagusHXYp9YWTBZpUY6ev43xs466thS3NClZl+9KBI5P8foY11qeZEpJrkl1wPkylXwxI4O5oCAkfbuqPDrOGqPFlV0SJyLmVwBQtTU9AY0zpnfTzWvee6/KqsvBLtxb/TWTQI1FNvNm38DM2fymXmFv+1UOv21vqGyNeYn38Z2toduZB77EUHcjWk+WD7a1QJjHhnA2OP/Hw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=R3zV34S6hnZKfA1R8ta/BLqQGL5SZeCXdiC/sw1vU2M=; b=xuUhSPLc5LAagrNC8nN0Tf3qkD8/IaLEy29+OwMOTSTKAHKxWzqFNY6XQywN+2h7ie+1l4M37d7krJWmPDYBXsQ6M1QU9xh8D0lDTBIF/z83SAMSeblZwRO12i9PTfUWmYNJfe6b5ViYLvgnoFf7YOgYgD2o1gkaXD2GSaXUwznkOy7d3d2WZ3XGWHADYatxIAcRgkziI4Jzg/pn7DKaYFKr0fyW1gRSmUgGmk6aav32i10EAzkaAL9CI7porGe8zmtd+/1X3jnx7J7/fvUUmHKq6QYAMybPuVLIs7GUhuC/qxvQvhyP75eweTwRvsyEignsf3HccI3UeULBMBKNrQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.215.180) smtp.rcpttodomain=hotmail.com smtp.mailfrom=ghjgamerisons04.onmicrosoft.com; dmarc=none action=none header.from=ghjgamerisons04.onmicrosoft.com; dkim=pass (signature was verified) header.d=ghjgamerisons04-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from CYZPR05CA0025.namprd05.prod.outlook.com (2603:10b6:930:a3::26) by DSVPR10MB997846.namprd10.prod.outlook.com (2603:10b6:8:45a::12) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.245.13; Thu, 30 Jul 2026 20:29:52 +0000
+Received: from CY4PEPF0000EE3E.namprd03.prod.outlook.com (2603:10b6:930:a3:cafe::48) by CYZPR05CA0025.outlook.office365.com (2603:10b6:930:a3::26) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.292.9 via Frontend Transport; Thu, 30 Jul 2026 20:29:52 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.215.180) smtp.mailfrom=ghjgamerisons04.onmicrosoft.com; dkim=pass (signature was verified) header.d=ghjgamerisons04-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=ghjgamerisons04.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of ghjgamerisons04.onmicrosoft.com does not designate 209.85.215.180 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.215.180; helo=mail-pg1-f180.google.com;
+Received: from mail-pg1-f180.google.com (209.85.215.180) by CY4PEPF0000EE3E.mail.protection.outlook.com (10.167.242.16) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.270.5 via Frontend Transport; Thu, 30 Jul 2026 20:29:52 +0000
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ca7c1176317so192591a12.1 for <[recipient@recipientdomain]>; Thu, 30 Jul 2026 13:29:52 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1785443392; cv=none; d=google.com; s=arc-20260327; b=cAvqQoI4csdIJV9W/xcsTAyUd40URTQCdEnvTjLdAxa2Dhh8rHGxI0G+LAnHmCcERa f3ZW7uib3eaPWCyQPnJJMZf9jQw2CThay/USoa5WXh4JlMYE/e+PNqKgVjVSr7cmSln2 IrgEb92Cj8epHPv+IMkZGILkFvSvu1R+M1cp3uBv0i3zXO2XuUtl2zQ2rmagdpeVeSCH gXQsSxg/ixAgZkMJgEKGbflRZz0eXjUA9H4Lhoc4Qva4ZsWgziZERaEXPkjKTRndCBBd Up+uCM1Jd+ULLBLeZ/klhfTz9H8hzBTX4q70+tWMc0I/LEGDP6cbBmM4oaZdIa+DibIl wIVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=R3zV34S6hnZKfA1R8ta/BLqQGL5SZeCXdiC/sw1vU2M=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=eW2defiog7kPN1onfkGBvjj2+WScXYel9DgNAdx1AHw0616wUIhdidKjU/Hl2U8VlJ bIdLg2D1WFJ43646OehhA75s5sMYToGuhU/mZFWZ/HWozZgkT9YscJmEJqxv2RH4AqTK bO2Ay+erYcEyLjEEimDwblqdUHItoKL0rCkcGlHO5kZMKMPBPog3es3Rfd4dwEaZrg4T T01Q6U6E86/CJQPQ7Nk3WXb6sMuFaCtWrlippg2iigikwCZy/oBqZRLNjZVDHokB90Mq xAjtqlox+SKzf3BZwhnntrIgs12SHgCisVjSNeUOg0eB3/iuvL4HNhFlPDGNtXZk4Sh3 kLZw==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ghjgamerisons04-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1785443392; x=1786048192; darn=hotmail.com; h=content-type:to:subject:message-id:date:mime-version:from:from:to :cc:subject:date:message-id:reply-to:content-type; bh=R3zV34S6hnZKfA1R8ta/BLqQGL5SZeCXdiC/sw1vU2M=; b=iWOGb57mNIR/sALZ+KDNaJSPG4Iu90V+Kj6spQ5c4iiBC8B+3H70IExGsC2FL+4w8l 4MET/TV/SqAQmZZoa/7CcrzkGp7uNYC9jS4YRTeU7moSimoXrdacQZCyvfLRfWRFNARE 1NkigIAqcFjiI0OvdICcDxMahxUUVLR9RiQKGVS5NuyhkFOjiCA3gOr4B/tYJXhnKG0S jz5XcXs/rrMWd9hduvbBTTfgyasekhJ4xp9nymZAI5xHvr6BcMXIpy1lTQ9Sxpay+3xZ uQkDkRx+l4ZwRpoGOKtN87478kIg1WxyBWI9NBRAOPancAW7EvrxcZ9b537IG3T0wxNk d9Rg==
+Received: from 936258837655 named unknown by gmailapi.google.com with HTTPREST; Thu, 30 Jul 2026 13:29:49 -0700
+Received: from 936258837655 named unknown by gmailapi.google.com with HTTPREST; Thu, 30 Jul 2026 13:29:49 -0700
+From: Claim Your Bonus <ellis.ramirez@ghjgamerisons04.onmicrosoft.com>
+Date: Thu, 30 Jul 2026 13:29:49 -0700
+Message-ID: <CAPQZ9rQT06NhcD7tzUf5-sa==+gDx7eAgWeA7e-E1NHhrcmVig@mail.gmail.com>
+Subject: Get your free spins now!
+To: [recipient@recipientdomain]
+Return-Path: ellis.ramirez@ghjgamerisons04.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+g9UiR3TFFFyOcYv0iKDLYGzAqYCCvBtloudlLzXGWzHT8Q9UySgANrt66cxLD5QmTJmLGwRGyiqJPLOeKq6FIbDWcMuKd4W4kQZhxskLbncxnfQR3guVsJiJn0ktti9AKtpbCbeNT2tBieNd4wtt5WXXofmRCwS3wZOtdVs2sjk0ZyacvsqSgK0a4sZRy1JFCd2CyA0t [... 213841 other characters]
+
+welcome pack C$3,400 + 100 Free Spins
+
+[https://wizardstriker.com/index.php?search=4&d46270&uwesx=979-205&lm=164627DNHG1685823&sd=5&page=fQt2ixVyoskJdYM]
+
+START PLAYING [https://wizardstriker.com/index.php?search=4&d46270&nphwr=979-205&lm=164627BSBS1685823&sd=5&page=lLKnlvvzdTNBfYL]
+
+Start enjoying the ultimate crypto gambling experience! [https://wizardstriker.com/index.php?search=4&d46270&zagpo=979-205&lm=164627MPJE1685823&sd=5&page=DUXOFMPmJk0BwbW]
+
+Put on your Crypto glasses and join 21Bit on an adventure taking over the gambling world, bit by bit!
+
+Welcome to the 21Bit crypto world!
+A place where you will get the finest crypto experience in your gambling journey, with crypto currency as the primary payment method.
+
+Nothing can beat the 21Bit game collection, all you need to do is search for your favorite game and play.
+
+Every newly registered user can receive a welcome pack of up to C$3,400 + 100 Free Spins on the first 5 deposits for a quick start and big winnings.
+
+Enjoy the best games and win big with 21Bit!
+
+LET's GO! [https://wizardstriker.com/index.php?search=4&d46270&hhebd=979-205&lm=164627PJEA1685823&sd=5&page=hWu136RgU8puAnT]
+
+[https://wizardstriker.com/index.php?search=4&d46270&gcbsq=979-205&lm=164627QZPX1685823&sd=5&page=Y5yhEmMfC2eO0Xe]
+
+Offer only applies to new players. Gambling is a leisure activity. Whether you or someone you know choose to gamble, it is important to understand that gambling comes with potential risks. Pay attention to signs like an urgent need to keep gambling, growing frequency of gambling, borrowing money for the activity or unhappy feeling because of it. Playing smart and safe is very important, and if you see addiction signs, do not hesitate to ask for help.
+
+Unsubscribe [http://wizardstriker.com/rd/index.php?search=5&d46270&xixkg=979-205&lm=164627OLRU1685823&sd=5&page=p91v4ZupyHgsvvy]

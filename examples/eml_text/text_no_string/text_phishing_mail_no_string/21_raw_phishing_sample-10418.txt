@@ -1,0 +1,77 @@
+Received: from SA1PR10MB5687.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Wed, 30 Sep 2026 02:26:28 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=ZjDY2IouHMjRtjG+ky8nr+y9iGyoCfkeZShiAXiKP45te4kDUCPuV9GXiJ+mdH5kCpNO1evxuri5zwRGbzbFyU/NsO+uZmHosLtsYm/bMgiSbV2la2HUXxvgTCbf8jNI3adDnfeVfGlkdQ3ufoNbujXgWUsIo8iuNMS/Rb89SCH2TPxpQFAMj4lUdCwcbFBFubAzQEuwMLUoh+QPob1jMD+iYDaVvAPtbgBEOJ60QZ5SABUbvkvomGedXQi0wiAR6RkwKcRtOwWEg7Yt+nj3QeMn4XbIVhCerHy8vrk85BJSgQ/xLU40One+vx3j8VviuHrsGSXCocHfcYqczGDfBw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=VIlhriWWnx0DICGlv0PTa8BjpOa9q8OcZWbIikSoKRg=; b=ebwkBOu0azUerZPm8BdbsVcmBCyrhkqtRntAwnHJp6UscCA/lTVx12RISwARO44XJOG08QUvwUoSLPLW+1DdoJMdLolJNz1gsS0mW7hN0muxhdTc6g+TSv83WsTD22UGJYEurnUIjNzyckD+xjFAXzPwTn8odfIkw+U5zahZy8y+b1weB2X9SsTikDQl4kg/mrG/90+gWfv5XPbylgfNpmftY7DWOxpetmftk8bmBSy25YDUR0IRGszJXOTq62/wD3+ATI4ePWZXAQZOGM4iqWLB9+KuUNetuPFJjUyRNQpxiH8EXxXDdF2QE02p1SkyUb9OKDvUWXTvLA5b7LiuKw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 74.125.230.98) smtp.rcpttodomain=hotmail.com smtp.mailfrom=vcbnhockeyplaying02.onmicrosoft.com; dmarc=none action=none header.from=vcbnhockeyplaying02.onmicrosoft.com; dkim=pass (signature was verified) header.d=vcbnhockeyplaying02-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from AS4P191CA0015.EURP191.PROD.OUTLOOK.COM (2603:10a6:20b:5d5::12) by SA1PR10MB5687.namprd10.prod.outlook.com (2603:10b6:806:23f::8) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.472.7; Wed, 30 Sep 2026 02:26:24 +0000
+Received: from ZR1PEPF0000E45D.eurprd04.prod.outlook.com (2603:10a6:20b:5d5:cafe::a8) by AS4P191CA0015.outlook.office365.com (2603:10a6:20b:5d5::12) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.472.15 via Frontend Transport; Wed, 30 Sep 2026 02:26:23 +0000
+Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP is 74.125.230.98) smtp.mailfrom=vcbnhockeyplaying02.onmicrosoft.com; dkim=pass (signature was verified) header.d=vcbnhockeyplaying02-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=vcbnhockeyplaying02.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of vcbnhockeyplaying02.onmicrosoft.com does not designate 74.125.230.98 as permitted sender) receiver=protection.outlook.com; client-ip=74.125.230.98; helo=mail-lr2-f34.google.com;
+Received: from mail-lr2-f34.google.com (74.125.230.98) by ZR1PEPF0000E45D.mail.protection.outlook.com (10.167.241.53) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.472.14 via Frontend Transport; Wed, 30 Sep 2026 02:26:23 +0000
+Received: by mail-lr2-f34.google.com with SMTP id 38308e7fff4ca-3a772de44c5so2653041fa.1 for <[recipient@recipientdomain]>; Tue, 29 Sep 2026 19:26:23 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1790735183; cv=none; d=google.com; s=arc-20260327; b=Z8ZRIchPvmDp+NfH1TrqvBnkCwdPmP1xvafi9wbHatyhzJ2uEW7zjeOlRAyeLL4uQs 0QJxdLC3bwUQ907nAa4/3p6HEf0f2gwMjs1P2docKHEB6mI3PzNFXyVUeIzLD4KFQB6f 78JOSXXx6IidsR8YkPDXSffW2cI1/5ZYIAhxLo5rKEvb4+nQhclLwVkkv1Ntc8ks4avE qs7lGdOJs0QbrTVC9nYIevr2wBlavwoMIeDz6K5ofMxtGma53FpWxMo/krmnliZWanoN IHTJGoTE2IpcFMUuaywZ+ghoCBXhmmUnChq8B+KZCaZna2LJGbrrp2edtAe/u7sC2edn 6kEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=VIlhriWWnx0DICGlv0PTa8BjpOa9q8OcZWbIikSoKRg=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=oMiZiGh4ftQwQ7trZzFcMokqKBSBdeHZYfqj478F3zjc+Q2XoYrT2rwr3e/xtW1ep0 807JfGlWFHypaW5ZAA+Iu9/AZHscoxtxI0YJrg8ilHhu7aBLjclUIeD8sio0lrDO+kpN BcPqZUXS1WFHV3e45h1JI3iw2Ct1nGW4gWQYyuNaM0k2qrvrN2DnPQW3ljXzkjUX61u/ spxBQ6Pa6C5jLP/NRTXtL3aD9kNCXWjXdAd/n7m4CJJWUq4qVsVyAjtv/8C83eIp8irm Cphz7G7UsKwGE9e/gWOTaNcj9aCg1SxUnP2WTJiqfZptrekG/F8JuLIn0gu/qjwu2bmw 3BcA==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vcbnhockeyplaying02-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1790735183; x=1791339983; darn=hotmail.com; h=content-type:to:subject:message-id:date:mime-version:from:from:to :cc:subject:date:message-id:reply-to:content-type; bh=VIlhriWWnx0DICGlv0PTa8BjpOa9q8OcZWbIikSoKRg=; b=idhisGi9GDK/UniMjQ73sEXGG0jxVoTSg4Sy0COhPkjS/ins0mVaF9qSaeXRBn1Rkn 1q5SF5oHKuSQSE04LIjfxeeG5LM5O5ngETomtMyEQNLSUAZCPvSSGU+u26aP67E2wWkL TCG/LP6lmGcUojzh8xz6O8P65S/m0vBf5sbv6m8WCL9pUg96pUrMhansBaBgq2H1RMTZ 7K7Fpcoj3p2t2iYlWfXiEyJZjsn3GhkEMqr4++o5TFbIlPiNHTKp6/NMEDmCXUV8VlxB yeQH6aJwdpyTUGe1K0oUK7el69dn9bPT1gornlUoxFjRWDtYZxTiHjhvvzk/WvlA49Eh 3aTA==
+Received: from 709209930822 named unknown by gmailapi.google.com with HTTPREST; Tue, 29 Sep 2026 22:26:21 -0400
+Received: from 709209930822 named unknown by gmailapi.google.com with HTTPREST; Tue, 29 Sep 2026 22:26:21 -0400
+From: Luxury free spin <max.baker@vcbnhockeyplaying02.onmicrosoft.com>
+Date: Tue, 29 Sep 2026 22:26:21 -0400
+Message-ID: <CAJWe8w4L5s2u_-ePChQY6sGBgVYoSJYPO-Q+VdgbaQ0NWu9w-w@mail.gmail.com>
+Subject: 150 free Chance!
+To: [recipient@recipientdomain]
+Return-Path: max.baker@vcbnhockeyplaying02.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+ze9LT0iwQUgkYUfQB1wtZkchixM84J7dMPCw8pa7MGIyN7W3bFNBjkQohnT8bTaBQpG2fg6AbyJaC17Zxeb72R5wUUBa8gpDVS75u0wru8kbU8SYGsMPH4ZqHh5JIWdyPJeVTGwpTdoz5MmgkCpGLqvDzVvLmvLVuMcjIdfDZepcoWmk8uMCSFstPBL8gqw1NWLqaJqr [... 213841 other characters]
+
+⚡ Exclusive Registration Offer: Play Without Any Deposit Today!
+
+🎁 NO DEPOSIT REQUIRED
+
+Claim Your Free Bonus
+
+Experience Hammerstorm Free!
+
+Step into the arena with zero risk. Create your free player account in under 30 seconds and instantly unlock your exclusive welcome package.
+
+CLAIM FREE BONUS NOW ⚡ [https://freecasino4u.com/4VopAd64779UGAS911zvozqnplrt205RLDWPPZULFLTLFD164627ASFS2399246I7]
+✓ Instant Access | ✓ Free Registration | ✓ No Credit Card Needed
+
+FREE PERKS
+
+⚡ Welcome Pack
+
+Instant Activation Upon Registration
+
+Welcome Reward INSTANT BONUS
+
+Hammerstorm Game FREE ACCESS
+
+VIP Level FREE UNLOCK
+
+CREATE FREE ACCOUNT →  [https://freecasino4u.com/4FdZrK64779eDbT911stkkipkhiy205LZTNLSPHRLZKTAU164627UFHD2399246N7]
+
+1
+
+Register Account
+
+Fill in basic details in 30 seconds. 100% Free.
+
+2
+
+Verify Email
+
+Click your activation link to secure your profile.
+
+3
+
+Play Instantly
+
+Enjoy Hammerstorm and exclusive games right away.
+
+Luxury Casino • Official Promo
+Free play promotion is valid for new registered users only.
+No purchase or deposit necessary. 18+ Only. Play responsibly.
+
+[http://freecasino4u.com/rd/5ndbqJ64779mdjQ911ejzeakxcki205NFBWEYHBGDWRCHI164627BDGJ2399246B7]

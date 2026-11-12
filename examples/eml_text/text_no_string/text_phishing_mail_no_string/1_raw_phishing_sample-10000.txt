@@ -1,0 +1,69 @@
+Received: from CH0PR10MB4940.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Thu, 9 Jul 2026 03:42:33 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=cY9WE3p3B0/ZcaqZ3/rZnLhNa8s0ChLjGpvw/CUPfZh4mPho9Goawk+BcPW5PtV+YjjOkGwLxuQPMpfIaPR4u0D+jsykAzgbiog3ICtPgsc+zAJ8rmlOCQFgC4V59/tl16+xwamBFWUsH9zlAoXW5uucLldlL4mukclCj4Uu1XxOqNyCM+C62CMvQISbhlPQu5kKtbk9QIogU/3pWVFz1TNQI301B8TYJEtyyFZPrTask4VFlel9U1ER3n6beRK1v9S92JHk7zefCxy5F9tbMDjFFqa7NNo+My+LeXJn3nmk1uvTQCzrEupFmtJkz9SyKekXVusdwi0qMvd7/V4FRA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=StTxNeXjr59CrTkudQS4VUqGn8LQEgsqKRM6S35YE4M=; b=NkhlJtj+/6zLsxc4IDE/GnWaP0mYID6UdsCajy44YV9WGCTC5zQE+bIEqsdCnpG+H6vGBbCyUbqUSosd/bnOrCHRzQYA3JCUovbsz75frWr6ELppAsZDbcJ1VhBUAU+vFxDhX+CB2j1MYOqYDqOKIrJVPWCuRVrgku9EOXjO/UBVFZSotQgtql9dEhJhIX4T7XCBUJdShhMUEMJeXP303crPilWhwtiMbaUIIct80tnMH7ZG+ucnMp9R6/PSaR8DGyVQxb2ZCF/zItTLIm/vki30Yr5uEwx6V3ue8wSpZENiZ0wDu17lAs1guw3zOb5INUw242YJsjXbnccrUHpfyA==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.219.52) smtp.rcpttodomain=hotmail.com smtp.mailfrom=ghjgamerisons03.onmicrosoft.com; dmarc=none action=none header.from=ghjgamerisons03.onmicrosoft.com; dkim=pass (signature was verified) header.d=ghjgamerisons03-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from BL1P221CA0032.NAMP221.PROD.OUTLOOK.COM (2603:10b6:208:5b5::11) by CH0PR10MB4940.namprd10.prod.outlook.com (2603:10b6:610:c7::12) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.15; Thu, 9 Jul 2026 03:42:30 +0000
+Received: from BL02EPF0001A102.namprd05.prod.outlook.com (2603:10b6:208:5b5:cafe::97) by BL1P221CA0032.outlook.office365.com (2603:10b6:208:5b5::11) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.202.10 via Frontend Transport; Thu, 9 Jul 2026 03:42:30 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.219.52) smtp.mailfrom=ghjgamerisons03.onmicrosoft.com; dkim=pass (signature was verified) header.d=ghjgamerisons03-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=ghjgamerisons03.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of ghjgamerisons03.onmicrosoft.com does not designate 209.85.219.52 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.219.52; helo=mail-qv1-f52.google.com;
+Received: from mail-qv1-f52.google.com (209.85.219.52) by BL02EPF0001A102.mail.protection.outlook.com (10.167.241.134) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Thu, 9 Jul 2026 03:42:30 +0000
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-8edda5d56a5so12938126d6.3 for <[recipient@recipientdomain]>; Wed, 08 Jul 2026 20:42:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783568550; cv=none; d=google.com; s=arc-20260327; b=M7iVJv37GU3MFTtYRPc1tRyldWajOhPBG6qx+f8jkQJrs8XPuAVwrk5NxdyjgfLbPu tKEci7nBYl65ARgpLDAQXM6YtcbVchzOcfxVczO+8GHh/bnzsp9bcoOeDHkZipZeHBFE 6NpaQjDCox6YkGDRoV1O2Sw30iCz2WF1zrtTTubr2UPuqTTQdvkKRunMFN83Wqgl5ZHh KGIQtpZwdGl2w44KQkmoMf355udxMP2pSafm/gTCYSfbBgLcmnTbaiCxxl+pk86yKTY2 r5Xj1gsoujD8gg/lfPYCooDYmA9RWzu7wgx+tEQUmX7DkvvtOH5cCX9+B2VTrfAaS6pr MltQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=StTxNeXjr59CrTkudQS4VUqGn8LQEgsqKRM6S35YE4M=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=eTaiHUEsGc5LSWjQcLlsQtTgrZub+QZITbDOB2VwSk6FgH2K5w2DLuguv6uxDSKFGq jJXoXxhsqkdcjUpJFMvri+/ExmiPStozEbenWa7TnFdiSxHcg53cUJIl4xBWp9tzLF8D XRQ+b0ggVP0JERPU7hBwI1O5U1Nk8kKt0FY8As5uFxeyaJfYs7oM7MO7h6Xh976DSszI ZPjiIy3e9S5YBvSuxOr7mbUJ2ivNPOJJ4v85VNqMo4EIyWm09do5fBSAR8RQGjDcC86X Q9upWdSQFhoF1tX5KP05c7acJDiA4pjV3tE9ux0QPbpaqqS5b2zKTtR5E4f+2ihFN9ko ZuVw==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ghjgamerisons03-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1783568550; x=1784173350; darn=hotmail.com; h=content-type:to:subject:message-id:date:mime-version:from:from:to :cc:subject:date:message-id:reply-to:content-type; bh=StTxNeXjr59CrTkudQS4VUqGn8LQEgsqKRM6S35YE4M=; b=iudxpX28L2XLU7tdux8O/6PgOf+QqOi63Pxly5Q5zB7xUIvKsPSw0wMElYslbh9bGC 5YYzlUNXkGgAb7kj59xFtxDt/iUhC19wDtfF/8QsROAE5MvIx/TkFXiLf7Mrc0cbE3GO YS652RYVZZsWBXJmizv92SBzn61iyknrNy9q6xxUQe9PihC8GzWIBsJoFAjJem1MbLVN PM052cCopcISBaWHbus54m4Hg2dihN1ezlggVpfrzn4r77KOuD1aT8guBnFPfN+ldR0M vZf2uZg4Pc2nUidFSjb5JZn1IWH6p8FhbCutUn9dRaX+4zgfGKydPqY8auW+HulNcBY/ u6Tw==
+Received: from 112249400753 named unknown by gmailapi.google.com with HTTPREST; Wed, 8 Jul 2026 22:42:27 -0500
+Received: from 112249400753 named unknown by gmailapi.google.com with HTTPREST; Wed, 8 Jul 2026 22:42:27 -0500
+From: "Casino Rewards phishing"@pot, <>
+Date: Wed, 08 Jul 2026 22:42:27 -0500
+Message-ID: <CAMBH5g-ix9V4ObVbPXSQigz7r3d__TOdMS5_Rd=MbKXx7K3mnw@mail.gmail.com>
+Subject: Surprise! Check Your Account for a Free Gift
+To: [recipient@recipientdomain]
+Return-Path: finley.walker@ghjgamerisons03.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+bu4677hunB4wXUcEimxr31tw65rV9tqtLk35DimZHNnUcdVw1AkzdCef1WjRz2BBwgCX8v8CnvUdMYYa0rEQHNrb7RtyHMKW1DiHBX62AXSMkTz9Jx6bt0VpHs70BPcTMHbnJBGC1NAa51johsm2jLbZnTCh8tSpEC5dUAsve6BALWZ2THo4yOBjDYvjNPsNYa0SLFZG [... 213889 other characters]
+
+The throne awaits - 500% up to $21,300 + 400 FS at the top of the tower »
+
+[https://woondsplay.com/4KqsuA37941atKe906baxmagwbee205QTWAMWBBSJOTNGC164627JBVJ1673234B5]
+
+Welcome Package
+
+500% up to $21,300
+
++ 400 free spins
+
+New Players Only Claim The Crown » 500% up to $21,300 + 400 FS  [https://woondsplay.com/4dFyJc37941yyun906uwoljlqqmd205WIPRMXNQVEUXRTB164627DCMB1673234k5]
+
+🏦
+Floors Full Of Slots
+
+Level after level of top games to explore.
+
+⚡
+Fast Payouts
+
+Your rewards reach your purse with no waiting.
+
+🃏
+Live Tables 24/7
+
+Real dealers hold court around the clock.
+
+Long Live The Player.
+
+Climb the Crazy Tower and every floor throws a little party in your honour. A royal welcome to start, floors full of slots to wander, and live tables where real dealers keep the court lively around the clock.
+
+Grab a goblet, take the big chair, and let the good times reign - the crown fits everyone here.
+
+500% up to $21,300 + 400 FS - your royal welcome awaits at the top of the tower.
+
+Tour The Tower [https://woondsplay.com/4AqTWJ37941TYXi906ivafftsfmm205VYZQHNXNOTVGTEF164627DXUQ1673234W5]
+
+CRAZYTOWER
+
+18+ only. Offer only applies to new players. Gambling is a leisure activity. Whether you or someone you know choose to gamble, it is important to understand that gambling comes with potential risks. Pay attention to signs like an urgent need to keep gambling, growing frequency of gambling, borrowing money for the activity or unhappy feeling because of it. Playing smart and safe is very important, and if you see addiction signs, do not hesitate to ask for help.
+
+[http://woondsplay.com/rd/5piqTA37941hpVJ906oeknbmtqcd205DYGCPOZXQOIUVMK164627BHEP1673234o5]

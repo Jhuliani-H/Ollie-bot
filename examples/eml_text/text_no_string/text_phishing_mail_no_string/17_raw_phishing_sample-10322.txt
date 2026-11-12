@@ -1,0 +1,70 @@
+Received: from CY8PR10MB6491.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Sun, 28 Jun 2026 20:16:49 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=x+OtWv6/ygPDiMH7yZMRBN5ZqvfXREDPDWs+byQSKHZ/ThD/6WF/W9kxDNOYjesAMq9QAUKH6yR68AtljLWBtgRjYCvp9EZ6laDWDKwN0A6UYWlaiRQpFFxpC83QeBwf3kgG+3ithwgMm+4PcgV/eHBmxGmgmd06vJ1UmAekMBZkADEENDh1kT+UobGZ4rdhQyNzcZw396DQgELCcNCFX6k9AHh2UOnA6I7ZY89Oj2dIvAZsWSFpUOCXlCZSJlllOdPZydUrxf/7kh1QjwShmkslRFbcd3apWxsng5/OOKS851XZdIMzM0800v7b+TYTWbVbzY1Ap43oW29JLjYvsA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=i9pkIMlTC/otwpJrwewI03ZQYEROm9mxdqk8bePEi8s=; b=Qne8RmBJfOliQ9MbEpTDlUp5ekaYXYQfvZ5tK4ohszcgpVmEbEYQCCK6TEshRR1KJzbSMpEGm3FAJRPd29jniY0bjRZZ6J7CsxQfwEazW5+NSTwQf4MyvBPteiuCpIKvcnceaHEbImZjnfNFBdcJcanWrBiKNjkRI6S1qSl9Ojhj9py+oCUVKFSExFJzZ6wCbg3RHjWZBYCAlrvLgMTolXmodA8aLrkIWrb2G9bqAvMz13ONDXABVrvlrA1Dp7DkxrWWExM/1Ew0aIm1MLT1Oa69mu3Ns+o/5C9G6uc+7KI0a71ZR27XznPUfLxGi5rNYqisTYAatMCKpW3XX04acg==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 74.125.230.67) smtp.rcpttodomain=hotmail.com smtp.mailfrom=hfhfencecontractorseo.onmicrosoft.com; dmarc=none action=none header.from=hfhfencecontractorseo.onmicrosoft.com; dkim=pass (signature was verified) header.d=hfhfencecontractorseo-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from SA0PR11CA0128.namprd11.prod.outlook.com (2603:10b6:806:131::13) by CY8PR10MB6491.namprd10.prod.outlook.com (2603:10b6:930:5d::18) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.139.18; Sun, 28 Jun 2026 20:16:47 +0000
+Received: from SA2PEPF00003AE5.namprd02.prod.outlook.com (2603:10b6:806:131:cafe::41) by SA0PR11CA0128.outlook.office365.com (2603:10b6:806:131::13) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.159.19 via Frontend Transport; Sun, 28 Jun 2026 20:16:46 +0000
+Authentication-Results: spf=fail (sender IP is 74.125.230.67) smtp.mailfrom=hfhfencecontractorseo.onmicrosoft.com; dkim=pass (signature was verified) header.d=hfhfencecontractorseo-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=hfhfencecontractorseo.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of hfhfencecontractorseo.onmicrosoft.com does not designate 74.125.230.67 as permitted sender) receiver=protection.outlook.com; client-ip=74.125.230.67; helo=mail-lr2-f3.google.com;
+Received: from mail-lr2-f3.google.com (74.125.230.67) by SA2PEPF00003AE5.mail.protection.outlook.com (10.167.248.5) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Sun, 28 Jun 2026 20:16:46 +0000
+Received: by mail-lr2-f3.google.com with SMTP id 38308e7fff4ca-39adc1c2cf7so7755551fa.1 for <[recipient@recipientdomain]>; Sun, 28 Jun 2026 13:16:46 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782677805; cv=none; d=google.com; s=arc-20260327; b=lZwf2GHUFNFG0CfSCAlXlgkUKKjsD9ZGel+/Yy6c9ASZ9IDb6/5jntrPayHE/aDKm+ LNSVhuFjH6Teefw+5DxveECP1pAf5gXa6qEVv9aoqYH4oMKuymJLFdzH/+0e4JwXC3eR BO8/Ga4DWfAbaqp9F1dWMewrKl2tPn8Xr/g9EW/Lfk8fNcLfPwNC0uOXP5dYyp5odAiQ nAQfpgZZjkoWSPVZjbAT2pqOYTSDCyqbgCgVQCH3SSxkbi38hOhEIpQWIRAbV0hlejNC bc+GKfTZgKgTLOvkzOp33fu3dZ84MGDT8aOwcaGw2B296BOd/CTnQFsTi3j8G7MRbD8Y P3YA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=i9pkIMlTC/otwpJrwewI03ZQYEROm9mxdqk8bePEi8s=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=bsmq6fuE1suwZgVppX6pNTo53fwOWOeDXY16LrWuXjHsTp3Ej8ulhwAZSsTVpxMCzL 3Tmt+QZbQ3TwS7hgd7Jh7rj6bIDYGZvW+FdqhD0MgOpWVB4ck6Hz///dk5bFkODSxzxf QNKvn5bDvZKY91u37b4NrtareCIGM/fFDb0FrhQp4VONQLqbyzlWT5Jqcq7i+ATn+RL3 vARE5hipu2RLq8wxhKlgzlQx2GeEJ5qXAO6Iu8VJfCO6uxgK1dhdQtCnboxOisGc8He2 +nHYlHTt7Uych4aGVEss74Cc3Jl+ui8svPKxMNzNNGUUfDoOP/ZhAq4Tie6Q0rJ8mQyD r1Fg==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hfhfencecontractorseo-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1782677805; x=1783282605; darn=hotmail.com; h=to:subject:message-id:date:mime-version:from:from:to:cc:subject :date:message-id:reply-to; bh=i9pkIMlTC/otwpJrwewI03ZQYEROm9mxdqk8bePEi8s=; b=U2tl7diVt7Fy1TWzFWUsTQRSOXTvUdCItReREwMEaNijCac/WqZd4htbcfxFIdoIcR U+u1QX96R7WN3f6pM9M59pHu98/p49wZsMihqR6ZkekdbqERWaskSiTGIeAu0MqEcEav /7rJInBy1yEtOQrOvHOOxF/l6AxyACS07+yMzSCn9azRC3zYdOpOP5e3U9F7DCkOvzXx 9G5d75hdYW4SNBknoD245f2M9NlCo4Kp6QryXG0ZJlU5CM8iFozBv8DZqp1OL1cu7NSm zh85PKWX4adZlZ2bU/2inrJDF1M9pHD1DtbmcrYkcSXs6MGjlzt2biq8QTXTxQOmQixJ b7xw==
+Received: from 856722758341 named unknown by gmailapi.google.com with HTTPREST; Sun, 28 Jun 2026 16:16:43 -0400
+Received: from 856722758341 named unknown by gmailapi.google.com with HTTPREST; Sun, 28 Jun 2026 16:16:43 -0400
+From: Bank check <drew.white@hfhfencecontractorseo.onmicrosoft.com>
+Date: Sun, 28 Jun 2026 16:16:43 -0400
+Message-ID: <CAJM9pa=rPMgOauY1LALDXRQCuuqeiHGB82V6mPfZV+whw88JVw@mail.gmail.com>
+Subject: Your reward is available
+To: [recipient@recipientdomain]
+Return-Path: drew.white@hfhfencecontractorseo.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+RWt4LqcAmVqmY7azptMEm5Enrid6AwRG4rwhe0rPuoF7ejqm3fOC4onnQNq8744ZhjSct3XIqLeG234KcWagDj9friyPZU6FnZfq5stPNXwpG6nx8LDVy43rjUlc8pbcSHyN1M7HcNwajkFZb3KUqWXGlBKt427M61R6tqRkVI9YWR3zXusQh9MGPIAZQXi4jYlD7cLy [... 213913 other characters]
+
+Dive in - 100% up to $750 + 200 FS + 1 Bonus Crab is waiting beneath the surface at Aquaspins. ​​​​​​​​​​​​​​​​
+
+[https://icechamps25.com/rd/index.php?search=4&d34955&minlh=869-109&lm=37692LXYJ1590867&sd=5&page=bHWuPyS2OF8cAEi]
+
+🌊 Welcome Pack 🌊
+
+100% UP TO $750
+
++ 200 FS + 1 BONUS CRAB
+
+New Players Only Dive In Now » 100% up to $750 + 200 FS + 1 Bonus Crab  [https://icechamps25.com/rd/index.php?search=4&d34955&dyzkn=869-109&lm=37692OOQY1590867&sd=5&page=5ip4UwJsJT8qfW4]
+
+🍝
+
+12,000+ Games
+
+Slots, jackpots & live tables
+
+🦀
+
+Bonus Crab
+
+Crack open extra rewards
+
+🏆
+
+VIP Levels
+
+Cashback & tournaments
+
+Dive Into A Sea Of Wins
+
+Plunge into more than 12,000 games from the world’s top studios - slots, jackpots, table classics and HD live tables, all under one roof.
+
+Your welcome package rolls out across your first deposits and comes with a Bonus Crab to crack open for extra rewards. Climb the VIP levels and ride the tide of tournaments and challenges.
+
+100% up to $750 + 200 FS + 1 Bonus Crab - your adventure starts now.
+
+See All Promotions »  [https://icechamps25.com/rd/index.php?search=4&d34955&iglfu=869-109&lm=37692MYIG1590867&sd=5&page=hozebkCRo3QvUwu]
+
+Offer only applies to new players. Gambling is a leisure activity. Whether you or someone you know choose to gamble, it is important to understand that gambling comes with potential risks. Pay attention to signs like an urgent need to keep gambling, growing frequency of gambling, borrowing money for the activity or unhappy feeling because of it. Playing smart and safe is very important, and if you see addiction signs, do not hesitate to ask for help.
+
+[http://icechamps25.com/rd/index.php?search=5&d34955&zsdhr=869-109&lm=37692BLHC1590867&sd=5&page=yxq64Ix1qyGGHGY]

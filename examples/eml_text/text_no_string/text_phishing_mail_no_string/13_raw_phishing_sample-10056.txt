@@ -1,0 +1,68 @@
+Received: from CYXPR10MB7899.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Tue, 7 Jul 2026 05:47:33 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail; b=LdEq1TeHhIXrtSJWbfxIvcnS9MDwBPe5NAnmHhqIKkXupNHwFJLXdoAi3OugSGxxHEwfQel7a3YVX6B1KX1NOApmE8r3A3dyjfDXAGw6lBnZyNBnvDOLDu5FCuqBxUDIPZpOxXzkncmpGwx/hATgqCC6absPgV0buP1tm2xyf0wZ4FBnlNrNsHfiOoCE80/zZTgVAuLzV72tCvN1Rta/Itx84tauOr5Yfiuqw1Ajir3RPmKdAGO8j7LE61+X2K9RqP+3VfHoPBa8+H/vlrkk6DCSNgRElqAXxzISTfMxG/LZ4a8vJ3F5N2iGeyNy3LhbF5Chc3snjN1v56OWX01DxA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=5B8qFE3QfxY86vzyvnzx/3m3FSpnxgpilzs6XBSshZ0=; b=a2G7kdu2ssw7d3gzAxiUWASinbeZz3HWrl6hfU8ll+DAVsTwBPR6SvfOJZtivJpC4BzwnZ6IdJcrbi5Ni37KCXjzXORawHP9paBYg01Ji1xLTyZYD4/BRto7BRe9PCpxcbeALvNyBTrBAkDyS7EDHUoWiZh8KAei3jrPsVAT2Zr4HDFSc0QmCJGNVb/QeS4uwEsoPGAM97AQs4W6h2koRW941E77fjMPv2BU7+wAE6fj44nZY//XSgZb+0shnq1OFX9tU5IEZ+dZijI/Q9lD+sUtz9pWc6xoQyoe0PnpPt+ISrq+j2lGbYAHyBHKsGWtnrLD2bY9u29ZU5LPv1H0fw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.215.170) smtp.rcpttodomain=hotmail.com smtp.mailfrom=organisation74.onmicrosoft.com; dmarc=none action=none header.from=organisation74.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com; arc=fail (19)
+Received: from BN9PR03CA0454.namprd03.prod.outlook.com (2603:10b6:408:139::9) by CYXPR10MB7899.namprd10.prod.outlook.com (2603:10b6:930:df::9) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.11; Tue, 7 Jul 2026 05:47:29 +0000
+Received: from BN1PEPF0000468A.namprd05.prod.outlook.com (2603:10b6:408:139:cafe::5e) by BN9PR03CA0454.outlook.office365.com (2603:10b6:408:139::9) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.8 via Frontend Transport; Tue, 7 Jul 2026 05:47:28 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.215.170) smtp.mailfrom=organisation74.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com;dmarc=none action=none header.from=organisation74.onmicrosoft.com;compauth=fail reason=001
+Received-SPF: Fail (protection.outlook.com: domain of organisation74.onmicrosoft.com does not designate 209.85.215.170 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.215.170; helo=mail-pg1-f170.google.com;
+Received: from mail-pg1-f170.google.com (209.85.215.170) by BN1PEPF0000468A.mail.protection.outlook.com (10.167.243.135) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Tue, 7 Jul 2026 05:47:28 +0000
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-c96b08cdd1cso2714636a12.0 for <[recipient@recipientdomain]>; Mon, 06 Jul 2026 22:47:28 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783403248; cv=none; d=google.com; s=arc-20260327; b=SV6XUQt+fvmroJTpGUmFOCrFFyBaxSli3Qr8djglm9dlqV+ZeQq8jKXJRUNPBE1jpT gFJTXnwnVVgmGcPiJntsY+CjSSovO+ZP2GjJy6P9a1s3BZHMSopWE7zRrl5EzMJoS7u+ X/pFk+NcS48OBxkscXuppww7l88zvdzqUcZZouGfgQhdS0MfnaIwAgXGwZS3wtTCyyyB CexNNIS2uBJ1iySqndU5jZwQ6nEuSoVjQCxhJiumfrTpf/rWIn/MR7A/Q2vfzBE/vmj8 DxO1vGw+2PuwcNXpAxBHfQl8+1SuBun0USw4GH6TrM6z+FBD7YQ+ZnCT5lumIGnGpXgX R8Iw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:from:dkim-signature:mime-version :feedback-id:cfbl-address :by kmta-mta-blue-0fee2b132fac4fb2d.servers.clovesoftware.com with smtp; 6 apr 2026 06; bh=5B8qFE3QfxY86vzyvnzx/3m3FSpnxgpilzs6XBSshZ0=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=UER94BLkCYQszFABRplKGi8rsX/tryunzhZDoBZRwRT2b5S2bccVg6+iFBIBq87aAw 7sEwD6XzzlylptTjk94YYF0au0OBEvihWB/8/slkYq911VRVtkIx1lEOpTmneM1XP+o3 JKDN+D5u68YqYloGT4iLNVs2sc/h/TJAZW4CO/0UGHec7kOPrv6EtUPl/7I4IKt7e5Ns XYcbZMaCEuNPSf+lcFAlesLg2XWhgRZEhOMdaxSIc541Sz5m7+sYmtqOhxl4cJDG0Ew3 +tcR++0oTLnlG4jaAJn5Syr3uDq3TFtgKro1q/KVvQcbHLy1VyrudUP+XEcUvoFtlXHx 14hA==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from 1097927152538 named unknown by gmailapi.google.com with HTTPREST; Mon, 6 Jul 2026 22:47:24 -0700
+Received: from 1097927152538 named unknown by gmailapi.google.com with HTTPREST; Mon, 6 Jul 2026 22:47:24 -0700
+Received: from unknown (HELO kmta-worker-prod-go-bbc5cd8f8-nks6v) (kmta-send@vmta.klaviyomail.com@10.6.254.211)
+CFBL-Address: fbl@kmta.shared.klaviyomail.com; report=arf
+Feedback-ID: VH9hQY:WGTeYe:29020409052:kl
+DKIM-Signature: a=rsa-sha256; bh=vwsa3/osqHBr6EZOThbQg/ufPaU2X45wBkhOpEp9xto=; c=relaxed/relaxed; d=send.workwithshadow.com; h=Message-ID:List-Unsubscribe:List-Unsubscribe-Post:From:To:CFBL-Address:Feedback-ID:Date:Subject:Subject:From:To:CC:Date:CFBL-Feedback-ID:CFBL-Address; s=mtd1; t=1775458627; v=1; b=K3QdzOzqdIidq9ayn32fYfvyNxfSd2wHx88ZDhpa62RT87oBrOfslohLWeSLGGFVbi2tUYfL DCsFehwH4NuF+bHAR+wJLhOCkl2K2gh6Ynzkua5LtGwHlbpsETnAhHGq0NC63rB69fqhJpRaF5h hp6EZfOojN/oUFaWRwoX1WFA=
+From: "Alex (Cloud Care)" <rain.brown2@organisation74.onmicrosoft.com>
+Date: Mon, 06 Jul 2026 22:47:24 -0700
+Message-ID: <CAL4m5m_SALWWCGWxtpGDBzci+Yi3Ft4vBJUqKVsDYfUgWPKmoA@mail.gmail.com>
+Subject: ⚠️ 24 Hours Left: Your photos and videos are about to be purged forever.
+To: [recipient@recipientdomain]
+Return-Path: rain.brown2@organisation74.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+E0yjzfmu7SbujgwJXVZqdh6KEBDWLXq4biOWHVOW1vJZJY0N61XOaXQgnbG7je0emiryAKynOh4NA39XZdneio0ETcrxZC0LZ0t58qzCnLNfDTb1B7z7Q6dAeStcsCzG5D7Oo57sFvv1bOeNpRKefNfgxplyQHEhZ5nAIhpYMVHD5m8x4p63Az8ATujIlo8ucvnxQ3k1 [... 213865 other characters]
+
+☁️ Cloud Secure
+
+⚠️ Your Cloud Storage Has Reached Critical Limit
+
+You currently have 0.4 GB left. Your account is at risk of being locked, and your files may be deleted.
+
+97% Full
+
+📸 Photos 	Full
+
+📁 Files 	Full
+
+👪 Family 	Full
+
+📧 Emails 	Full
+
+📱 Backup 	Almost Full
+
+❌ Your storage sync has been paused.
+
+[recipient@recipientdomain] We were unable to renew your subscription.
+Your photos, files and backups are about to be permanently removed.
+
+Subscription Details:
+Plan: 250GB
+Status: Expired
+Renewal Attempt: Failed
+Expiration Date: 07-07-2026
+
+⚠️ Final Notice:
+Your data (photos, videos, contacts, documents) is scheduled for deletion today.
+
+UPGRADE STORAGE  [https://cricktoon.org/4AQjCp23152HTox1202pqytftytiq124JLHKNWOMGUBOLXW105755KWKQ661638c1]
+
+Thank you for trusting our Cloud services.
+
+If you no longer wish to receive these emails,
+you may unsubscribe by clicking here. [https://cricktoon.org/rd/5HXhwo23152coJL1202tebiejdoqx124YBBAVWYVHWYEMDE105755TKQL661638l1]

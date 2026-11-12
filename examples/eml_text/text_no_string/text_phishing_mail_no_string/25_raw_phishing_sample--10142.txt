@@ -1,0 +1,42 @@
+Received: from BL3PR10MB6138.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Sat, 4 Jul 2026 02:47:26 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=bkIQcWwPO1HW+uk6JEC3oGMu2r0oeg9LnnNx9otEtrBgpG5zC2rv+zSo2Q7Pw7+sKzzDZntDuwHJWh9N3/L2brt0pissoFXh11Hlh3fTC47VQLfVzm0OovUAL695KRw9ksXE/jc+jOKbUhlNWgTM0opLfXQ/9PvcpyjeDoxJ4ZvgYELqYezOn2Jpd+GhGHh8oft/qp0v55iPQvImwgowDL1WO0ZsVU9mwNSRQPzJLsVb8t/REqRlvrGn9fk96l1eewu7GHbfeFgn5hDWMXCR1umPK17pjjp38709qtjHQw8mKhYayP+vmysc+BRk2Ut3JFIe/Y9T0yt8JYgZQagkDg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=D/X8ZWDAUC4Kc7DTkWelmRUn0ajPtVnt5losWPwX8xk=; b=X2jrAkeZhNEg5hFsfmSoOsJt3cvY6wsTp8nxmFceqOako1eOFecOjYemoRmhN/7FUn5KOYO+bN5vlJRWGmGW9toDpfyS19uxwkwkV08IrX53LlhhQhzhz6Rl3RDd3ZX2TRIN7NTLmn62gThf6/4YSOwdOxZkiJEVwvs418UDMtiXMN8gZQQuGHG/ucUC8h2BxltGSVbR428YueOJGrqc7rK9+nfCaP+xZVmAwkVP1go82SPpDt09D28AKt3T06rh8OLAeUADkaAOUCrT66dj95xA46hTZDrtRKyVsXWnwvGF/XnGwuzacZ0vZxZ161n9QfRrGnzUnvFGzilk02uKEw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.219.44) smtp.rcpttodomain=hotmail.com smtp.mailfrom=bnvgameroud04.onmicrosoft.com; dmarc=none action=none header.from=bnvgameroud04.onmicrosoft.com; dkim=pass (signature was verified) header.d=bnvgameroud04-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from SJ2PR07CA0014.namprd07.prod.outlook.com (2603:10b6:a03:505::7) by BL3PR10MB6138.namprd10.prod.outlook.com (2603:10b6:208:3b9::17) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.9; Sat, 4 Jul 2026 02:47:22 +0000
+Received: from CO1PEPF00012E63.namprd05.prod.outlook.com (2603:10b6:a03:505:cafe::8) by SJ2PR07CA0014.outlook.office365.com (2603:10b6:a03:505::7) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.11 via Frontend Transport; Sat, 4 Jul 2026 02:47:22 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.219.44) smtp.mailfrom=bnvgameroud04.onmicrosoft.com; dkim=pass (signature was verified) header.d=bnvgameroud04-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=bnvgameroud04.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of bnvgameroud04.onmicrosoft.com does not designate 209.85.219.44 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.219.44; helo=mail-qv1-f44.google.com;
+Received: from mail-qv1-f44.google.com (209.85.219.44) by CO1PEPF00012E63.mail.protection.outlook.com (10.167.249.72) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Sat, 4 Jul 2026 02:47:21 +0000
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-8f186025973so11315136d6.0 for <[recipient@recipientdomain]>; Fri, 03 Jul 2026 19:47:21 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783133241; cv=none; d=google.com; s=arc-20260327; b=qf3sbjOVCmodhPWOuiyjyA5R6VDx/4znIQxfjrPNTovUNdoj7xke/Dqa+YZXfP8PYn klVuw/orL+nC/GSQOnGenWDLc7QbRifusOAfZWy4mRk83pfTG4cpKQ8/MI30Ca5qrNoF ffRvvrY6v+vv33BAu6X0i42GpC46HKfFN+W1F65hrU/XFalrRDG8N7Vp9/yZo73olCZD 7zEN8/FLZLcXNrLzUOdpDVbOf9T86n7iJ/SO3tG2eBbXnXS87PC0BBuZFvXBV/g1y04N 5UmRsQHr1chHrwnuStv6QbPA2G35QUYdbal1OqLMk6CfsJxX06818apjBT9M7vWVo/w3 C6og==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=D/X8ZWDAUC4Kc7DTkWelmRUn0ajPtVnt5losWPwX8xk=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=cmkf37k+5j9WRV26+JiXtK/33wWBJmqI5fzYmm2YzRMB3k27ibNszUNWg5u0B7ALSJ DRIhQ3B+qB0gdw+Z7d1Xz748xfh0AfAi8UyxBgZpTAkoKUvm2IelUJB9cofN61PpNV3h 6YG+YI9pAQxTrCur/nX3BGBWX2YVm9k2jSqA3Rwle8/5R0M3dz+UpjhS77dmq3QpG+DK vTpr0BScrKnLo9cbcc9EZo84phjwuDQaUCXu0jt0ifeEQJc2oPxWOCXcOB6FcRz/f2EM 1AVN9zgFjeplJKdp+pk3EIKZdbRxCt15qcTY8EzabIJdVuvWrHoNIrbKaHZtruTlUroF prsQ==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bnvgameroud04-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1783133241; x=1783738041; darn=hotmail.com; h=to:subject:message-id:date:mime-version:from:from:to:cc:subject :date:message-id:reply-to; bh=D/X8ZWDAUC4Kc7DTkWelmRUn0ajPtVnt5losWPwX8xk=; b=gwZ7FyMu4jrbaaAIT0JBH7FyGYGj/ZveG28qC2iyYyQHN4GGF9yDqRvIn7j41kJl/V rCQ5nMT77drj0nND3KpHPOVYCRGTvi3DV1eqFuaGfVq7i42RtXC7iBnvRb0dJT/IY4jJ C7n8N5LOe+2la0GjRq+HgH95LVQfTts2AtOUrKCePGAmIsG0JUltJMvxXxZrsOngGMnt 4GcxTOJl8om2BtYI/53245O7QDL3OswFxB1KCYS3YWWJvD9P/zudmwuL4GRZ67FcwuLz T+j8caPLYsEEr5n09GmjLxsZ3DULbQCHbFiCJ22c/8R5yWkf/vjW6DeGq+xKeUPrhw8H ICdg==
+Received: from 452974603602 named unknown by gmailapi.google.com with HTTPREST; Fri, 3 Jul 2026 19:47:19 -0700
+Received: from 452974603602 named unknown by gmailapi.google.com with HTTPREST; Fri, 3 Jul 2026 19:47:19 -0700
+From: No Deposit to Play! <eden.carter@bnvgameroud04.onmicrosoft.com>
+Date: Fri, 03 Jul 2026 19:47:19 -0700
+Message-ID: <CA+odjqxmtKSiLUYAfAuyLKxGLP6UpOn=672uBj9a4CA8Bm3jJA@mail.gmail.com>
+Subject: 50 Free Spins, No Deposit Up for Grabs
+To: [recipient@recipientdomain]
+Return-Path: eden.carter@bnvgameroud04.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+SjvojHmwsDUldgVC40IpvLXAXDEwk4kvZtlUqd4YHUM2X4A2iZyvySxzOo8bvUi7JdH9QplQYS7gy1EBz5h5zHFbtqWgpmRDpC0BFwUn6i1xufRr7BQdsi5XqFb1VX9iXhAJzRdv6JRybTUGfDYtQFGXZgJtkR91nJ9gi2T3tW03TaT0zSyiVKuBoManFC7P9h51luSd [... 213841 other characters]
+
+GET 50 FREE SPINS
+
+Free For New Casino Players
+
+No Deposit Required.
+
+[recipient@recipientdomain]@hotmail.com [mailto:[recipient@recipientdomain]] 07-04-2026
+
+Play for free and win for real! Just activate your profile with your email below to start spinning.
+
+✉ Confirm Email: rodrigo-f-p@hotmail.com  [https://woondsplay.com/4tUfLq36424gMKs339vsywrgugro205JNKTNHMDOYVVMVE164627KOXI1627078o5]
+
+START SPINNING  [https://woondsplay.com/4DfEiw36424xjXq339cwatgvtbvg205IZZFFMWMPTYDGCW164627PZIC1627078k5]
+
+[http://woondsplay.com/rd/5FDoDB36424swyq339wmlemttsos205RFYRCJQCITWTNIW164627DNYS1627078c5]

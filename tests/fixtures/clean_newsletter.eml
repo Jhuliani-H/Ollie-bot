@@ -1,0 +1,61 @@
+Return-Path: <bounce@news.example.com>
+Authentication-Results: mx.receiver.example;
+ spf=pass smtp.mailfrom=news.example.com;
+ dkim=pass header.d=example.com;
+ dmarc=pass header.from=example.com
+Received: from mail.news.example.com (mail.news.example.com [192.0.2.10])
+ by mx.receiver.example; Mon, 2 Nov 2026 09:00:00 +0000
+From: Example Garden Weekly <newsletter@example.com>
+To: reader@example.org
+Subject: Example Garden Weekly: five tips for November
+Date: Mon, 2 Nov 2026 09:00:00 +0000
+Message-ID: <weekly-2026-11@example.com>
+List-Unsubscribe: <https://www.example.com/unsubscribe>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="garden-b1"
+
+--garden-b1
+Content-Type: text/plain; charset=utf-8
+
+Hello gardeners,
+
+This week: five ways to get your garden ready for winter.
+
+1. Plant spring bulbs before the ground freezes.
+2. Cover tender plants on cold nights.
+3. Rake leaves into a compost pile.
+4. Clean and oil your tools.
+5. Order seed catalogs for next year.
+
+Read the full article: https://www.example.com/blog/november-tips
+
+Happy gardening,
+The Example Garden team
+
+You receive this because you subscribed at example.com.
+Unsubscribe: https://www.example.com/unsubscribe
+
+--garden-b1
+Content-Type: text/html; charset=utf-8
+
+<html>
+<body style="background-color:#ffffff; color:#222222">
+  <h1>Five tips for November</h1>
+  <p>Hello gardeners,</p>
+  <p>This week: five ways to get your garden ready for winter.</p>
+  <ol>
+    <li>Plant spring bulbs before the ground freezes.</li>
+    <li>Cover tender plants on cold nights.</li>
+    <li>Rake leaves into a compost pile.</li>
+    <li>Clean and oil your tools.</li>
+    <li>Order seed catalogs for next year.</li>
+  </ol>
+  <p>Read the full article:
+    <a href="https://www.example.com/blog/november-tips">www.example.com/blog/november-tips</a></p>
+  <p>Happy gardening,<br>The Example Garden team</p>
+  <p style="font-size:12px; color:#666666">You receive this because you subscribed at example.com.
+    <a href="https://www.example.com/unsubscribe">Unsubscribe</a></p>
+</body>
+</html>
+
+--garden-b1--

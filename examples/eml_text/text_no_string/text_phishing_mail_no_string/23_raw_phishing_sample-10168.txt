@@ -1,0 +1,34 @@
+Received: from DSWPR10MB997886.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Fri, 3 Jul 2026 02:09:07 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail; b=e1r5OKJVvhbZQHyMlDqAXFJm4dntwy8hQpOv2Bxd3EoUonsrmz/Fho4CG7i7P/B10etMufbLv15AzJtZhnbLVNFPcMGc8hy+k55v3oajO94nUrQ9oMqNN+9zyaOFdnL4auKLOYf1oeryYuhKiDBWzYECImQk4nM0QeqJJ1MkYPRiBzH6hzYHGdlHB+UHLCItg02JS/pw4b/qgoL+C7MYEjOaYvqin48qzYDFxRAma/G61giyzQz3cfiTYf6s58PVIVbFHTH9VbSmL/trv4O2iJid1FyUR2tSwiWT2M/x5KPixfFx8iQOpOU6rK7F4wbAFUn/vD6gZLzj7IIIzpi/Jg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=yqrqrp0SZh1ILP9jfiX5zD1lg4WZbu2x+d/vEqOyWkg=; b=VrbgIXL+SAXZ9uaiIh10OO4Y0HTd+0yd6AgngC1x5yuPypLdKY/G/TfVhJZpDsTuJP9NrZBQfvPGI3UQ+UAJJylYJNPQMq5Dv8DtiAORp7zpgD0EGgHH9K9P9wvn72CePtlb5LMlww6E1nCMEoinAgNIWwvn0avghYRtMFFs2z/4Etq0XWUgU5LifE3dzP/OhghQz8cYfyzleN34MyHe5arURs1zpUuppj+b1uyWfuOpYwci2KOYpKGSEuF2njboo8UHd000UvV/kpZtthYNe9f7bvW3cLCGujV2c8rMLYAC0aQPxB18f2Jk4VKaxxKl+AsdYAwSbd4exIfSD11sUA==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.210.178) smtp.rcpttodomain=hotmail.com smtp.mailfrom=mlkftbfantay9954.onmicrosoft.com; dmarc=none action=none header.from=mlkftbfantay9954.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com; arc=fail (19)
+Received: from BL1P223CA0017.NAMP223.PROD.OUTLOOK.COM (2603:10b6:208:2c4::22) by DSWPR10MB997886.namprd10.prod.outlook.com (2603:10b6:8:369::6) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.8; Fri, 3 Jul 2026 02:09:05 +0000
+Received: from BL6PEPF00020E61.namprd04.prod.outlook.com (2603:10b6:208:2c4:cafe::44) by BL1P223CA0017.outlook.office365.com (2603:10b6:208:2c4::22) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.10 via Frontend Transport; Fri, 3 Jul 2026 02:09:05 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.210.178) smtp.mailfrom=mlkftbfantay9954.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com;dmarc=none action=none header.from=mlkftbfantay9954.onmicrosoft.com;compauth=fail reason=001
+Received-SPF: Fail (protection.outlook.com: domain of mlkftbfantay9954.onmicrosoft.com does not designate 209.85.210.178 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.210.178; helo=mail-pf1-f178.google.com;
+Received: from mail-pf1-f178.google.com (209.85.210.178) by BL6PEPF00020E61.mail.protection.outlook.com (10.167.249.22) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Fri, 3 Jul 2026 02:09:05 +0000
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-842338c18e0so48279b3a.1 for <[recipient@recipientdomain]>; Thu, 02 Jul 2026 19:09:05 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783044545; cv=none; d=google.com; s=arc-20260327; b=ghSFmzN0d4q72q+zHiOU73ThiQMlwVGsFKLVFjAlUHSRroONjWy4QPYEG4UCLp6Y6H OmjuFN7pFMRhIY7KTxEH51/HmAQOcHRxlL3x79Xnd/ROD3byGmN/jnVSFa466Cid6coY hpeAhDAN3ewsRB02/CCecioeATeivPL7hNhrpFgBYki8h1tAtMacGBYAAbdmcdkeGijY /TkM4pXQbQQaMO5dgmZDu8ZPMBwrIDrQ9grVaZn+U9rQZoVf35q62uh5p57yQqhbZyIN Uk/NNLqqI1v7sQlfsQxBHOjf7/gRKUvlQQt+SZHBCKjRTO3F1TafO9Bz5zxhRWpWSR4I Wwag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:from:dkim-signature:mime-version :feedback-id:cfbl-address :by kmta-mta-blue-0fee2b132fac4fb2d.servers.clovesoftware.com with smtp; 6 apr 2026 06; bh=yqrqrp0SZh1ILP9jfiX5zD1lg4WZbu2x+d/vEqOyWkg=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=UebCsb7PgPBqdBaf1WcD3qRpPSdIDKkCXUhqymI62qdFDYJJgfT9mbQRnLxt4XYjpC ORATb0sfzGOeOogItw/+HQcG3IeQw+Pi268KkjCAaEe9skUByIuKzEzvNHOlUKf/VISQ djPJzu4kk6iN05JE+efSqbCHQSG05WZ2uR6PeXLx5s6zeB1OuuGztkmPL9adhW7tHESE EhvTHLIDEv+DKebdLpwQf7B4cDeFTLTLhzJxu8BG2oosxelmOqZ7dl28LNLoVByYO0EX QtcBXK/Gm21JiCzHh6NkcNdvrFZOZrrZYbjUGyf+rgt0GsgEeWJYLpbaK9cI1NTMEho8 shsQ==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from 221116986117 named unknown by gmailapi.google.com with HTTPREST; Thu, 2 Jul 2026 22:09:02 -0400
+Received: from 221116986117 named unknown by gmailapi.google.com with HTTPREST; Thu, 2 Jul 2026 22:09:02 -0400
+Received: from unknown (HELO kmta-worker-prod-go-bbc5cd8f8-nks6v) (kmta-send@vmta.klaviyomail.com@10.6.254.211)
+CFBL-Address: fbl@kmta.shared.klaviyomail.com; report=arf
+Feedback-ID: VH9hQY:WGTeYe:29020409052:kl
+DKIM-Signature: a=rsa-sha256; bh=vwsa3/osqHBr6EZOThbQg/ufPaU2X45wBkhOpEp9xto=; c=relaxed/relaxed; d=send.workwithshadow.com; h=Message-ID:List-Unsubscribe:List-Unsubscribe-Post:From:To:CFBL-Address:Feedback-ID:Date:Subject:Subject:From:To:CC:Date:CFBL-Feedback-ID:CFBL-Address; s=mtd1; t=1775458627; v=1; b=K3QdzOzqdIidq9ayn32fYfvyNxfSd2wHx88ZDhpa62RT87oBrOfslohLWeSLGGFVbi2tUYfL DCsFehwH4NuF+bHAR+wJLhOCkl2K2gh6Ynzkua5LtGwHlbpsETnAhHGq0NC63rB69fqhJpRaF5h hp6EZfOojN/oUFaWRwoX1WFA=
+From: Rewards Center Support <hunter.jackson@mlkftbfantay9954.onmicrosoft.com>
+Date: Thu, 02 Jul 2026 22:09:02 -0400
+Message-ID: <CA+aTW8UcBC2i=Bvyqd_v8FowOhv6oCzJtij7b-KJQEVQ5zQyuA@mail.gmail.com>
+Subject: Final Reminder: Check Your Reward Status
+To: [recipient@recipientdomain]
+Return-Path: hunter.jackson@mlkftbfantay9954.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+haH6v9LRERypNyVBc6MZpG8ShpxJVNL6hCKK6XlkuKCiWY6KFqsEflum2OpjfUhLYjEEj8QjGonDyHdnBZxaoMMRBrv7J0emjyQ6LKoj18AOl7jNayAtD55zKprRhjN48Qc3vmdtvGEZEq0x3wrickryh3tZE2hg7WJkR7x43Z64dbIHYQNLn35Ebbv8H0qDqa9DZ0Ve [... 213865 other characters]
+Your Deposit 5396013678has been successfully received
+
+[http://cricktoon.org/4pNTwD22797JQkr540mmrkfwrsdg124LVIVMDDMQAVRRVJ105755RQGS647789E1]
+
+[http://cricktoon.org/5fjdUh22797THRk540fgkujdvhsj124DWVJZTSFYSHOWBL105755KCOB647789J1]

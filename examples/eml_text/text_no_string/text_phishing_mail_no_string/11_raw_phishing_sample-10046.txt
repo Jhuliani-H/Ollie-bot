@@ -1,0 +1,34 @@
+Received: from SN7PR10MB6475.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Tue, 7 Jul 2026 20:11:26 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail; b=XKf/YguBRWY8VUIJ0oLUP3NxutgKQ9Sm9Po21ERLErvgyfPMhtFPNH5WzoRxZuNdQBAqd7GKdrvU6h/VwDIow153UONqreR3t4h+BH38EZVdyF+JZP7sP7/9cG3EkFskiaolIIDuakYlA8HxIPfmZBug5VfBj+gjMQWDzy3LxXw+lnPV5HuBc58EVXrwpi0kZpL9j9EcURcvVupnMHaTnGUdofBpaRjomEeSxCudR33fUzFitX2o3NCNwfl7LvUuwYHxo8AFVM8BGfX5fM4ikRflQsitGwVveqy0dnloIufpdQWQsuCh/aaW1KtMqZCBDRHTQyikpb3klAY9P9fp5A==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=63paoLiyN+63oCxFP300T5qlVVFsXIOXha1Yg04qZXc=; b=eKrsDcHc+XLXSGFcRO28pn3Hk3vJ7NYnV1g/FOTW3aM2xI4L+hgHJy9yEidqB3zurJch8qqcaH05sQAmZ5SrNLPfBe7s3YsHjRdlAMswFbF1k5nXH8RqUzYfA1XKv6reas3ApdZ+xQv2FrzSrWu/CfXgAOivjqxFLQaTLZI6pluhHr2OETLQC63oKZy39nX29fESPt3wKO3Q8NHzwMKH5CgdJVqcmQxyJlk4X2PkD/Q+Iy6itjT3QX51GkJ84VUlclJSd6bt+soF54wwp6yC0TgRfaHAHAGsDiwP8WcfLQiSqJJmPksnRWL6Pw+QMbp7HTAeVEt/mKLWXUqOToScJg==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.167.47) smtp.rcpttodomain=hotmail.com smtp.mailfrom=cloudmatrixtech.onmicrosoft.com; dmarc=none action=none header.from=cloudmatrixtech.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com; arc=fail (19)
+Received: from BN9PR03CA0990.namprd03.prod.outlook.com (2603:10b6:408:109::35) by SN7PR10MB6475.namprd10.prod.outlook.com (2603:10b6:806:2a2::21) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.181.9; Tue, 7 Jul 2026 20:11:21 +0000
+Received: from MN1PEPF0000ECD5.namprd02.prod.outlook.com (2603:10b6:408:109:cafe::3e) by BN9PR03CA0990.outlook.office365.com (2603:10b6:408:109::35) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.202.9 via Frontend Transport; Tue, 7 Jul 2026 20:11:20 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.167.47) smtp.mailfrom=cloudmatrixtech.onmicrosoft.com; dkim=fail (signature did not verify) header.d=send.workwithshadow.com;dmarc=none action=none header.from=cloudmatrixtech.onmicrosoft.com;compauth=fail reason=001
+Received-SPF: Fail (protection.outlook.com: domain of cloudmatrixtech.onmicrosoft.com does not designate 209.85.167.47 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.167.47; helo=mail-lf1-f47.google.com;
+Received: from mail-lf1-f47.google.com (209.85.167.47) by MN1PEPF0000ECD5.mail.protection.outlook.com (10.167.242.133) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.181.6 via Frontend Transport; Tue, 7 Jul 2026 20:11:20 +0000
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5aeb77b3afbso4593972e87.1 for <[recipient@recipientdomain]>; Tue, 07 Jul 2026 13:11:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1783455080; cv=none; d=google.com; s=arc-20260327; b=qTJ9kuRb6T74ZR4gcFewx1gJJoKzsTFfMPUz05mNTDJhlnxNmGX4SoSE5SBWEj0xQE PfAvKacEqVZfNH9KzL8UROFp33DGhUCuVj8ZanB3bkVgLTCIyUlygoSPiN2xyzA92LZ2 c6ud4fqJIBVuRHrQS7D4Kh0i9yDn8wYNH9rUrB1QajTZdl6u8FmEqXYIyvQbQFyp0zhI cD9Z9aJ3VKqgct7bUIhZ9Iwn4HFxm8nLaROiCerZ77qblZYIokemlW2AP13g1rILULEx ZIwpieqh7QKiqrt8EP+WzLWi/ISv/rIfkqkJxICLECxtnvqpxZR8fBRxDOvkIAo1oOgV hwEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:from:dkim-signature:mime-version :feedback-id:cfbl-address :by kmta-mta-blue-0fee2b132fac4fb2d.servers.clovesoftware.com with smtp; 6 apr 2026 06; bh=63paoLiyN+63oCxFP300T5qlVVFsXIOXha1Yg04qZXc=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=WW7487UMFjO2NqIC9RDJUlSmfUdxbZkS9/bmZ9OqSZkrlCSUXK3llYhnlXvNPgFgFr 7zgm3Bm48ZDctadY7NtPuwjr15tb/Z0CftM1TDT2PNSq6ql1x3w6HUh6rs2sRGZkUVTz ToZAiw6o+WYa4BN8MNUeQdpoEo2R9PL7Y+sRjbfG6z351ki5C2MpBLBSFB+MJOPoA3/C eBkRRHSGTePtxJ3LeG9pC75YnEc6yIGJvWfU07y/U6y7mekKFpv8/xOeU7/UEw3uAygd q6pVh1YSxw21lDopJXSIxhimUhvKF2ZXnAk3mgPtr+pHU282nwYn8DrYwchaPlnx0mG6 jpRw==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from 661299424433 named unknown by gmailapi.google.com with HTTPREST; Tue, 7 Jul 2026 13:11:17 -0700
+Received: from 661299424433 named unknown by gmailapi.google.com with HTTPREST; Tue, 7 Jul 2026 13:11:17 -0700
+Received: from unknown (HELO kmta-worker-prod-go-bbc5cd8f8-nks6v) (kmta-send@vmta.klaviyomail.com@10.6.254.211)
+CFBL-Address: fbl@kmta.shared.klaviyomail.com; report=arf
+Feedback-ID: VH9hQY:WGTeYe:29020409052:kl
+DKIM-Signature: a=rsa-sha256; bh=vwsa3/osqHBr6EZOThbQg/ufPaU2X45wBkhOpEp9xto=; c=relaxed/relaxed; d=send.workwithshadow.com; h=Message-ID:List-Unsubscribe:List-Unsubscribe-Post:From:To:CFBL-Address:Feedback-ID:Date:Subject:Subject:From:To:CC:Date:CFBL-Feedback-ID:CFBL-Address; s=mtd1; t=1775458627; v=1; b=K3QdzOzqdIidq9ayn32fYfvyNxfSd2wHx88ZDhpa62RT87oBrOfslohLWeSLGGFVbi2tUYfL DCsFehwH4NuF+bHAR+wJLhOCkl2K2gh6Ynzkua5LtGwHlbpsETnAhHGq0NC63rB69fqhJpRaF5h hp6EZfOojN/oUFaWRwoX1WFA=
+From: PlinkoGoldTeam <quinn.martinez@cloudmatrixtech.onmicrosoft.com>
+Date: Tue, 07 Jul 2026 13:11:17 -0700
+Message-ID: <CALx0dt15aW-_pToBjZzRYFAnBN-2NwnWg8k1p_WnLQ7zQ-Kntg@mail.gmail.com>
+Subject: Re:VIP Access-Your deposit has been received -- Transaction 1498298899 07-07-2026
+To: [recipient@recipientdomain]
+Return-Path: quinn.martinez@cloudmatrixtech.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+IfQmOyBzFeUlEA30KkpcgDDrxpuqTY1mJ6SqWKdFp9wTDW6su3mBTa7sHeOtBEbuLcr8K5JYIdmZ87WtSrF31rvlowM9PYC2rek8imb86jHAq71E2cjHC067vRaxbCpuzZBz0mHTm5WjRHXRWGwwcJjaZ10ENEJgHdK24n0Rzt9UlIcBCs9lMZvVao49X9JO7vSO2AyR [... 213913 other characters]
+Your Deposit 5398298899has been successfully received
+
+[http://cricktoon.org/4BcaQO23207Fpct540lhrwtroutq124XQIBGIFNSJTPVWR105755VIRG670936k6]
+
+[http://cricktoon.org/5CmrXV23207mVQE540ueniamuwfc124WOYRIYGVTWXDLOH105755DMZD670936X6]

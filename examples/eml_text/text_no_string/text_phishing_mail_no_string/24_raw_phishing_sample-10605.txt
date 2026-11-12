@@ -1,0 +1,52 @@
+Received: from DM3PPF9E376D9DC.namprd10.prod.outlook.com (::1) by MW4PR10MB5749.namprd10.prod.outlook.com with HTTPS; Tue, 1 Sep 2026 22:13:32 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass; b=R9cd8L0vg5RWfjL2JoSQCa6oIwJrtmNYaaUgYYCtrvn2u2IsRPo2yxck37EdDBXPpgXNOvfDPPD1QoQEftpobD775xSPsuXzIveW9EbZ9Vrf76OysCQzg2TcvSYAJ738DGrja0UZQF7tOD9aoYULPQ1zB0Y8GrTVwSadsuBHmacCMHqWM8jCTAmle85vfU/cSUBO/JEj3w3gyasXuUSh5//Tjeped6VPM5/kHtirtl9TIL6Gy61HWo5S7+JlJTK6iFmIEf3JWkwBXmfFuYVp+biH00WqzJlINtxmkEPY5W8aw2na5BfNmtmuPLxSFS+DRdbX8XztNudYTWAca2sX0g==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=5+jClHm2NSXHBcUqDMoVp86tWqT2NNrro3tYWFGlShE=; b=FdDidfn7IbquBWNJRcGyhcCMl40jB6c211zz1jD7LGUZdzxolZrmoNgrKQh4Ej/qlR6HFDlN6ndYfqudRscrGA5LLY5BYdT7RGDKy/Qr13HJvjwfVnRJ8poXxKSekAcenyUWl0HlvYRQolOe85WDFznzNYI4wj9INFq7SESRpCTmn0o4a3yii8He1E5iNs7zIXPCr4Omemk0xHqC4DqEub37rVPsMhYIWso1PY/cVjWYZxAZbB7zUIncjUpFSTWc+vojMFKb0y3SoqASyEftchrUiKAVrt3DQmvfxuP64+Ob+fBQiYelNwYw2vc4rjfK7aUTcwvmosEBlmf4cDxOGQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is 209.85.214.169) smtp.rcpttodomain=hotmail.com smtp.mailfrom=qsdgoaldrafthq01.onmicrosoft.com; dmarc=none action=none header.from=qsdgoaldrafthq01.onmicrosoft.com; dkim=pass (signature was verified) header.d=qsdgoaldrafthq01-onmicrosoft-com.20251104.gappssmtp.com; arc=pass (0 oda=0 ltdi=1)
+Received: from AM9P195CA0030.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:21f::35) by DM3PPF9E376D9DC.namprd10.prod.outlook.com (2603:10b6:f:fc00::c3a) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.382.10; Tue, 1 Sep 2026 22:13:29 +0000
+Received: from AM4PEPF00027A66.eurprd04.prod.outlook.com (2603:10a6:20b:21f:cafe::6e) by AM9P195CA0030.outlook.office365.com (2603:10a6:20b:21f::35) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.382.10 via Frontend Transport; Tue, 1 Sep 2026 22:13:28 +0000
+Authentication-Results: spf=fail (sender IP is 209.85.214.169) smtp.mailfrom=qsdgoaldrafthq01.onmicrosoft.com; dkim=pass (signature was verified) header.d=qsdgoaldrafthq01-onmicrosoft-com.20251104.gappssmtp.com;dmarc=none action=none header.from=qsdgoaldrafthq01.onmicrosoft.com;
+Received-SPF: Fail (protection.outlook.com: domain of qsdgoaldrafthq01.onmicrosoft.com does not designate 209.85.214.169 as permitted sender) receiver=protection.outlook.com; client-ip=209.85.214.169; helo=mail-pl1-f169.google.com;
+Received: from mail-pl1-f169.google.com (209.85.214.169) by AM4PEPF00027A66.mail.protection.outlook.com (10.167.16.91) with Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.382.8 via Frontend Transport; Tue, 1 Sep 2026 22:13:28 +0000
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2d7200b2e15so3500345ad.3 for <[recipient@recipientdomain]>; Tue, 01 Sep 2026 15:13:28 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1788300807; cv=none; d=google.com; s=arc-20260327; b=rtkLyhCKOzwE1nP0XxxLQFmtLEl9xHoeMLFsVb3DO5k3ma7QJhMZUn8z9aur0waPnP Wb1gUOlRA5aL0N2nhMbdWSgqwehrmX9PTiMwsdKQXWavViDqf1WAhx3/FrtCdi22N/9r IZwBrY+bguQ35fVutegrcoqbBtmcsR0qvYnkTNg+Xdqnb0OwwT5mYf9ydEYLv9cIaDx7 iLSL6cDz6MC+xkMDiOYf7uFRhHpefxjekNa7tcUqwPbBqbl3KUQzt2wE7lgkr0zTdjLq /RgvuLY4izloOdNMOh0GkV1BLMSJ3Nn9CaK+pe996LQrvpBwXc3uvDdx/t30mOWuT/+E wDwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:mime-version:from:dkim-signature; bh=5+jClHm2NSXHBcUqDMoVp86tWqT2NNrro3tYWFGlShE=; fh=VrTfz0XidPASn7FsQj739/CVZZukwSnZToehA0l5x04=; b=p9Qv3IafNwhw1Vapt2iVZFcmM999a1wAe5SvLHfqdx77JQ9TS/vpFBtgkzwGwAR61p 6EQHiGoPGFI8CRz4j7XZVAk2wz/ETCkbDGXXrPREPY9aJPhEtFTKSpHE5GpAENW8o0kL Bb3EgCD8l5/2ZWq8owc/XpHAm79kQLWbfuEPO20nFSf5aw69UzWbvQrvrpmWcRMHjQfK jTwPqVrXVtZQ419UN280gVQSu1SIJhQznHs8iyl45nJRaQwIqDzAhOemiFUSzqKH4g+4 EhY8A+yRAQH7kos+wKNM/qZsUmn70j6Sv8mB+uSs90DcbOBvcTLrlRDZO+zT5K1DMhlS XQlw==; darn=hotmail.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qsdgoaldrafthq01-onmicrosoft-com.20251104.gappssmtp.com; s=20251104; t=1788300807; x=1788905607; darn=hotmail.com; h=content-type:to:subject:message-id:date:mime-version:from:from:to :cc:subject:date:message-id:reply-to:content-type; bh=5+jClHm2NSXHBcUqDMoVp86tWqT2NNrro3tYWFGlShE=; b=lR7EIky/gdapSnBrU1pAmepQzOHyNPA4v8qgcu474jmF17rV/OpyHSxMFq++nd10h/ dN0avaikirz5dUYvxW0xUt+I7TwKotN/WgNwCmNhaaEDxpK1Pg4TCtzXaGQFtc8IpkG/ /44elfeqed4jDlqbTMzOeqwVLqjrSPNhg5e8Mw1kgJvm4Y7NGE+wbar2z61sggkrpobG mkOLmrJ7jTpeS5GDeFQDhvl3kY9vTjgTz7CRh9oKx1RL6QWRLUNV01cOwC3P4w0zI+xl P8TBr8HLjODDFlwXmzMa2oRNu98hVrl952ZRIyIIUk4KeG2SpN2vuf0DpcllCGuFQhsC O1vw==
+Received: from 244077288011 named unknown by gmailapi.google.com with HTTPREST; Tue, 1 Sep 2026 15:13:25 -0700
+Received: from 244077288011 named unknown by gmailapi.google.com with HTTPREST; Tue, 1 Sep 2026 15:13:25 -0700
+From: 💰Spinrise Bonus Inside💰 <jesse.thomas@qsdgoaldrafthq01.onmicrosoft.com>
+Date: Tue, 01 Sep 2026 15:13:25 -0700
+Message-ID: <CAF197b2Bqcy32GHLnro356WbZg9LO7VGOat6ibFKcuC5w=X2ng@mail.gmail.com>
+Subject: Attention, your golden ticket is ready to be picked up!
+To: [recipient@recipientdomain]
+Return-Path: jesse.thomas@qsdgoaldrafthq01.onmicrosoft.com
+
+------------------------------------------------------------------------
+
+pyS3B3ZLwfJ5otBkr0vEK9jLo47SA5qqiCZknf43JGNEdKHN0vUixMuSLI8XsBa1Y1sPTHpkv8NSmj6NBv6zkYfRuwMBkkSCimwJGO3mM1TcAxENr8CA4sWJ73Esk6iwWeO58zxHwAYXnF8PDdBxOKhPKkVL0ObaPxY3DZpfUfNqtlQdJ2P9GpTRNUQBK5yzeHJRHTqN [... 213841 other characters]
+
+welcome pack $5,555 B0NUS + 243 FS
+
+[https://casinosbonuss.com/index.php?search=4&d57427&qzbjv=770-205&lm=164627QNTZ2239905&sd=4&page=8WSgl3kzPJS3Ggu]
+
+Take Your Chance [https://casinosbonuss.com/index.php?search=4&d57427&xdxez=770-205&lm=164627RRPK2239905&sd=4&page=szR5zGbOontthTO]
+
+The Thrill Begins at Spinrise! [https://casinosbonuss.com/index.php?search=4&d57427&eyegf=770-205&lm=164627XAAH2239905&sd=4&page=TpJ7bwzIyjdpUSd]
+
+Are you looking for an exciting new gaming destination? Spinrise is the right place for you!
+
+Although new to the scene, its innovative approach is already making waves.
+
+Expect top-tier entertainment, a dynamic game collection, and rewarding offers every day.
+
+Start with an exciting bonus of up to $5,555 plus 243 FS on your first deposits and enjoy endless gaming fun.
+
+Whether you love slot action or live tables - there is plenty to explore!
+
+Feel the Thrill [https://casinosbonuss.com/index.php?search=4&d57427&glvir=770-205&lm=164627ZSIO2239905&sd=4&page=7mU1EdikTPlNVZN]
+
+[https://casinosbonuss.com/index.php?search=4&d57427&pibqw=770-205&lm=164627HSYZ2239905&sd=4&page=1ksELfAdcqvM3S7]
+
+Offer only applies to new players. Gambling is a leisure activity. Whether you or someone you know choose to gamble, it is important to understand that gambling comes with potential risks. Pay attention to signs like an urgent need to keep gambling, growing frequency of gambling, borrowing money for the activity or unhappy feeling because of it. Playing smart and safe is very important, and if you see addiction signs, do not hesitate to ask for help.
+
+[http://casinosbonuss.com/rd/index.php?search=5&d57427&npgew=770-205&lm=164627SFYS2239905&sd=4&page=d8aBxpKax83atGn]   ```
