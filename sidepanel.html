@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ollie Email Scanner</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+   </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <img class="brand-mark" src="logo-filled.png" alt="Ollie logo">
+        <div>
+          <div class="eyebrow">EMAIL SAFETY SCANNER</div>
+          <h1>OLLIE</h1>
+        </div>
+        <span class="connection-pill"><span class="status-dot"></span>Not connected</span>
+      </header>
+
+      <section class="intro-block feathered">
+        <h2>Check before you click.</h2>
+        <p>Ollie reviews an email and explains anything that deserves a closer look.</p>
+        <div id="scan-button-root">
+          <button id="scan-button" class="frutiger-button inactive" type="button" disabled>
+            <span class="inner">
+              <span class="top-white" aria-hidden="true"></span>
+              <span class="text">Select an Email</span>
+            </span>
+          </button>
+          <p class="button-hint">Open a message in Gmail to enable Ollie.</p>
+          <p id="scan-click-notice" class="scan-notice" hidden></p>
+        </div>
+      </section>
+
+      <section id="response" class="response" aria-live="polite" aria-label="Ollie response">
+        <div class="response-empty" id="empty-state">
+          <img class="response-ollie" src="OllieWink.png" alt="Ollie">
+          <h2 id="response-heading">Ollie’s response will appear here</h2>
+          <p>Scan an email to see a summary, risk level, and the evidence behind it.</p>
+        </div>
+
+        <div id="sample-state" hidden>
+          <div class="preview-label"><span class="preview-dot"></span> SAMPLE PREVIEW · NOT A LIVE SCAN</div>
+          <div class="verdict-card">
+            <div class="verdict-topline">
+              <span class="risk-badge">Suspicious</span>
+              <span class="confidence">Confidence <strong>86%</strong></span>
+            </div>
+            <h2 id="sample-response-heading">Pause before interacting with this email.</h2>
+            <p class="verdict-copy">The message has signals that could indicate a deceptive link. Verify the sender through a separate trusted channel before taking action.</p>
+          </div>
+
+          <div class="response-section">
+            <h3><u>What Ollie noticed</u></h3>
+            <article class="finding-card">
+              <span class="finding-number">01</span>
+              <div><strong>Link destination needs review</strong><p>A link uses plain HTTP, so the connection to its destination is not encrypted.</p></div>
+              <span class="finding-level">REVIEW</span>
+            </article>
+            <article class="finding-card">
+              <span class="finding-number">02</span>
+              <div><strong>Sender details don’t fully match</strong><p>The reply address differs from the address shown as the sender.</p></div>
+              <span class="finding-level">REVIEW</span>
+            </article>
+          </div>
+
+          <div class="response-section evidence-section">
+            <h3><u>Evidence</u></h3>
+            <details>
+              <summary>View extracted email details <span>＋</span></summary>
+              <div class="evidence-table">
+                <div><span>Sender</span><code>Alex Morgan &lt;alex@company.example&gt;</code></div>
+                <div><span>Reply-to</span><code>support@company-help.example</code></div>
+                <div><span>Link</span><code>http://account-check.example/login</code></div>
+                <div><span>Body text</span><code>“Review your account today to avoid interruption.”</code></div>
+              </div>
+            </details>
+          </div>
+
+          <p class="sample-disclaimer">This is example content to preview the interface. Ollie has not scanned your email.</p>
+          <button id="clear-button" class="text-button" type="button">Clear preview</button>
+        </div>
+      </section>
+
+      <footer>Ollie’s findings are guidance. Always verify sensitive requests independently.</footer>
+    </main>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>
