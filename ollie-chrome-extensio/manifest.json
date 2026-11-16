@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Ollie Email Check",
+  "version": "0.1.2",
+  "icons": {
+  "16": "icon-16.png",
+  "48": "icon-32.png",
+  "128": "icon-128.png"
+  },
+  "description": "Scan pasted or saved email content with local Ollie checks.",
+  "minimum_chrome_version": "114",
+  "permissions": ["sidePanel"],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["gmail-content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Open Ollie"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "dist/sidepanel.html"
+  }
+  
+}
