@@ -108,7 +108,8 @@ def test_real_local_ocr(client):
     if not shutil.which('tesseract'):
         pytest.skip('Local Tesseract is not installed')
     image=Image.new('RGB',(1200,160),'white')
-    font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',36)
+    # Pillow bundles this font, so the test needs no OS-specific font files.
+    font=ImageFont.load_default(size=36)
     ImageDraw.Draw(image).text((20,45),'Urgent payment required within twenty minutes',font=font,fill='black')
     buf=io.BytesIO(); image.save(buf,format='PNG')
     ocr=read_screenshot(buf.getvalue())
