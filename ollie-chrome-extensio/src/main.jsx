@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Button from "./button.jsx";
+import { getGoogleAccessToken } from "./oauth.js";
 
 function ScanButton() {
   const [emailSelected, setEmailSelected] = useState(false);
