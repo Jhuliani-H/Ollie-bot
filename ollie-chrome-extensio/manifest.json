@@ -7,9 +7,15 @@
   "48": "icon-32.png",
   "128": "icon-128.png"
   },
-  "description": "Scan pasted or saved email content with local Ollie checks.",
+  
+ "description": "Scan pasted or saved email content with local Ollie checks.",
   "minimum_chrome_version": "114",
-  "permissions": ["sidePanel"],
+  "permissions": ["sidePanel", "identity"],
+  "oauth2": {
+    "client_id": "388970923989-7n9ln23qm0dica2g4ovoptbg8eu910kp.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly"
+    ]},
   "content_scripts": [
     {
       "matches": ["https://mail.google.com/*"],
