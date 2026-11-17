@@ -1,7 +1,9 @@
 """Independent visual-check endpoint for the extension integration team."""
 import hashlib
+from pathlib import Path
 
 from fastapi import APIRouter, File, Form, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, ValidationError
 
 from app.errors import ApiError
@@ -21,6 +23,33 @@ class VisualCheckResponse(BaseModel):
 
 def visual_router(max_upload_bytes: int) -> APIRouter:
     router = APIRouter()
+    web = Path(__file__).parent / "web"
+
+    @router.get("/visual-test", include_in_schema=False)
+    def visual_test_page() -> FileResponse:
+        return FileResponse(web / "index.html")
+
+    @router.get("/visual-assets/{name}", include_in_schema=False)
+    def visual_asset(name: str) -> FileResponse:
+        if name not in {"demo.js", "demo.css"}:
+            raise ApiError(404, "not_found")
+        return FileResponse(web / name)
+
+    @router.post("/v1/visual-demo", tags=["visual"])
+    def local_visual_demo(file: UploadFile = File(...)) -> dict:
+        """Local upload, automatic screenshot, snapshot and visual findings. Not Gmail."""
+        from app.visual.demo import run_local_preview
+        if not (file.filename or "").lower().endswith(".eml") and file.content_type != "message/rfc822":
+            raise ApiError(415, "unsupported_file_type")
+        raw = file.file.read(max_upload_bytes + 1)
+        if len(raw) > max_upload_bytes:
+            raise ApiError(413, "file_too_large")
+        try:
+            parsed = parse_email(raw)
+        except ParseError as exc:
+            raise ApiError(400, exc.code) from None
+        return run_local_preview(raw, parsed)
+
 
     @router.post("/v1/visual-checks", response_model=VisualCheckResponse, tags=["visual"])
     def check_visual(

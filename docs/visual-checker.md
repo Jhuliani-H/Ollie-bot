@@ -176,3 +176,49 @@ matching raw email through the team's retrieval flow, call the integration hook,
 and inspect the returned evidence. Repeat with a long scrolled email, blocked
 images, two expanded messages, and switching messages during capture. Gmail's
 private `.a3s`/`data-legacy-message-id` selectors can change and must be maintained.
+
+## Local upload and visual testing page
+
+Open `/visual-test` on your local backend to upload an `.eml` and generate the
+preview, screenshot and snapshot automatically. No JSON copying, analysis ID,
+manual screenshot, Gmail account, or Chrome extension is required for this page.
+
+On Windows, in VS Code's terminal with your virtual environment activated:
+
+```powershell
+python -m pip install -r requirements-visual-demo.txt
+python -m playwright install chromium
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/visual-test`, choose an email such as
+`tests/fixtures/phish_prompt_injection.eml`, and click **Preview and compare**.
+You will see the rendered picture, extracted body text, source-hidden text,
+OCR words, and five visual findings. Tesseract must be on PATH for OCR; the
+page shows an explicit unavailable status if it cannot run. On Linux, browser
+system libraries may also be needed (`python -m playwright install --with-deps chromium`).
+
+This optional page adds `playwright` and `nh3` dependencies. It uses the same
+capture collector and comparison functions as the extension, but renders an
+independent, sanitized view in a temporary local Chromium process. The first
+HTML body is rendered, with plain-text fallback. Safe inline raster images using
+CID or data URLs can appear; remote images are blocked. HTML is sanitized,
+stylesheet blocks and active content are removed, page scripts are disabled,
+and browser network requests are aborted. Email markup is never inserted into
+the testing page: it displays only a generated PNG and text through textContent.
+
+The preview viewport is 1000 × 1000 CSS pixels. Long messages, blocked images,
+and ambiguous visibility are marked partial. Sanitization can itself cause
+source/display differences; this is a local debugging tool, not an exact Gmail
+simulation, a production rendering service, or a phishing verdict. Run the backend
+on loopback. Raw uploads and screenshots are not saved by this endpoint. Displayed
+text panels are limited to 20,000 characters, and only one renderer runs at a time.
+The existing `/v1/visual-checks` API and Gmail capture integration remain available.
+
+API: `POST /v1/visual-demo` accepts just multipart `file`. It returns the generated
+picture, coverage, parsed/OCR text and evidence. Missing browser/dependency setup
+and a busy renderer return actionable 503 errors. To validate the optional page:
+
+```powershell
+python -m pytest tests/test_visual_demo.py -q
+```
