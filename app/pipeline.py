@@ -13,11 +13,14 @@ Logging rule: only analysis ids, counts, timings and our own verdicts are
 logged. Never email text, addresses, or excerpts.
 """
 
+import hashlib
 import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from app.visual.models import VisualSnapshot
+from app.visual.checker import OCRResult, compare_view
 from app.db import AnalysisRepository
 from app.detectors import DetectorContext, run_detectors
 from app.evidence import build_evidence, rule_score
@@ -52,6 +55,8 @@ def analyze_email(
     limits: ParseLimits = DEFAULT_LIMITS,
     on_status: Callable[[AnalysisStatus], None] | None = None,
     on_evidence: Callable[[list[EvidenceRow]], None] | None = None,
+    visual_snapshot: VisualSnapshot | None = None,
+    visual_ocr: OCRResult | None = None,
 ) -> AnalysisResult:
     """Run the whole pipeline on one email.
 
@@ -62,6 +67,8 @@ def analyze_email(
         limits: Parser safety limits.
         on_status: Called with "parsing", "analyzing", "judging" as each step starts.
         on_evidence: Called with the evidence table as soon as it exists.
+        visual_snapshot: Optional client capture bound to raw bytes by SHA-256.
+        visual_ocr: Optional local OCR result for that capture; never sent directly to the judge.
 
     Returns:
         The evidence, rule score and final report.
@@ -84,7 +91,12 @@ def analyze_email(
         raise AnalysisFailed(exc.code) from exc
 
     notify("analyzing")
-    evidence = build_evidence(run_detectors(email, ctx))
+    findings = run_detectors(email, ctx)
+    if visual_snapshot is not None:
+        if hashlib.sha256(raw).hexdigest() != visual_snapshot.raw_sha256:
+            raise AnalysisFailed("invalid_request")
+        findings.extend(compare_view(email, visual_snapshot, visual_ocr))
+    evidence = build_evidence(findings)
     score = rule_score(evidence)
     if on_evidence:
         on_evidence(evidence)
