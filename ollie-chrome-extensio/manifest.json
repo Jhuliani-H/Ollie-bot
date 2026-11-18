@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "name": "Ollie Email Check",
   "version": "0.1.2",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuIfi2PDTxQweLYbk7xHgZ4L+2RqqCSXo8X33zpIOJ8TgM7Cv8wmJLMeyZAckE75bZRHaQ0S4MqPtYir+HyudItz0js9ADKSxO2bcjRdyMhjp8HhsnAYHiOEHkrHJ4dNBER+vXt3MAT8m78bVnT/M5ah6YZjzsG8/oV3rog+y9xM3j4d/WM9UIiz0clqXjS59Iq/Xz02ihac/ApOlE8kLlzuwe0kp22RdL2mFZ6lcleJ6yk/Ms9YQRu9XgCrpIbwGRfEMvrn1KhRe9JNe9w78cHZWAohuQJ+hmfNNZgS8YRHUGPQOlD49zH+T/ig/gtQCxDiQcHZubNGWegbAGxnMQQIDAQAB",
   "icons": {
     "16": "icon-16.png",
     "48": "icon-32.png",
