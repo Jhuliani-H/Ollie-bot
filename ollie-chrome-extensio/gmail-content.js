@@ -1,6 +1,6 @@
-function hasOpenGmailMessage() {
+function selectedMessageId() {
   const messageBodies = document.querySelectorAll('[role="main"] .a3s');
-  return [...messageBodies].some((element) => {
+  const visibleBodies = [...messageBodies].filter((element) => {
     const style = getComputedStyle(element);
     const rect = element.getBoundingClientRect();
     return style.display !== "none"
@@ -8,13 +8,18 @@ function hasOpenGmailMessage() {
       && rect.width > 0
       && rect.height > 0;
   });
+  // An expanded conversation can contain multiple messages. Require one
+  // unambiguous choice rather than sending a different message to the API.
+  if (visibleBodies.length !== 1) return null;
+  const id = visibleBodies[0].closest("[data-legacy-message-id]")?.dataset.legacyMessageId;
+  return /^[a-f0-9]+$/i.test(id ?? "") ? id : null;
 }
 
 let lastReportedState;
 let reportTimer;
 
 function reportEmailState() {
-  const emailOpen = hasOpenGmailMessage();
+  const emailOpen = Boolean(selectedMessageId());
   if (emailOpen === lastReportedState) return;
   lastReportedState = emailOpen;
   chrome.runtime.sendMessage({ type: "OLLIE_EMAIL_STATE", emailOpen }).catch(() => {});
@@ -22,7 +27,9 @@ function reportEmailState() {
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type === "OLLIE_GET_EMAIL_STATE") {
-    sendResponse({ emailOpen: hasOpenGmailMessage() });
+    sendResponse({ emailOpen: Boolean(selectedMessageId()) });
+  } else if (message?.type === "OLLIE_GET_MESSAGE_ID") {
+    sendResponse({ messageId: selectedMessageId() });
   }
 });
 
