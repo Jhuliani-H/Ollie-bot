@@ -1,22 +1,22 @@
 import React from "react";
 import styled from "styled-components";
 
-const Button = ({ emailSelected, onScan }) => (
+const Button = ({ emailSelected, busy, onScan }) => (
   <StyledWrapper>
     <button
       id="scan-button"
       className={`frutiger-button ${emailSelected ? "active" : "inactive"}`}
       type="button"
-      disabled={!emailSelected}
+      disabled={!emailSelected || busy}
       onClick={onScan}
     >
       <span className="inner">
         <span className="top-white" aria-hidden="true" />
-        <span className="text">{emailSelected ? "Scan This Email" : "Select an Email"}</span>
+        <span className="text">{busy ? "Scanning…" : emailSelected ? "Scan This Email" : "Select an Email"}</span>
       </span>
     </button>
     <p className="button-hint" role="status">
-      {emailSelected ? "Email selected · ready to scan" : "Open a message in Gmail to enable Ollie."}
+      {emailSelected ? "Email selected · ready to scan" : "Expand one message in Gmail to enable Ollie."}
     </p>
   </StyledWrapper>
 );

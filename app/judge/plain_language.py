@@ -27,6 +27,16 @@ class CheckMeaning:
 
 
 CHECK_MEANINGS: dict[str, CheckMeaning] = {
+    "visual_capture": CheckMeaning("whether the displayed message could be captured completely",
+        "Only part of the displayed message could be checked."),
+    "visual_text_match": CheckMeaning("whether the displayed words agree with the extracted message",
+        "Some extracted words differ from what the email displays."),
+    "visual_hidden_text": CheckMeaning("whether the displayed message hides words found in its source",
+        "Some words in the email are hidden from the reader."),
+    "visual_link_target": CheckMeaning("whether displayed links lead to the same place as matching links in the source",
+        "A displayed link leads somewhere different from the matching link in the source."),
+    "visual_image_text": CheckMeaning("whether words inside the picture agree with the message text",
+        "Some words in the picture were absent from the extracted text; reading errors may explain this."),
     # --- who really sent it ---
     "spf": CheckMeaning(
         "whether the computer that sent the email is allowed to send email for the sender's organization",

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollie · Visual email test</title>
+  <link rel="stylesheet" href="/visual-assets/demo.css">
+  <script src="/visual-assets/demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">OLLIE · LOCAL TEST TOOL</p><h1>See what the email shows.</h1>
+      <p>Upload an email to compare its extracted text with a local browser preview.</p></header>
+    <aside>This preview uses a local rendering, not Gmail. Remote images and active content are blocked.
+      Findings describe visual differences; they are not a phishing verdict.</aside>
+    <form id="upload-form">
+      <label for="email">Email file (.eml)</label>
+      <input type="file" id="email" name="file" accept=".eml,message/rfc822" required>
+      <button id="run" type="submit">Preview and compare</button>
+    </form>
+    <p id="status" role="status" aria-live="polite">Choose an .eml file to begin. No snapshot JSON is needed.</p>
+    <section id="results" hidden aria-label="Comparison results">
+      <h2 id="subject"></h2>
+      <p id="scope"></p>
+      <div class="columns">
+        <section class="panel"><h2>Rendered email</h2><img id="preview" alt="Captured local rendering of the uploaded email"></section>
+        <section class="panel"><h2>Extracted text</h2><pre id="parsed"></pre>
+          <details><summary>Hidden text found in the source</summary><pre id="hidden-text"></pre></details>
+          <h2>Words read from the picture</h2><p id="ocr-status"></p><pre id="ocr-text"></pre>
+        </section>
+      </div>
+      <section><h2>Visual findings</h2><div id="findings"></div></section>
+      <p id="notes" class="muted"></p>
+    </section>
+  </main>
+</body>
+</html>

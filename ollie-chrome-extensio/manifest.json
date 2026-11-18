@@ -2,18 +2,28 @@
   "manifest_version": 3,
   "name": "Ollie Email Check",
   "version": "0.1.2",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuIfi2PDTxQweLYbk7xHgZ4L+2RqqCSXo8X33zpIOJ8TgM7Cv8wmJLMeyZAckE75bZRHaQ0S4MqPtYir+HyudItz0js9ADKSxO2bcjRdyMhjp8HhsnAYHiOEHkrHJ4dNBER+vXt3MAT8m78bVnT/M5ah6YZjzsG8/oV3rog+y9xM3j4d/WM9UIiz0clqXjS59Iq/Xz02ihac/ApOlE8kLlzuwe0kp22RdL2mFZ6lcleJ6yk/Ms9YQRu9XgCrpIbwGRfEMvrn1KhRe9JNe9w78cHZWAohuQJ+hmfNNZgS8YRHUGPQOlD49zH+T/ig/gtQCxDiQcHZubNGWegbAGxnMQQIDAQAB",
   "icons": {
-  "16": "icon-16.png",
-  "48": "icon-32.png",
-  "128": "icon-128.png"
+    "16": "icon-16.png",
+    "48": "icon-32.png",
+    "128": "icon-128.png"
   },
-  "description": "Scan pasted or saved email content with local Ollie checks.",
+  "description": "Analyze an open Gmail message with the local Ollie API.",
   "minimum_chrome_version": "114",
-  "permissions": ["sidePanel"],
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "identity"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://mail.google.com/*"],
-      "js": ["gmail-content.js"],
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "visual-content.js",
+        "gmail-content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -25,6 +35,15 @@
   },
   "side_panel": {
     "default_path": "dist/sidepanel.html"
+  },
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "https://gmail.googleapis.com/*"
+  ],
+  "oauth2": {
+    "client_id": "388970923989-7n9ln23qm0dica2g4ovoptbg8eu910kp.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly"
+    ]
   }
-  
 }

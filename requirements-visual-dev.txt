@@ -1,0 +1,2 @@
+-r requirements-visual.txt
+playwright>=1.50

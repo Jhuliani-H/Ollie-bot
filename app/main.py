@@ -35,6 +35,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.formparsers import MultiPartParser
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.visual.api import visual_router
 from app.config import PROJECT_ROOT, Settings, get_settings
 from app.db import AnalysisRepository, create_db_engine, init_db
 from app.detectors import DetectorContext
@@ -74,16 +75,18 @@ class BodySizeLimitMiddleware:
     about Content-Length or leave it out).
     """
 
-    def __init__(self, app: ASGIApp, max_bytes: int) -> None:
+    def __init__(self, app: ASGIApp, max_bytes: int, visual_max_bytes: int | None = None) -> None:
         self.app = app
         self.max_bytes = max_bytes
+        self.visual_max_bytes = visual_max_bytes or max_bytes
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
+        max_bytes = self.visual_max_bytes if scope.get("path") == "/v1/visual-checks" else self.max_bytes
         declared = dict(scope.get("headers", [])).get(b"content-length")
-        if declared is not None and declared.isdigit() and int(declared) > self.max_bytes:
+        if declared is not None and declared.isdigit() and int(declared) > max_bytes:
             await _send_too_large(send)
             return
 
@@ -95,7 +98,7 @@ class BodySizeLimitMiddleware:
             message = await receive()
             if message["type"] == "http.request":
                 received += len(message.get("body", b""))
-                if received > self.max_bytes:
+                if received > max_bytes:
                     raise _BodyTooLarge()
             return message
 
@@ -233,7 +236,8 @@ def create_app(
         description="Upload a suspicious .eml; get a verdict backed by an evidence table.",
         lifespan=lifespan,
     )
-    app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_upload_bytes + _MULTIPART_OVERHEAD)
+    app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_upload_bytes + _MULTIPART_OVERHEAD,
+                       visual_max_bytes=settings.max_upload_bytes + 6 * 1024 * 1024 + 1_000_000 + _MULTIPART_OVERHEAD)
     app.middleware("http")(security_headers)
 
     # ---- error handlers: every error becomes {"error": {"code", "message"}} ----
@@ -258,6 +262,8 @@ def create_app(
     async def handle_unexpected(request: Request, exc: Exception) -> JSONResponse:
         logger.error("unhandled %s on %s %s", type(exc).__name__, request.method, request.url.path)
         return JSONResponse({"error": error_detail("internal_error").model_dump()}, status_code=500)
+
+    app.include_router(visual_router(settings.max_upload_bytes), dependencies=[Depends(require_api_token)])
 
     # ---- API routes ----
     @app.get("/v1/health", response_model=HealthResponse, tags=["system"])
