@@ -23,6 +23,14 @@ async function getGmailMessage(messageId) {
   if (response.status === 404) {
     throw new Error("Gmail could not find this message. Make sure Chrome authorized the account that owns it.");
   }
+  if (response.status === 403) {
+    const payload = await response.json().catch(() => null);
+    const detail = payload?.error;
+    const reason = detail?.details?.find?.(entry => entry?.reason)?.reason ?? detail?.errors?.[0]?.reason;
+    const message = typeof detail?.message === "string" ? detail.message : "";
+    const explanation = [reason, message].filter(Boolean).join(": ");
+    throw new Error(explanation ? `Gmail denied access (HTTP 403). ${explanation}` : "Gmail denied access (HTTP 403).");
+  }
   if (!response.ok) throw new Error(`Gmail could not read this message (HTTP ${response.status}).`);
 
   const { raw } = await response.json();
