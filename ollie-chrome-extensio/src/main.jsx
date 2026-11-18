@@ -60,6 +60,7 @@ function ScanButton() {
   useEffect(() => {
     const preview = document.getElementById("preview-button");
     const clear = document.getElementById("clear-button");
+    if (!preview || !clear) return;
     const openSample = () => setShowSample(true);
     const closeSample = () => setShowSample(false);
     preview.addEventListener("click", openSample);
