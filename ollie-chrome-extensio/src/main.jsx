@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import Button from "./button.jsx";
+import { getGoogleAccessToken } from "./oauth.js";
 import { scanMessage } from "./scan.js";
 
 async function activeTabId() {
