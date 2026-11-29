@@ -1,6 +1,11 @@
+import { captureEmailView } from "./visual-client.js";
+
 const API_ROOT = "http://127.0.0.1:8000/v1";
 const GMAIL_ROOT = "https://gmail.googleapis.com/gmail/v1/users/me/messages";
 const MAX_EMAIL_BYTES = 10 * 1024 * 1024;
+// The server's limits for the optional visual capture (app/main.py, app/visual/ocr.py).
+const MAX_SNAPSHOT_BYTES = 1_000_000;
+const MAX_SCREENSHOT_BYTES = 6 * 1024 * 1024;
 
 async function getGmailMessage(messageId) {
   let token;
@@ -60,7 +65,29 @@ async function callApi(path, options) {
   return data;
 }
 
-export async function scanMessage(messageId) {
+async function captureForScan(tabId, file, messageId) {
+  // The visual check is optional. If Gmail's view can't be captured (another tab is
+  // active, several messages are expanded, no screenshot permission, the page moved),
+  // the email is still analyzed on its own.
+  if (tabId === undefined) return null;
+  try {
+    const capture = await captureEmailView({ tabId, bytes: await file.arrayBuffer(), sourceMessageId: messageId });
+    const snapshot = JSON.stringify(capture.snapshot);
+    if (new Blob([snapshot]).size > MAX_SNAPSHOT_BYTES) throw new Error("the page snapshot is too large");
+    // A screenshot over the limit is left out; the page snapshot is still compared.
+    const screenshot = capture.screenshot.size <= MAX_SCREENSHOT_BYTES ? capture.screenshot : null;
+    return { snapshot, screenshot };
+  } catch (error) {
+    console.info(`Ollie: visual check skipped (${error.message}).`);
+    return null;
+  }
+}
+
+/** Scan one Gmail message: download it, capture how Gmail shows it (when possible),
+ * send both to the local API, and wait for the report.
+ * tabId is the Gmail tab, needed for the visual capture; without it the email is sent alone.
+ */
+export async function scanMessage(messageId, tabId) {
   // Check the local service before requesting permission to read a message.
   const health = await callApi("/health");
   if (health.status !== "ok") throw new Error("The Ollie API is unavailable.");
@@ -68,6 +95,11 @@ export async function scanMessage(messageId) {
   const file = await getGmailMessage(messageId);
   const form = new FormData();
   form.append("file", file, "message.eml");
+  const capture = await captureForScan(tabId, file, messageId);
+  if (capture) {
+    form.append("snapshot", capture.snapshot);
+    if (capture.screenshot) form.append("screenshot", capture.screenshot, "message.png");
+  }
   const { id } = await callApi("/analyses", { method: "POST", body: form });
   if (!id) throw new Error("The Ollie API did not return an analysis ID.");
 

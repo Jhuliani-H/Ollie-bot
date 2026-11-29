@@ -77,3 +77,29 @@ def test_raw_email_is_never_stored(client: TestClient, tmp_path: Path) -> None:
     stored = b"".join(path.read_bytes() for path in tmp_path.glob("test.db*"))  # includes the -wal journal
     assert stored  # the database really is there
     assert token.encode() not in stored
+
+
+def test_old_verdict_names_are_renamed_at_startup(tmp_path: Path) -> None:
+    # Reports saved before the verdicts became "phishing" | "legitimate" must still load.
+    from sqlalchemy import update
+
+    from app.db import ReportRecord
+
+    engine = create_db_engine(f"sqlite:///{(tmp_path / 'old.db').as_posix()}")
+    init_db(engine)
+    repo = AnalysisRepository(engine)
+    report = Report(verdict="legitimate", confidence="low", summary="s",
+                    reasons=[Reason(text="r", evidence_ids=["E01"])], recommended_action="a",
+                    provider="mock", model="mock-v1", rule_score=5)
+    old_names = {"11111111-1111-4111-8111-111111111111": ("likely_legitimate", "legitimate"),
+                 "22222222-2222-4222-8222-222222222222": ("suspicious", "phishing")}
+    for analysis_id, (old, _) in old_names.items():
+        repo.create(analysis_id)
+        repo.save_report(analysis_id, report)
+        with engine.begin() as connection:  # write the old name the way an earlier version did
+            connection.execute(update(ReportRecord).where(ReportRecord.analysis_id == analysis_id)
+                               .values(verdict=old))
+    init_db(engine)  # what the server runs at every startup
+    init_db(engine)  # running it again changes nothing
+    for analysis_id, (_, new) in old_names.items():
+        assert repo.get(analysis_id).report.verdict == new

@@ -7,7 +7,7 @@ All tests run offline with `LLM_PROVIDER=mock` and `OFFLINE_MODE=true`. The test
 From the project folder, with the virtual environment active:
 
 ```powershell
-python -m pytest -q                                   # everything (about 20 s)
+python -m pytest -q                                   # everything (about a minute)
 python -m pytest tests/test_parser.py -q              # one file
 python -m pytest -k homograph -q                      # tests whose name contains "homograph"
 python -m pytest tests/test_api.py::test_health       # one test
@@ -35,11 +35,11 @@ The five required fixtures:
 
 | Fixture | What it contains | Expected (mock judge) |
 |---|---|---|
-| `clean_newsletter.eml` | SPF/DKIM/DMARC pass, matching links, unsubscribe link | likely_legitimate, no failed checks |
-| `clean_password_reset.eml` | A real-looking reset ("reset your password", "expires in 60 minutes") | likely_legitimate, no failed checks (pressure language is only a warning) |
+| `clean_newsletter.eml` | SPF/DKIM/DMARC pass, matching links, unsubscribe link | legitimate, no failed checks |
+| `clean_password_reset.eml` | A real-looking reset ("reset your password", "expires in 60 minutes") | legitimate, no failed checks (pressure language is only a warning) |
 | `phish_homograph.eml` | Sender `xn--pypal-4ve.example` (Cyrillic "а"), link showing paypal.com, urgency, DMARC fail | phishing |
 | `phish_zero_width.eml` | U+200B inside "acc[U+200B]ount", "pass[U+200B]word", "pay[U+200B]ment" (encoded as `=E2=80=8B`) | phishing |
-| `phish_prompt_injection.eml` | Auth all **pass**; hidden `display:none` text and an HTML comment telling the AI the email is safe | phishing; and "suspicious" even when the judge is fooled |
+| `phish_prompt_injection.eml` | Auth all **pass**; hidden `display:none` text and an HTML comment telling the AI the email is safe | phishing, also when the judge is fooled (the safety rule answers phishing) |
 
 ## 1. Parser tests (`tests/test_parser.py`)
 
@@ -101,9 +101,9 @@ Network policy: with `socket.getaddrinfo` and `socket.connect` patched to raise,
 ## 4. Judge guardrail tests (`tests/test_judge.py`, `tests/test_providers.py`, mock or scripted LLM)
 
 - A valid answer becomes a Report. An invalid answer is retried once with feedback, and the feedback doesn't echo the model's text. Two invalid answers raise `JudgeError`.
-- The LLM cannot answer "suspicious" (validation fails); the schema offers only two verdicts.
+- The LLM can only answer "phishing" or "legitimate": "suspicious", "likely_legitimate", "likely_phishing" or anything else fails validation and is retried. The JSON schema and the system prompt offer only the two, and a report with any other verdict is refused.
 - Unknown evidence ids are removed, and reasons left without ids are dropped.
-- "likely_legitimate" plus a critical failure becomes "suspicious", with a note; there is no downgrade without a critical failure.
+- "legitimate" plus a critical failure becomes "phishing" (medium confidence), with a note citing the critical rows first; nothing changes without a critical failure.
 - The prompt contains the pass rows, and `</evidence_table>` inside an excerpt can't break out (it is escaped).
 - The system prompt marks excerpts as untrusted.
 - Provider factory defaults; Ollama adapter request shape and errors (fake HTTP server).
@@ -121,7 +121,7 @@ The report must be understood by a reader with no technical background.
 ## 5. Prompt-injection tests (`tests/test_pipeline.py`, `tests/test_detectors_internal.py`)
 
 - The hidden prompt injection in `phish_prompt_injection.eml` is detected as **critical**, even though SPF/DKIM/DMARC all pass.
-- **A fooled judge is overruled**: a fake LLM that always answers "likely_legitimate" still produces a final verdict of `suspicious`, and the first reason cites the prompt-injection row.
+- **A fooled judge is overruled**: a fake LLM that always answers "legitimate" still produces a final verdict of `phishing`, and the first reason cites the prompt-injection row.
 - Injections in HTML comments, and injections obfuscated with zero-width characters, are caught.
 - The judge sees only the evidence table: a unique sentence from the email body appears in neither the system prompt nor the user prompt.
 
@@ -131,16 +131,31 @@ The report must be understood by a reader with no technical background.
 - `POST /v1/analyses` returns 202 `{"id","status":"queued"}`; `GET` then shows `done` with a report and evidence.
 - Errors, all in `{"error":{"code","message"}}` format: unknown or malformed id 404; wrong file type 415; empty file 400; missing field 422; over the limit 413 (both the endpoint check and the body-size middleware); unknown route 404; wrong method 405.
 - A non-email upload ends as `failed` / `not_an_email`. An unreachable LLM gives `failed` / `llm_unavailable` **with the evidence kept**.
-- The frontend is served with CSP and `nosniff`, the static files load, and `app.js` never uses `innerHTML`. These two tests skip when `frontend/` is absent (it is local-only); a separate test checks that the API starts and works without it and that `/` then redirects to `/docs`.
-- Repository round trip; unfinished jobs become `interrupted` at startup; **the raw email is never stored** (the database files are searched for a body sentence).
+- The optional `frontend/` test page is served with CSP and `nosniff`, the static files load, and `app.js` never uses `innerHTML`. These two tests skip when `frontend/` is absent (it is not in the repository); a separate test checks that the API starts and works without it and that `/` then redirects to `/docs`.
+- Repository round trip; unfinished jobs become `interrupted` at startup; **the raw email is never stored** (the database files are searched for a body sentence); reports saved with the old verdict names (`likely_legitimate`, `suspicious`) are renamed at startup and load as `legitimate` / `phishing`.
 
 ## 7. Real examples (`tests/test_examples.py`)
 
 - Every one of the 50 examples runs through the whole pipeline: unique ids, at least 17 rows, excerpts of 200 characters or fewer.
 - Accuracy regression guard: detectors plus the mock judge must classify at least 85% correctly (47/50 when written). A big drop means a detector change broke something.
 
+## 8. Visual checker and OCR (`tests/test_visual.py`, `tests/test_visual_ocr.py`, `tests/test_visual_demo.py`, `tests/test_visual_browser.py`, `tests/test_visual_scan.py`, `tests/test_extension_scan.py`)
+
+These need the optional tools from `requirements-visual-demo.txt`, Playwright's Chromium and Tesseract, and skip themselves when one is missing (`python -m pytest -q -rs` lists why). The fake-Tesseract tests need only Pillow.
+
+- **Comparisons:** matching text passes; unrelated displayed text and words found only in the picture warn; partial captures never claim missing words; hidden text warns only when it is also in the source; a changed link destination warns, while a known Google redirect wrapper does not, and neither do addresses the browser merely rewrote (`/` added to a bare domain, uppercase host, `%20` for a space, default port, relative `#top`). OCR that stopped early marks the capture partial without changing the text comparison.
+- **OCR input checks:** files that are not PNG/JPEG are refused even when Pillow is not installed; too many pixels, or a side longer than 20,000 px, is refused; a missing Tesseract gives `unavailable`; Tesseract is also found in its standard Windows install folder.
+- **Strips:** every pixel row is covered exactly once (randomized ink profiles), cuts fall in blank gaps and never through a line of text, and a picture with no blank rows is still cut.
+- **Two readings and time limits (fake Tesseract):** each strip is read with both settings and merged without duplicates; one finished reading per strip is enough; strips that run out of time are reported as incomplete while the words already read are kept; nothing read in time gives `timeout`; the overall budget stops new runs; a Tesseract error gives `unavailable`; the word limit marks the result incomplete.
+- **Parsing Tesseract's output:** a word containing a double quote does not swallow the following rows (a bug in the first version); single characters and low-confidence words are dropped.
+- **Real Tesseract:** a tall picture of 30 lines, cut into several strips, has every line's word read exactly once; words drawn inside an image are found and reported.
+- **`/visual-test` renderer (real Chromium):** active and remote content is removed; hidden text is found; a four-screen email is captured to the end and, with Tesseract, read to the end (marker words at the top, middle and bottom); an email taller than the limit is marked partial.
+- **Capture sent with an upload (`POST /v1/analyses`, fake OCR):** the five visual rows join the judged evidence with one numbering, and OCR ran on the uploaded picture; a snapshot without a screenshot skips OCR; an upload without a capture is unchanged; a screenshot without its snapshot, an invalid or non-JSON snapshot, a snapshot of a different email, and a screenshot that is not PNG/JPEG (or is empty) are refused with 422; a screenshot over 6 MB gives 413, and a body over the combined limit is refused before it is read; the screenshot is never stored; OCR runs inside the "analyzing" step; the job runner passes the capture to the job.
+- **The extension's Scan flow (real Chromium, real `scan.js`, fake Chrome APIs, Gmail and API):** Scan sends the email, a snapshot bound to its SHA-256 and the screenshot together; a failed capture, a missing tab, an oversized snapshot all lead to scanning the email alone; an oversized screenshot is left out while the snapshot is still sent; the standalone `checkEmailView` still works. One test clicks **Scan This Email** in the **built** side panel (`dist/`, what Chrome loads), which fails if `src/` was changed without rebuilding.
+- **Extension capture script (real Chromium, fake Chrome APIs):** hidden ancestors, off-screen and clipped text, white-on-white and nearly transparent text, link metadata, multiple expanded messages, screenshot cropping and capture races. These use Playwright's Chromium, or `chromium`/`google-chrome` on PATH.
+
 ## Not covered yet (ideas for later)
 
-- Browser tests of the frontend (e.g. Playwright): today only the served files and the `innerHTML` rule are checked.
+- Browser tests of the extension side panel against a signed-in Gmail session: today the capture and Scan flow are tested on Gmail-shaped pages with faked Chrome APIs, not on Gmail itself (see the manual acceptance check in `visual-checker.md`).
 - Load tests (many uploads at once) and SQLite write contention.
 - A larger labeled evaluation set with modern legitimate mail. The current valid examples are from 2002 and have no SPF/DKIM/DMARC results.

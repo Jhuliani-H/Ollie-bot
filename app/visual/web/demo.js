@@ -5,6 +5,9 @@ const results = document.getElementById('results');
 const labels = {visual_capture:'Capture coverage', visual_text_match:'Displayed and extracted words',
   visual_hidden_text:'Hidden words', visual_link_target:'Link destinations', visual_image_text:'Words in the picture'};
 const statuses = {pass:'AGREES', warn:'REVIEW', info:'NOTE', unavailable:'NOT CHECKED'};
+const ocrMessages = {ok:'Picture reading completed.', timeout:'Picture reading took too long and was stopped.',
+  invalid_image:'The picture could not be read.',
+  unavailable:'Picture reading is unavailable. Check that Tesseract and its English language data are installed.'};
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const file = document.getElementById('email').files[0];
@@ -23,8 +26,9 @@ form.addEventListener('submit', async event => {
     document.getElementById('preview').src = data.preview;
     document.getElementById('parsed').textContent = data.parsed_text || 'No body text was extracted.';
     document.getElementById('hidden-text').textContent = data.hidden_text || 'No hidden text was extracted.';
-    document.getElementById('ocr-status').textContent = data.ocr_status === 'ok'
-      ? 'Picture reading completed.' : 'Picture reading: ' + data.ocr_status + '. Check that Tesseract and English language data are installed.';
+    document.getElementById('ocr-status').textContent = data.ocr_status === 'ok' && data.ocr_complete === false
+      ? 'Picture reading stopped early: only part of the picture was read.'
+      : ocrMessages[data.ocr_status] || 'Picture reading: ' + data.ocr_status + '.';
     document.getElementById('ocr-text').textContent = data.ocr_text || 'No words were read from the picture.';
     document.getElementById('notes').textContent = data.notes;
     const findings = document.getElementById('findings'); findings.replaceChildren();

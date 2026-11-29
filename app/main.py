@@ -1,23 +1,23 @@
 """The FastAPI application: routes, error handling, and the optional local test page.
 
-Where this sits: the entry point. A frontend calls:
-- POST /v1/analyses        upload an .eml; returns 202 {"id", "status": "queued"}
+Where this sits: the entry point. The Ollie Chrome extension (ollie-chrome-extensio/) calls:
+- POST /v1/analyses        upload an .eml, optionally with the extension's capture of
+                           the message (snapshot + screenshot); returns 202 {"id", "status": "queued"}
 - GET  /v1/analyses/{id}   poll status; returns the report and evidence when done
 - GET  /v1/health          liveness check
-- GET  /                   the local test page if a frontend/ folder exists,
-                           otherwise a redirect to the interactive API docs (/docs)
-
-The frontend/ test page is kept only on the author's PC (it is in .gitignore);
-the team's real frontend is a separate app that calls the /v1 routes.
+- GET  /                   the old local test page if a frontend/ folder exists (it is
+                           in .gitignore), otherwise a redirect to the API docs (/docs)
+The visual checker's own routes (/v1/visual-checks, /visual-test) are in app/visual/api.py.
 
 The upload endpoint only stores a "queued" row and hands the bytes to the
-JobRunner; the slow work (parse, detect, judge) runs in the background.
+JobRunner; the slow work (parse, OCR, detect, judge) runs in the background.
 
 Run it (from the project folder, venv active):
     uvicorn app.main:app --reload
 then open http://localhost:8000
 """
 
+import hashlib
 import logging
 import re
 import uuid
@@ -27,15 +27,18 @@ from functools import partial
 from pathlib import Path
 from typing import Any
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, Request, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.formparsers import MultiPartParser
+from pydantic import ValidationError
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.visual.api import visual_router
+from app.visual.models import VisualSnapshot
+from app.visual.ocr import MAX_IMAGE_BYTES, is_png_or_jpeg
 from app.config import PROJECT_ROOT, Settings, get_settings
 from app.db import AnalysisRepository, create_db_engine, init_db
 from app.detectors import DetectorContext
@@ -44,7 +47,7 @@ from app.jobs import BackgroundTaskJobRunner, JobRunner
 from app.judge import LLMClient, LLMError, create_llm_client
 from app.models import AnalysisCreated, AnalysisView, ErrorResponse, HealthResponse
 from app.parsing import ParseLimits
-from app.pipeline import run_analysis_job
+from app.pipeline import VisualCapture, run_analysis_job
 
 logger = logging.getLogger("app")
 
@@ -52,6 +55,12 @@ FRONTEND_DIR = PROJECT_ROOT / "frontend"
 _UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 # Room for the multipart wrapping around the file (boundaries, part headers).
 _MULTIPART_OVERHEAD = 64 * 1024
+# Extra room for the optional visual capture: a screenshot (MAX_IMAGE_BYTES) and a
+# page snapshot (at most 1,000,000 characters, the same limit /v1/visual-checks uses).
+_SNAPSHOT_MAX_CHARS = 1_000_000
+_VISUAL_ALLOWANCE = MAX_IMAGE_BYTES + _SNAPSHOT_MAX_CHARS
+# Routes whose request body may contain a visual capture besides the email.
+_VISUAL_PATHS = frozenset({"/v1/analyses", "/v1/visual-checks"})
 _ERROR_RESPONSES: dict[int | str, dict[str, Any]] = {
     status: {"model": ErrorResponse} for status in (400, 404, 413, 415, 422, 500)
 }
@@ -84,7 +93,7 @@ class BodySizeLimitMiddleware:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
-        max_bytes = self.visual_max_bytes if scope.get("path") == "/v1/visual-checks" else self.max_bytes
+        max_bytes = self.visual_max_bytes if scope.get("path") in _VISUAL_PATHS else self.max_bytes
         declared = dict(scope.get("headers", [])).get(b"content-length")
         if declared is not None and declared.isdigit() and int(declared) > max_bytes:
             await _send_too_large(send)
@@ -170,6 +179,46 @@ def get_job_runner(request: Request, background_tasks: BackgroundTasks) -> JobRu
     return BackgroundTaskJobRunner(background_tasks, request.app.state.job)
 
 
+def visual_capture_from_upload(raw: bytes, snapshot: str | None,
+                               screenshot: UploadFile | None) -> VisualCapture | None:
+    """Check the optional visual capture sent with an upload.
+
+    The Chrome extension sends its snapshot of the message as Gmail showed it, and
+    a screenshot of the message body, so the visual checks join the judged report.
+    Both are optional, but a screenshot without its snapshot can't be compared.
+
+    Args:
+        raw: The uploaded email bytes; the snapshot must be bound to them by SHA-256.
+        snapshot: The snapshot as JSON text, or None.
+        screenshot: The screenshot upload, or None.
+
+    Returns:
+        The capture to analyze, or None when none was sent.
+
+    Raises:
+        ApiError: 422 for an unusable capture, 413 for a screenshot over the limit.
+    """
+    if snapshot is None:
+        if screenshot is not None:
+            raise ApiError(422, "invalid_request", "A screenshot must be sent together with its page snapshot.")
+        return None
+    try:
+        parsed = VisualSnapshot.model_validate_json(snapshot)
+    except ValidationError:
+        raise ApiError(422, "invalid_request", "Invalid visual snapshot.") from None
+    if hashlib.sha256(raw).hexdigest() != parsed.raw_sha256:
+        raise ApiError(422, "invalid_request", "The capture is bound to a different email file.")
+    image = None
+    if screenshot is not None:
+        image = screenshot.file.read(MAX_IMAGE_BYTES + 1)  # at most one byte past the limit
+        if len(image) > MAX_IMAGE_BYTES:
+            raise ApiError(413, "file_too_large",
+                           f"The screenshot is larger than {MAX_IMAGE_BYTES // (1024 * 1024)} MB.")
+        if not is_png_or_jpeg(image):
+            raise ApiError(422, "invalid_request", "The screenshot must be a PNG or JPEG image.")
+    return VisualCapture(parsed, image)
+
+
 # --------------------------------------------------------------------------- #
 # App factory                                                                 #
 # --------------------------------------------------------------------------- #
@@ -237,7 +286,7 @@ def create_app(
         lifespan=lifespan,
     )
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_upload_bytes + _MULTIPART_OVERHEAD,
-                       visual_max_bytes=settings.max_upload_bytes + 6 * 1024 * 1024 + 1_000_000 + _MULTIPART_OVERHEAD)
+                       visual_max_bytes=settings.max_upload_bytes + _VISUAL_ALLOWANCE + _MULTIPART_OVERHEAD)
     app.middleware("http")(security_headers)
 
     # ---- error handlers: every error becomes {"error": {"code", "message"}} ----
@@ -275,10 +324,19 @@ def create_app(
               dependencies=[Depends(require_api_token)], tags=["analyses"])
     def create_analysis(
         file: UploadFile = File(..., description="One .eml file, at most 10 MB."),
+        snapshot: str | None = Form(default=None, max_length=_SNAPSHOT_MAX_CHARS,
+                                    description="Optional: the extension's snapshot of this message "
+                                                "as displayed (JSON, see app/visual/models.py)."),
+        screenshot: UploadFile | None = File(default=None,
+                                             description="Optional: PNG or JPEG of the message body, at most "
+                                                         "6 MB. Needs a snapshot."),
         repo: AnalysisRepository = Depends(get_repo),
         runner: JobRunner = Depends(get_job_runner),
     ) -> AnalysisCreated:
         """Upload one .eml file. Returns 202 with the new analysis id; poll GET /v1/analyses/{id}.
+
+        With a snapshot (and optionally a screenshot) from the Chrome extension, the
+        visual checks run too and their findings join the evidence the judge sees.
 
         A plain ``def`` (not ``async def``): the database calls block, and FastAPI
         runs ``def`` routes in a worker thread so they don't freeze the server.
@@ -292,9 +350,10 @@ def create_app(
                            f"The file is larger than {settings.max_upload_bytes // (1024 * 1024)} MB.")
         if not raw.strip():
             raise ApiError(400, "empty_file")
+        visual = visual_capture_from_upload(raw, snapshot, screenshot)
         analysis_id = str(uuid.uuid4())
         repo.create(analysis_id)
-        runner.submit(analysis_id, raw)
+        runner.submit(analysis_id, raw, visual=visual)
         logger.info("analysis %s queued (%d bytes)", analysis_id, len(raw))
         return AnalysisCreated(id=analysis_id, status="queued")
 

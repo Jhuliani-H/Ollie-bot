@@ -124,9 +124,23 @@ def create_db_engine(database_url: str) -> Engine:
     return create_engine(database_url, pool_pre_ping=True)
 
 
+# Verdict names used by reports saved before 2026-11-28, and what they are now.
+# "suspicious" came only from the safety rule, which now answers "phishing".
+_OLD_VERDICTS = {"likely_legitimate": "legitimate", "suspicious": "phishing"}
+
+
 def init_db(engine: Engine) -> None:
-    """Create any missing tables. (A migration tool such as Alembic replaces this in production.)"""
+    """Create any missing tables and update old verdict names in saved reports.
+
+    Reports only accept "phishing" and "legitimate", so a report saved with an
+    old name would fail to load; renaming them at startup keeps old analyses
+    readable. Safe to run every time: it changes nothing once updated.
+    (A migration tool such as Alembic replaces this in production.)
+    """
     Base.metadata.create_all(engine)
+    with engine.begin() as connection:
+        for old, new in _OLD_VERDICTS.items():
+            connection.execute(update(ReportRecord).where(ReportRecord.verdict == old).values(verdict=new))
 
 
 # --------------------------------------------------------------------------- #

@@ -71,10 +71,8 @@ class Outcome:
 
     @property
     def correct(self) -> bool:
-        """Phishing must be flagged (phishing or suspicious); valid mail must be likely_legitimate."""
-        if self.label == "phishing":
-            return self.verdict in ("phishing", "suspicious")
-        return self.verdict == "likely_legitimate"
+        """Phishing must be judged "phishing"; valid mail must be judged "legitimate"."""
+        return self.verdict == ("phishing" if self.label == "phishing" else "legitimate")
 
 
 def print_report(evidence: list[EvidenceRow], score: int, report: Report, verbose: bool) -> None:

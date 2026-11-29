@@ -15,10 +15,10 @@ from pydantic import BaseModel, Field
 Category = Literal["internal", "external"]
 CheckResult = Literal["pass", "fail", "warn", "info", "unavailable"]
 Severity = Literal["low", "medium", "high", "critical"]
-# The LLM may only choose between these two.
-JudgeVerdict = Literal["phishing", "likely_legitimate"]
-# The final report adds "suspicious", which ONLY our code can set (safety rule in judge.py).
-Verdict = Literal["phishing", "suspicious", "likely_legitimate"]
+# The only two verdicts, for the LLM's answer and for the final report alike.
+# There is no middle option: doubt is expressed through ``confidence``.
+Verdict = Literal["phishing", "legitimate"]
+JudgeVerdict = Verdict
 Confidence = Literal["high", "medium", "low"]
 
 
@@ -54,8 +54,8 @@ class Reason(BaseModel):
 class JudgeOutput(BaseModel):
     """The JSON object the LLM must return. Unknown extra keys are ignored.
 
-    ``verdict`` is two-way: an answer of "suspicious" (or anything else) fails
-    validation and triggers the judge's retry.
+    ``verdict`` is two-way: any other answer (for example "suspicious" or
+    "likely_legitimate") fails validation and triggers the judge's retry.
     """
 
     verdict: JudgeVerdict
@@ -68,7 +68,8 @@ class JudgeOutput(BaseModel):
 class Report(JudgeOutput):
     """The final report returned to the frontend: the judge's output after our guardrails."""
 
-    verdict: Verdict  # widened: may be "suspicious" if the safety rule overrode the LLM
+    # Same two verdicts; the safety rule in judge.py may turn "legitimate" into "phishing".
+    verdict: Verdict
     provider: str
     model: str
     rule_score: int = Field(ge=0, le=100)

@@ -40,7 +40,7 @@ def test_factory_requires_model_for_openai() -> None:
 
 # --- mock provider ---------------------------------------------------------
 
-@pytest.mark.parametrize(("name", "verdict"), [("phishing", "phishing"), ("clean", "likely_legitimate"), ("sneaky", "phishing")])
+@pytest.mark.parametrize(("name", "verdict"), [("phishing", "phishing"), ("clean", "legitimate"), ("sneaky", "phishing")])
 def test_mock_verdicts(name: str, verdict: str) -> None:
     evidence, score = sample(name)
     assert run_judge(evidence, score, MockLLMClient()).verdict == verdict
@@ -50,7 +50,7 @@ def test_mock_only_uses_two_verdicts() -> None:
     warn_only = [EvidenceRow(id="E01", category="internal", check="x", result="warn", severity="medium",
                              confidence=0.5, summary="s", location="body")]
     report = run_judge(warn_only, 20, MockLLMClient())
-    assert report.verdict == "likely_legitimate" and report.confidence == "low"
+    assert report.verdict == "legitimate" and report.confidence == "low"
 
 
 def test_mock_is_deterministic() -> None:

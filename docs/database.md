@@ -1,6 +1,6 @@
 # Database design
 
-SQLite through SQLAlchemy 2.0 (`app/db.py`). By default the database is the file `phish_analyzer.db` in the project folder (set `DATABASE_URL` to change it). The tables are created automatically at startup.
+SQLite through SQLAlchemy 2.0 (`app/db.py`). By default the database is the file `phish_analyzer.db` in the project folder (set `DATABASE_URL` to change it). The tables are created automatically at startup, and old verdict names in saved reports are updated (see the `reports` table).
 
 **Privacy rule: the raw `.eml` is never stored.** The database holds only:
 
@@ -43,7 +43,7 @@ erDiagram
 
     reports {
         VARCHAR(36) analysis_id PK,FK "-> analyses.id, ON DELETE CASCADE"
-        VARCHAR(32) verdict "phishing|suspicious|likely_legitimate"
+        VARCHAR(32) verdict "phishing|legitimate"
         VARCHAR(16) confidence "high|medium|low"
         TEXT summary
         JSON reasons "[{text, evidence_ids}]"
@@ -97,7 +97,7 @@ Why it exists: it holds the verdict shown to the user, after the guardrails have
 | Column | Type | Key / constraint | Notes |
 |---|---|---|---|
 | `analysis_id` | VARCHAR(36) | **PK** and **FK** → `analyses.id`, ON DELETE CASCADE | Using the FK as the PK enforces "at most one report per analysis" |
-| `verdict` | VARCHAR(32) | NOT NULL | `suspicious` only ever comes from the code safety rule |
+| `verdict` | VARCHAR(32) | NOT NULL | `phishing` or `legitimate`, nothing else. Reports saved by earlier versions with `likely_legitimate` or `suspicious` are renamed to `legitimate` / `phishing` at startup (`init_db`), so they still load |
 | `confidence` | VARCHAR(16) | NOT NULL | |
 | `summary` | TEXT | NOT NULL | |
 | `reasons` | JSON | NOT NULL | `[{"text", "evidence_ids"}]` |

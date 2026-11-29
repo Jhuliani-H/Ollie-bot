@@ -123,10 +123,10 @@ def written_answer(summary: str, reason: str = "A clear reason.", action: str = 
 
 
 class GullibleLLM(ScriptedLLM):
-    """Fake LLM that 'falls for' a prompt injection: always answers likely_legitimate."""
+    """Fake LLM that 'falls for' a prompt injection: always answers legitimate."""
 
     def __init__(self) -> None:
-        super().__init__(judge_answer("likely_legitimate", ["E01"]))
+        super().__init__(judge_answer("legitimate", ["E01"]))
 
 
 class UnreachableLLM(LLMClient):

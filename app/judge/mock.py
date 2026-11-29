@@ -21,11 +21,11 @@ _PHISHING_EXPLAINED = "(a phishing email: one that tries to trick you into givin
 class MockLLMClient(LLMClient):
     """Rule-based stand-in for a real model.
 
-    Like a real judge, it may only answer "phishing" or "likely_legitimate".
+    Like a real judge, it may only answer "phishing" or "legitimate".
     Rules: any critical failure, or two or more high failures -> phishing (high).
     Any other failure of medium severity or above -> phishing (medium).
-    Only warnings or low-severity failures -> likely_legitimate (low).
-    Nothing flagged -> likely_legitimate (medium).
+    Only warnings or low-severity failures -> legitimate (low).
+    Nothing flagged -> legitimate (medium).
     """
 
     provider = "mock"
@@ -60,12 +60,12 @@ class MockLLMClient(LLMClient):
             verdict, confidence, action = "phishing", "medium", phishing_action
             summary = f"This email is probably a scam {_PHISHING_EXPLAINED}. We found {signs} warning sign(s)."
         elif failed or warned:
-            verdict, confidence = "likely_legitimate", "low"
+            verdict, confidence = "legitimate", "low"
             summary = f"We found no serious warning signs, only {signs} small point(s) worth a second look."
             action = ("It is probably fine. If it asks you to do something unusual, check with the sender "
                       "in another way first, for example by phone.")
         else:
-            verdict, confidence = "likely_legitimate", "medium"
+            verdict, confidence = "legitimate", "medium"
             summary = "We found no warning signs in this email."
             action = "No action needed, but stay alert for unexpected requests."
 

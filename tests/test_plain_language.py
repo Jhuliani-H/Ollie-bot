@@ -12,7 +12,7 @@ import pytest
 
 from app.config import PROJECT_ROOT
 from app.detectors import run_detectors
-from app.judge.judge import apply_critical_downgrade, load_system_prompt, run_judge
+from app.judge.judge import apply_critical_override, load_system_prompt, run_judge
 from app.judge.mock import MockLLMClient
 from app.judge.plain_language import CHECK_MEANINGS, find_jargon
 from app.models import EvidenceRow, JudgeOutput, Reason, Report
@@ -119,12 +119,12 @@ def test_wording_never_causes_a_third_call() -> None:
 def test_safety_rule_message_is_plain() -> None:
     critical = [EvidenceRow(id="E01", category="internal", check="prompt_injection", result="fail",
                             severity="critical", confidence=0.95, summary="s", location="body")]
-    report = Report(verdict="likely_legitimate", confidence="high", summary=PLAIN,
+    report = Report(verdict="legitimate", confidence="high", summary=PLAIN,
                     reasons=[Reason(text="Looks normal.", evidence_ids=["E01"])],
                     recommended_action="Nothing to do.", provider="x", model="y", rule_score=40)
-    downgraded = apply_critical_downgrade(report, critical)
-    assert downgraded.verdict == "suspicious"
-    assert find_jargon(downgraded) == []
+    overridden = apply_critical_override(report, critical)
+    assert overridden.verdict == "phishing"
+    assert find_jargon(overridden) == []
 
 
 @pytest.mark.parametrize("path", EMAILS, ids=lambda p: Path(p).name)

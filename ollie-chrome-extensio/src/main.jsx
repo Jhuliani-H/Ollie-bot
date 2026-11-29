@@ -93,7 +93,7 @@ function ScanButton() {
       }).catch(() => null);
       if (!selection?.messageId) throw new Error("Expand one message in the active Gmail tab before scanning.");
 
-      setReport(await scanMessage(selection.messageId));
+      setReport(await scanMessage(selection.messageId, tabId));
       setNotice("");
     } catch (error) {
       setNotice(error.message);

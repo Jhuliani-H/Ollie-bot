@@ -8,8 +8,8 @@ from tests.helpers import GullibleLLM, ScriptedLLM, build_eml, judge_answer, loa
 
 
 @pytest.mark.parametrize(("fixture", "verdict"), [
-    ("clean_newsletter.eml", "likely_legitimate"),
-    ("clean_password_reset.eml", "likely_legitimate"),
+    ("clean_newsletter.eml", "legitimate"),
+    ("clean_password_reset.eml", "legitimate"),
     ("phish_homograph.eml", "phishing"),
     ("phish_zero_width.eml", "phishing"),
     ("phish_prompt_injection.eml", "phishing"),
@@ -27,11 +27,11 @@ def test_clean_fixtures_have_no_failures() -> None:
 
 def test_fooled_judge_is_overruled_by_code() -> None:
     # The hidden text tells the AI the email is safe. Even if the model obeys,
-    # the critical prompt_injection row makes OUR code raise the verdict to "suspicious".
+    # the critical prompt_injection row makes OUR code change the verdict to "phishing".
     result = analyze_email(load_fixture("phish_prompt_injection.eml"), GullibleLLM())
     injection = next(row for row in result.evidence if row.check == "prompt_injection")
     assert injection.severity == "critical"
-    assert result.report.verdict == "suspicious"
+    assert result.report.verdict == "phishing"
     assert injection.id in result.report.reasons[0].evidence_ids
 
 

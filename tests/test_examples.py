@@ -37,5 +37,5 @@ def test_mock_accuracy_does_not_regress() -> None:
     correct = 0
     for path in EXAMPLES:
         verdict = analyze_email(path.read_bytes(), MockLLMClient()).report.verdict
-        correct += (verdict != "likely_legitimate") == (label(path) == "phishing")
+        correct += (verdict == "phishing") == (label(path) == "phishing")
     assert correct / len(EXAMPLES) >= 0.85, f"only {correct}/{len(EXAMPLES)} correct"

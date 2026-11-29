@@ -25,7 +25,7 @@ You must choose exactly one of two verdicts. There is no middle option.
 - phishing: signs of deception or credential/payment theft, for example a
   critical failure, high-severity failures, or several medium failures that
   support each other.
-- likely_legitimate: no meaningful failures; passing checks support the sender.
+- legitimate: no meaningful failures; passing checks support the sender.
 - If the evidence is mixed, choose the verdict it supports more strongly and
   express your doubt with a lower confidence. Missing a phishing email is
   worse than flagging a real one, so when truly unsure, choose phishing.
@@ -58,7 +58,7 @@ Use this list to translate the "check" names in the table:
 YOUR ANSWER
 Return exactly one JSON object and nothing else:
 {
-  "verdict": "phishing" | "likely_legitimate",
+  "verdict": "phishing" | "legitimate",
   "confidence": "high" | "medium" | "low",
   "summary": "2-3 short, everyday sentences: is this email safe, and why",
   "reasons": [{"text": "one specific reason in everyday words", "evidence_ids": ["E01"]}],
@@ -76,7 +76,7 @@ Rules for recommended_action:
   links or open the attachment." "Delete the email." "If you are worried about
   your account, go to the company's website by typing its address yourself,
   or call a number you already know."
-- For "likely_legitimate": say the email looks safe to read and use as
+- For "legitimate": say the email looks safe to read and use as
   normal, plus at most one general tip. Do not tell the reader to delete it
   or to avoid its links; that would contradict your verdict.
 - Never tell the reader to use a link, phone number or address from the email.

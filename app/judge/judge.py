@@ -10,9 +10,9 @@ Guardrails applied here, identically for every provider:
    escaped so an excerpt cannot fake the closing ``</evidence_table>`` tag.
 3. The answer must validate against ``JudgeOutput``; one retry if it doesn't.
 4. Cited evidence ids must exist; reasons left without a valid id are dropped.
-5. The LLM may only answer "phishing" or "likely_legitimate". If it says
-   "likely_legitimate" despite a critical failure, OUR CODE (not the LLM)
-   changes the final verdict to "suspicious".
+5. The LLM may only answer "phishing" or "legitimate", and so may the final
+   report: there is no third verdict. If the LLM says "legitimate" despite a
+   critical failure, OUR CODE (not the LLM) changes the verdict to "phishing".
 6. The reader is not technical. If a valid answer still uses jargon (SPF,
    domain, HTML, check names, ...), the model is asked once to rewrite it in
    everyday words (see plain_language.py). Wording never fails an analysis:
@@ -42,7 +42,7 @@ SYSTEM_PROMPT_PATH = Path(__file__).parent / "prompts" / "system.txt"
 JUDGE_OUTPUT_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
-        "verdict": {"type": "string", "enum": ["phishing", "likely_legitimate"]},
+        "verdict": {"type": "string", "enum": ["phishing", "legitimate"]},
         "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
         "summary": {"type": "string"},
         "reasons": {
@@ -149,29 +149,39 @@ def enforce_citations(output: JudgeOutput, valid_ids: set[str]) -> JudgeOutput:
     return output.model_copy(update={"reasons": kept})
 
 
-def apply_critical_downgrade(report: Report, evidence: Sequence[EvidenceRow]) -> Report:
-    """Never let "likely_legitimate" stand when a critical check failed.
+def apply_critical_override(report: Report, evidence: Sequence[EvidenceRow]) -> Report:
+    """Never let "legitimate" stand when a critical check failed: the verdict becomes "phishing".
 
     A prompt-injected or confused model might wave through an email that our
-    deterministic detectors flagged as critical. Code has the final word, and
-    this is the only place a "suspicious" verdict can come from.
+    deterministic detectors flagged as critical (for example hidden text telling
+    an AI that the email is safe). Code has the final word. There is no third
+    verdict, so the safety rule answers "phishing".
+
+    Args:
+        report: The judge's report after the other guardrails.
+        evidence: The evidence table the judge saw.
+
+    Returns:
+        The report unchanged, or overridden to "phishing" with a reason citing the
+        critical rows first.
     """
     critical_ids = [row.id for row in evidence if row.result == "fail" and row.severity == "critical"]
-    if report.verdict != "likely_legitimate" or not critical_ids:
+    if report.verdict != "legitimate" or not critical_ids:
         return report
     # Written for a non-technical reader, like everything the judge returns.
     note = Reason(
         text=(
             "Our automatic safety rule stepped in. The AI reviewer leaned towards 'safe', but we found "
-            "a very serious warning sign, so we mark this email as suspicious to protect you."
+            "a very serious warning sign, so we treat this email as phishing to protect you."
         ),
         evidence_ids=critical_ids,
     )
     return report.model_copy(
         update={
-            "verdict": "suspicious",
-            "confidence": "low",
-            "summary": "[Marked suspicious by our safety rule] " + report.summary,
+            "verdict": "phishing",
+            # A critical failure is strong evidence on its own, but the AI disagreed.
+            "confidence": "medium",
+            "summary": "[Marked as phishing by our safety rule] " + report.summary,
             "reasons": [note, *report.reasons],
             "recommended_action": (
                 "Do not click any links, open attachments, or reply. If the email claims to come from a "
@@ -243,4 +253,4 @@ def run_judge(
     output, result = chosen
     output = enforce_citations(output, {row.id for row in evidence})
     report = Report(**output.model_dump(), provider=result.provider, model=result.model, rule_score=rule_score)
-    return apply_critical_downgrade(report, evidence)
+    return apply_critical_override(report, evidence)

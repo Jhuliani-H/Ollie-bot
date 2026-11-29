@@ -30,6 +30,9 @@ __pycache__/
 htmlcov/
 *.log
 
+# ---- Node.js packages for building the Chrome extension (npm ci recreates them) ----
+node_modules/
+
 # ---- Personal, local-only files -------------------------------------------------
 # frontend/: a small test page kept on the author's PC only. The team's real
 # frontend is a separate app that calls the /v1 API; the server runs fine

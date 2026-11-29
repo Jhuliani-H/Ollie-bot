@@ -15,10 +15,14 @@ EXT = Path(__file__).resolve().parents[1] / 'ollie-chrome-extensio'
 
 @pytest.fixture
 def page():
-    executable = shutil.which('chromium') or shutil.which('google-chrome')
-    if not executable:
-        pytest.skip('Chromium is not installed')
     with playwright.sync_playwright() as p:
+        # Playwright's own Chromium (python -m playwright install chromium), else a system one.
+        # Chrome is never on PATH on Windows, so checking PATH alone skipped these tests there.
+        executable = p.chromium.executable_path
+        if not Path(executable).is_file():
+            executable = shutil.which('chromium') or shutil.which('google-chrome')
+        if not executable:
+            pytest.skip('Chromium is not installed')
         browser = p.chromium.launch(executable_path=executable, headless=True, args=['--no-sandbox'])
         page = browser.new_page(viewport={'width':800,'height':600})
         page.set_content('''<main role="main"><section data-legacy-message-id="123">

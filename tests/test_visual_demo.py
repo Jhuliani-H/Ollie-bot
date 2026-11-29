@@ -10,6 +10,8 @@ import pytest
 from app.errors import ApiError
 from app.parsing import parse_email
 from app.visual import demo
+from app.visual.checker import OCRResult
+from app.visual.ocr import find_tesseract
 from tests.test_visual import RAW, TEXT
 
 
@@ -70,7 +72,7 @@ def test_local_preview_captures_hidden_and_remote_limits(client,renderer):
 
 
 def test_cid_image_renders_and_ocr_finds_image_only_words(client,renderer):
-    if not shutil.which('tesseract'):
+    if not find_tesseract():
         pytest.skip('Install Tesseract for real OCR')
     from PIL import Image, ImageDraw, ImageFont
     image=Image.new('RGB',(900,100),'white')
@@ -111,3 +113,57 @@ def test_missing_dependency_is_actionable(client,monkeypatch):
     assert response.status_code==503
     assert 'requirements-visual-demo.txt' in response.json()['error']['message']
     assert TEXT not in response.text
+
+
+def long_email(paragraphs=120):
+    """An HTML email about four screens tall, with marker words at the top, middle and very end."""
+    body=[f'<p>Paragraph {n} of the quarterly garden club newsletter.</p>' for n in range(paragraphs)]
+    body[0]='<p>Opening paragraph mentions the lighthouse.</p>'
+    body[paragraphs//2]='<p>Middle paragraph mentions the waterfall.</p>'
+    body[-1]='<p>Closing paragraph mentions the volcano.</p>'
+    message=EmailMessage()
+    message['From']='club@example.com'
+    message['Subject']='Long newsletter'
+    message.set_content('Plain text version.')
+    message.add_alternative(''.join(body),subtype='html')
+    return message.as_bytes()
+
+
+def preview_height(data):
+    from PIL import Image
+    return Image.open(io.BytesIO(base64.b64decode(data['preview'].split(',',1)[1]))).height
+
+
+def test_long_email_is_captured_to_the_end(client,renderer,monkeypatch):
+    # Before the fix the preview window was a fixed 1000 px, so everything below was cut off.
+    monkeypatch.setattr(demo,'read_screenshot',lambda data,**kwargs:OCRResult('unavailable'))
+    response=client.post('/v1/visual-demo',files={'file':('long.eml',long_email())})
+    assert response.status_code==200,response.text
+    data=response.json()
+    assert preview_height(data)>3000
+    assert data['complete']
+    rows={row['check']:row for row in data['evidence']}
+    assert rows['visual_capture']['result']=='pass'
+    assert rows['visual_text_match']['result']=='pass'
+
+
+def test_ocr_reads_a_long_email_to_the_end(client,renderer):
+    if not find_tesseract():
+        pytest.skip('Install Tesseract for real OCR')
+    response=client.post('/v1/visual-demo',files={'file':('long.eml',long_email())})
+    assert response.status_code==200,response.text
+    data=response.json()
+    assert data['ocr_status']=='ok' and data['ocr_complete']
+    text=data['ocr_text'].lower()
+    assert [marker for marker in ('lighthouse','waterfall','volcano') if marker not in text]==[]
+
+
+def test_email_taller_than_the_limit_is_marked_partial(client,renderer,monkeypatch):
+    monkeypatch.setattr(demo,'MAX_PREVIEW_HEIGHT',2000)
+    monkeypatch.setattr(demo,'read_screenshot',lambda data,**kwargs:OCRResult('unavailable'))
+    response=client.post('/v1/visual-demo',files={'file':('long.eml',long_email())})
+    assert response.status_code==200,response.text
+    data=response.json()
+    assert not data['complete']
+    assert preview_height(data)<=2000
+    assert next(row for row in data['evidence'] if row['check']=='visual_capture')['result']=='info'

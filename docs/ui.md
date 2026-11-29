@@ -1,6 +1,6 @@
 # UI wireframes
 
-> **Note:** these screens describe the small test page that was built first. It lives in `frontend/` on the original author's computer only and is **not in the shared repository**; the team's real frontend is a separate app. This page is kept as a reference for that app: it needs one screen per analysis status, and it must show excerpts and all other server text as plain text, never as HTML, because excerpts are written by the attacker.
+> **Note:** these screens describe the small test page that was built first, before the Chrome extension. That page is **not in the repository**; the real user interface is now the Ollie side panel in `ollie-chrome-extensio/`. The sketches are kept as a reference for the states any interface needs: one screen per analysis status, and excerpts and all other server text shown as plain text, never as HTML, because excerpts are written by the attacker.
 
 One page (`frontend/index.html`) served at http://localhost:8000/. It is plain HTML, CSS and JavaScript with no build step. `frontend/app.js` shows one of four views at a time. Light and dark mode follow the operating system.
 
@@ -55,8 +55,8 @@ The current step comes from the `status` field of `GET /v1/analyses/{id}`, polle
 | Phishing Email Analyzer                                  [ runs locally ] |
 +--------------------------------------------------------------------------+
 |  +--------------+                                                        |
-|  |  PHISHING    |   <- badge: red = phishing, amber = suspicious,        |
-|  +--------------+      green = likely legitimate                         |
+|  |  PHISHING    |   <- badge: red = phishing, green = legitimate         |
+|  +--------------+                                                        |
 |  Confidence: high  ·  Rule score: 100/100                                |
 |                                                                          |
 |  The sender's domain imitates PayPal with look-alike letters, the        |

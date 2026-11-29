@@ -4,6 +4,7 @@ import json
 from typing import Any
 
 import pytest
+from pydantic import ValidationError
 
 from app.judge.client import LLMClient, LLMResult
 from app.judge.judge import (
@@ -14,7 +15,7 @@ from app.judge.judge import (
     parse_judge_output,
     run_judge,
 )
-from app.models import EvidenceRow, JudgeOutput, Reason
+from app.models import EvidenceRow, JudgeOutput, Reason, Report
 
 
 class ScriptedClient(LLMClient):
@@ -73,20 +74,30 @@ def test_retry_feedback_does_not_echo_model_text() -> None:
     assert "SECRET-ECHO-MARKER" not in client.prompts[1][1]
 
 
-def test_llm_cannot_answer_suspicious() -> None:
-    """The LLM is limited to two verdicts; "suspicious" counts as invalid and is retried."""
-    client = ScriptedClient([answer("suspicious"), answer("phishing")])
+@pytest.mark.parametrize("third_option", ["suspicious", "likely_legitimate", "likely_phishing", "unsure"])
+def test_llm_can_only_answer_phishing_or_legitimate(third_option: str) -> None:
+    """Any verdict other than the two counts as invalid and is retried."""
+    client = ScriptedClient([answer(third_option), answer("legitimate")])
     report = run_judge(EVIDENCE, 80, client)
-    assert report.verdict == "phishing"
+    assert report.verdict == "legitimate"
     assert len(client.prompts) == 2
     assert "- verdict:" in client.prompts[1][1]  # the retry note names the bad field
 
 
-def test_schema_offers_only_two_verdicts() -> None:
-    assert JUDGE_OUTPUT_SCHEMA["properties"]["verdict"]["enum"] == ["phishing", "likely_legitimate"]
+def test_schema_and_prompt_offer_only_two_verdicts() -> None:
+    assert JUDGE_OUTPUT_SCHEMA["properties"]["verdict"]["enum"] == ["phishing", "legitimate"]
     prompt = load_system_prompt()
-    # The word may appear in plain English ("more suspicious"), but never as a verdict option.
-    assert '"suspicious"' not in prompt and "- suspicious:" not in prompt
+    assert '"verdict": "phishing" | "legitimate"' in prompt
+    # The words may appear in plain English ("more suspicious"), but never as a verdict option.
+    for old in ("suspicious", "likely_legitimate"):
+        assert f'"{old}"' not in prompt and f"- {old}:" not in prompt
+
+
+@pytest.mark.parametrize("old", ["suspicious", "likely_legitimate"])
+def test_report_accepts_only_the_two_verdicts(old: str) -> None:
+    with pytest.raises(ValidationError):
+        Report(verdict=old, confidence="high", summary="s", reasons=[], recommended_action="a",
+               provider="x", model="y", rule_score=0)
 
 
 def test_two_invalid_answers_raise() -> None:
@@ -107,19 +118,19 @@ def test_unknown_ids_removed_and_uncited_reasons_dropped() -> None:
     assert report.reasons[0].evidence_ids == ["E01"]
 
 
-def test_likely_legitimate_with_critical_failure_is_downgraded() -> None:
+def test_legitimate_with_critical_failure_becomes_phishing() -> None:
     evidence = [row("E01", "fail", "critical"), row("E02")]
-    client = ScriptedClient([answer("likely_legitimate", [{"text": "Looks fine.", "evidence_ids": ["E02"]}])])
+    client = ScriptedClient([answer("legitimate", [{"text": "Looks fine.", "evidence_ids": ["E02"]}])])
     report = run_judge(evidence, 70, client)
-    assert report.verdict == "suspicious"
-    assert report.confidence == "low"
+    assert report.verdict == "phishing"
+    assert report.confidence == "medium"
     assert report.reasons[0].evidence_ids == ["E01"]
     assert "safety rule" in report.summary.lower()
 
 
-def test_no_downgrade_without_critical_failure() -> None:
-    client = ScriptedClient([answer("likely_legitimate", [{"text": "Fine.", "evidence_ids": ["E02"]}])])
-    assert run_judge(EVIDENCE, 10, client).verdict == "likely_legitimate"
+def test_no_override_without_critical_failure() -> None:
+    client = ScriptedClient([answer("legitimate", [{"text": "Fine.", "evidence_ids": ["E02"]}])])
+    assert run_judge(EVIDENCE, 10, client).verdict == "legitimate"
 
 
 def test_prompt_contains_pass_rows_and_escapes_tag_breakout() -> None:

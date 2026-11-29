@@ -21,6 +21,7 @@ from dataclasses import dataclass
 
 from app.visual.models import VisualSnapshot
 from app.visual.checker import OCRResult, compare_view
+from app.visual.ocr import read_screenshot
 from app.db import AnalysisRepository
 from app.detectors import DetectorContext, run_detectors
 from app.evidence import build_evidence, rule_score
@@ -29,6 +30,20 @@ from app.models import AnalysisStatus, EvidenceRow, Report
 from app.parsing import DEFAULT_LIMITS, ParseError, ParseLimits, parse_email
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class VisualCapture:
+    """What the Chrome extension captured of the message as Gmail displayed it. Optional.
+
+    Attributes:
+        snapshot: The page snapshot, bound to the raw email by its SHA-256.
+        screenshot: PNG or JPEG of the message body, or None. Read with OCR during
+            the job, then dropped with the job; never stored.
+    """
+
+    snapshot: VisualSnapshot
+    screenshot: bytes | None = None
 
 
 @dataclass(frozen=True)
@@ -57,6 +72,7 @@ def analyze_email(
     on_evidence: Callable[[list[EvidenceRow]], None] | None = None,
     visual_snapshot: VisualSnapshot | None = None,
     visual_ocr: OCRResult | None = None,
+    visual_screenshot: bytes | None = None,
 ) -> AnalysisResult:
     """Run the whole pipeline on one email.
 
@@ -69,6 +85,8 @@ def analyze_email(
         on_evidence: Called with the evidence table as soon as it exists.
         visual_snapshot: Optional client capture bound to raw bytes by SHA-256.
         visual_ocr: Optional local OCR result for that capture; never sent directly to the judge.
+        visual_screenshot: Optional screenshot for that capture. If no ``visual_ocr`` is
+            given, it is read with OCR during the "analyzing" step. Ignored without a snapshot.
 
     Returns:
         The evidence, rule score and final report.
@@ -80,7 +98,7 @@ def analyze_email(
         >>> from app.judge.mock import MockLLMClient
         >>> result = analyze_email(b"From: a@example.com\\r\\nSubject: Hi\\r\\n\\r\\nHello", MockLLMClient())
         >>> result.report.verdict
-        'likely_legitimate'
+        'legitimate'
     """
     notify = on_status or (lambda status: None)
 
@@ -95,6 +113,10 @@ def analyze_email(
     if visual_snapshot is not None:
         if hashlib.sha256(raw).hexdigest() != visual_snapshot.raw_sha256:
             raise AnalysisFailed("invalid_request")
+        if visual_ocr is None and visual_screenshot is not None:
+            # OCR runs here, inside the "analyzing" step, so the status shown to the
+            # user stays accurate while it works (it can take several seconds).
+            visual_ocr = read_screenshot(visual_screenshot)
         findings.extend(compare_view(email, visual_snapshot, visual_ocr))
     evidence = build_evidence(findings)
     score = rule_score(evidence)
@@ -119,9 +141,12 @@ def run_analysis_job(
     client: LLMClient,
     ctx: DetectorContext,
     limits: ParseLimits = DEFAULT_LIMITS,
+    visual: VisualCapture | None = None,
 ) -> None:
     """Background job for one upload: run the pipeline and store every step's outcome.
 
+    ``visual`` is the extension's optional capture of the message (already checked
+    by the API); its findings join the evidence table before the judge runs.
     Never raises: any failure ends as status "failed" with an error code.
     """
     start = time.perf_counter()
@@ -134,9 +159,14 @@ def run_analysis_job(
         step_start = now
         repo.set_status(analysis_id, status)
 
+    if visual is not None:
+        logger.info("analysis %s includes a visual capture (screenshot: %s)", analysis_id,
+                    "yes" if visual.screenshot is not None else "no")
     try:
         result = analyze_email(raw, client, ctx, limits, on_status=on_status,
-                               on_evidence=lambda rows: repo.save_evidence(analysis_id, rows))
+                               on_evidence=lambda rows: repo.save_evidence(analysis_id, rows),
+                               visual_snapshot=visual.snapshot if visual else None,
+                               visual_screenshot=visual.screenshot if visual else None)
         repo.save_report(analysis_id, result.report)
         logger.info("analysis %s done: verdict=%s rule_score=%d rows=%d total=%d ms", analysis_id,
                     result.report.verdict, result.rule_score, len(result.evidence),
