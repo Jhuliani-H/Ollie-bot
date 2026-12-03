@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollie settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Ollie settings</h1>
+    <p class="intro">Choose which Ollie server receives your scans. These settings stay on this computer.</p>
+
+    <form id="settings-form" novalidate>
+      <label for="server-url">Server address</label>
+      <input id="server-url" type="text" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:8000">
+      <p class="hint">
+        The server on this computer is <code>http://127.0.0.1:8000</code>. For a shared server, paste the
+        <code>https://…ts.net</code> address you were given.
+        <button type="button" id="use-local" class="link">Use this computer's server</button>
+      </p>
+
+      <label for="token">Access token</label>
+      <div class="row">
+        <input id="token" type="password" autocomplete="off" spellcheck="false">
+        <button type="button" id="toggle-token" aria-controls="token">Show</button>
+      </div>
+      <p class="hint">Only needed if the server asks for one. Leave it empty for the server on this computer, unless it was started with a token.</p>
+
+      <label class="check" for="send-screenshots">
+        <input id="send-screenshots" type="checkbox">
+        Include the visual check (a screenshot of the email) when the server is not on this computer
+      </label>
+      <p class="hint">Off by default: a shared server then receives only the email itself.</p>
+
+      <button type="submit" id="save" class="primary">Save and test</button>
+    </form>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

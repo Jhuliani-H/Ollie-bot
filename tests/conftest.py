@@ -4,14 +4,22 @@ Every test runs with LLM_PROVIDER=mock and OFFLINE_MODE=true, ignores .env,
 and uses its own temporary SQLite database.
 """
 
+import os
 from collections.abc import Iterator
 from pathlib import Path
 
-import pytest
-from fastapi.testclient import TestClient
+# Importing app.main builds the module-level app from your real .env and terminal.
+# A REMOTE_MODE=true there (for a shared session) would stop that import without its
+# token, so the test process switches remote mode off before importing. Real
+# environment variables override .env, and only this test process is affected.
+os.environ["REMOTE_MODE"] = "false"
+os.environ.pop("API_TOKEN", None)
 
-from app.config import Settings
-from app.main import create_app
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.config import Settings  # noqa: E402
+from app.main import create_app  # noqa: E402
 
 
 @pytest.fixture
@@ -23,6 +31,9 @@ def settings(tmp_path: Path) -> Settings:
         llm_model=None,
         offline_mode=True,
         database_url=f"sqlite:///{(tmp_path / 'test.db').as_posix()}",
+        # Explicit, so an API_TOKEN or REMOTE_MODE set in your terminal can't change the tests.
+        api_token=None,
+        remote_mode=False,
     )
 
 
