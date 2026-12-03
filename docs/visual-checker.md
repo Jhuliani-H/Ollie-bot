@@ -57,8 +57,11 @@ the manifest. No new broad Gmail host permission or automatic screenshot loop.
 
 ## How Scan uses it (extension)
 
-**Scan This Email** runs the visual check as part of every scan
-(`ollie-chrome-extensio/src/scan.js`):
+**Scan This Email** runs the visual check as part of every scan sent to the server
+on the same computer, and of scans to a shared server only when the screenshot switch
+in Ollie's settings is on (it is off by default, so a shared server receives the email
+only). The server and token come from the settings page (`settings.js`, `options.html`).
+The steps (`ollie-chrome-extensio/src/scan.js`):
 
 1. The side panel gets the selected message's Gmail ID (`data-legacy-message-id`)
    and downloads its exact raw bytes through the Gmail API.

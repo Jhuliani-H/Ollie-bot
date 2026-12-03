@@ -14,7 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LLMProvider = Literal["mock", "ollama", "openai", "anthropic"]
@@ -68,6 +68,30 @@ class Settings(BaseSettings):
     # attacker's domain can tell the attacker someone is looking at their email.
     offline_mode: bool = True
     dns_timeout_seconds: float = 3.0
+
+    # --- Remote access (sharing the server with a partner over Tailscale) ---
+    # When set, every /v1/analyses request must send "Authorization: Bearer <token>".
+    # Empty or unset = no check, for local use (the Chrome extension sends no token yet).
+    # Generate one with: python -c "import secrets; print(secrets.token_urlsafe(32))"
+    api_token: SecretStr | None = None
+    # True while the server is shared: requires a strong API_TOKEN, hides the API docs
+    # pages (/docs, /redoc, /openapi.json) and switches off the visual test page and
+    # visual routes. uvicorn itself stays on 127.0.0.1; Tailscale forwards to it.
+    remote_mode: bool = False
+    # Uploads are refused with 429 while this many analyses are queued or running,
+    # so nobody can pile up work for the local AI (each analysis takes a while).
+    max_pending_analyses: int = Field(default=3, ge=1)
+    # Analyses older than this many days are deleted, with their evidence and report,
+    # at startup and whenever an email is uploaded. 0 keeps them forever.
+    retention_days: int = Field(default=7, ge=0)
+
+    @field_validator("api_token", mode="before")
+    @classmethod
+    def _empty_token_means_none(cls, value: object) -> object:
+        # "API_TOKEN=" in .env would otherwise be a valid, empty token.
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
 
 @lru_cache

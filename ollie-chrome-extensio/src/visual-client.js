@@ -19,15 +19,18 @@ export async function captureEmailView({ tabId, bytes, sourceMessageId }) {
 
 /** Standalone visual check: POST /v1/visual-checks with the capture, without a verdict.
  * The Scan button instead sends the capture with the email to POST /v1/analyses (scan.js).
+ * token: the server's access token, when it was started with one. (A server in remote
+ * mode has no /v1/visual-checks route.)
  */
-export async function checkEmailView({ tabId, rawEmail, sourceMessageId, apiBase = 'http://127.0.0.1:8000' }) {
+export async function checkEmailView({ tabId, rawEmail, sourceMessageId, apiBase = 'http://127.0.0.1:8000', token = '' }) {
   const bytes = await rawEmail.arrayBuffer();
   const { snapshot, screenshot } = await captureEmailView({ tabId, bytes, sourceMessageId });
   const form = new FormData();
   form.append('file', new Blob([bytes], { type: 'message/rfc822' }), 'message.eml');
   form.append('snapshot', JSON.stringify(snapshot));
   form.append('screenshot', screenshot, 'message.png');
-  const response = await fetch(`${apiBase}/v1/visual-checks`, { method: 'POST', body: form });
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+  const response = await fetch(`${apiBase}/v1/visual-checks`, { method: 'POST', body: form, headers });
   if (!response.ok) throw new Error(`Visual check failed (${response.status}).`);
   return response.json();
 }

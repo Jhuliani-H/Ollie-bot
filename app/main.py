@@ -12,6 +12,14 @@ The visual checker's own routes (/v1/visual-checks, /visual-test) are in app/vis
 The upload endpoint only stores a "queued" row and hands the bytes to the
 JobRunner; the slow work (parse, OCR, detect, judge) runs in the background.
 
+Access control (see the README, "Sharing the server with a partner"):
+- API_TOKEN set: every /v1/analyses request needs "Authorization: Bearer <token>".
+- REMOTE_MODE=true: requires a strong API_TOKEN, hides /docs, /redoc and
+  /openapi.json, and switches off the visual routes. The server still listens
+  on 127.0.0.1 only; Tailscale ("tailscale serve") forwards the partner's requests.
+- Always: uploads get 429 while MAX_PENDING_ANALYSES analyses are unfinished, and
+  analyses older than RETENTION_DAYS are deleted.
+
 Run it (from the project folder, venv active):
     uvicorn app.main:app --reload
 then open http://localhost:8000
@@ -20,9 +28,12 @@ then open http://localhost:8000
 import hashlib
 import logging
 import re
+import secrets
+import threading
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -62,8 +73,11 @@ _VISUAL_ALLOWANCE = MAX_IMAGE_BYTES + _SNAPSHOT_MAX_CHARS
 # Routes whose request body may contain a visual capture besides the email.
 _VISUAL_PATHS = frozenset({"/v1/analyses", "/v1/visual-checks"})
 _ERROR_RESPONSES: dict[int | str, dict[str, Any]] = {
-    status: {"model": ErrorResponse} for status in (400, 404, 413, 415, 422, 500)
+    status: {"model": ErrorResponse} for status in (400, 401, 404, 413, 415, 422, 429, 500)
 }
+# secrets.token_urlsafe(32) gives 43 characters; anything shorter is too guessable
+# for a server reachable from another network.
+MIN_REMOTE_TOKEN_LENGTH = 32
 
 
 # --------------------------------------------------------------------------- #
@@ -156,17 +170,26 @@ async def security_headers(request: Request, call_next: Callable[[Request], Awai
 
 
 def require_api_token(request: Request) -> None:
-    """AUTHENTICATION PLACEHOLDER: every /v1/analyses route depends on this function.
+    """Check the bearer token on protected routes (all /v1/analyses and visual routes).
 
-    Local use needs no login. Before this server is reachable by anyone else,
-    check a token here, for example:
+    When API_TOKEN is set, the request must send ``Authorization: Bearer <token>``.
+    Without API_TOKEN (local use) nothing is checked.
 
-        token = request.headers.get("Authorization", "").removeprefix("Bearer ")
-        if not secrets.compare_digest(token, settings.api_token):
-            raise ApiError(401, "unauthorized")
+    Raises:
+        ApiError: 401 "unauthorized" for a missing, malformed or wrong token.
     """
-    # TODO(auth): verify an API token here before exposing the server beyond localhost.
-    return None
+    expected = request.app.state.settings.api_token
+    if expected is None:
+        return
+    scheme, _, given = request.headers.get("Authorization", "").partition(" ")
+    # compare_digest takes the same time however much of the token matches, so it
+    # can't be guessed one character at a time. Bytes, because it refuses non-ASCII str.
+    valid = scheme.lower() == "bearer" and secrets.compare_digest(
+        given.strip().encode("utf-8"), expected.get_secret_value().encode("utf-8"))
+    if not valid:
+        # Never log the header itself: a near-miss could be the real token with a typo.
+        logger.warning("rejected %s %s: missing or invalid API token", request.method, request.url.path)
+        raise ApiError(401, "unauthorized", headers={"WWW-Authenticate": "Bearer"})
 
 
 def get_repo(request: Request) -> AnalysisRepository:
@@ -250,8 +273,25 @@ def create_app(
         The configured app. The database and LLM client are created at startup.
     """
     settings = settings or get_settings()
+    if settings.remote_mode:
+        token = settings.api_token.get_secret_value() if settings.api_token else ""
+        if len(token) < MIN_REMOTE_TOKEN_LENGTH:
+            # Refuse to start rather than serve another network without real protection.
+            raise RuntimeError(
+                f"REMOTE_MODE=true needs an API_TOKEN of at least {MIN_REMOTE_TOKEN_LENGTH} characters. "
+                'Generate one with: python -c "import secrets; print(secrets.token_urlsafe(32))"')
     limits = ParseLimits(max_bytes=settings.max_upload_bytes)
     ctx = detector_context or DetectorContext.from_settings(settings)
+    # Counting unfinished analyses and creating a new one must not interleave between
+    # two simultaneous uploads, or both could slip under the cap.
+    admission = threading.Lock()
+
+    def delete_expired(repo: AnalysisRepository) -> None:
+        if settings.retention_days:
+            cutoff = datetime.now(UTC) - timedelta(days=settings.retention_days)
+            removed = repo.delete_older_than(cutoff)
+            if removed:
+                logger.info("deleted %d analysis(es) older than %d days", removed, settings.retention_days)
 
     # Starlette writes uploads bigger than 1 MB to a temporary file on disk.
     # Raising the threshold above our upload limit keeps every upload in memory,
@@ -268,6 +308,7 @@ def create_app(
         interrupted = repo.fail_unfinished("interrupted")
         if interrupted:
             logger.warning("%d unfinished analysis(es) from a previous run were marked failed", interrupted)
+        delete_expired(repo)
         try:
             client = llm_client or create_llm_client(settings)
         except LLMError as exc:
@@ -276,15 +317,25 @@ def create_app(
         app.state.job = partial(run_analysis_job, repo=repo, client=client, ctx=ctx, limits=limits)
         logger.info("ready: llm=%s/%s offline_mode=%s database=%s", client.provider, client.model,
                     settings.offline_mode, engine.dialect.name)  # dialect only: a URL may contain a password
+        logger.info("access: remote_mode=%s api_token=%s max_pending=%d retention_days=%d",
+                    settings.remote_mode, "set" if settings.api_token else "not set",
+                    settings.max_pending_analyses, settings.retention_days)  # never the token itself
         yield
         engine.dispose()
 
+    # In remote mode the partner only needs /v1/analyses: the interactive docs would
+    # map out the API for anyone who reaches it, so they are switched off entirely.
+    show_docs = not settings.remote_mode
     app = FastAPI(
         title="Phishing Email Analyzer",
         version="0.1.0",
         description="Upload a suspicious .eml; get a verdict backed by an evidence table.",
         lifespan=lifespan,
+        docs_url="/docs" if show_docs else None,
+        redoc_url="/redoc" if show_docs else None,
+        openapi_url="/openapi.json" if show_docs else None,
     )
+    app.state.settings = settings  # read by require_api_token
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_upload_bytes + _MULTIPART_OVERHEAD,
                        visual_max_bytes=settings.max_upload_bytes + _VISUAL_ALLOWANCE + _MULTIPART_OVERHEAD)
     app.middleware("http")(security_headers)
@@ -292,7 +343,7 @@ def create_app(
     # ---- error handlers: every error becomes {"error": {"code", "message"}} ----
     @app.exception_handler(ApiError)
     async def handle_api_error(request: Request, exc: ApiError) -> JSONResponse:
-        return JSONResponse({"error": exc.detail.model_dump()}, status_code=exc.status_code)
+        return JSONResponse({"error": exc.detail.model_dump()}, status_code=exc.status_code, headers=exc.headers)
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
@@ -312,7 +363,10 @@ def create_app(
         logger.error("unhandled %s on %s %s", type(exc).__name__, request.method, request.url.path)
         return JSONResponse({"error": error_detail("internal_error").model_dump()}, status_code=500)
 
-    app.include_router(visual_router(settings.max_upload_bytes), dependencies=[Depends(require_api_token)])
+    if not settings.remote_mode:
+        # The visual test page starts a Chromium browser per request: too heavy and too
+        # much attack surface to offer over the network, and the partner doesn't need it.
+        app.include_router(visual_router(settings.max_upload_bytes), dependencies=[Depends(require_api_token)])
 
     # ---- API routes ----
     @app.get("/v1/health", response_model=HealthResponse, tags=["system"])
@@ -351,8 +405,12 @@ def create_app(
         if not raw.strip():
             raise ApiError(400, "empty_file")
         visual = visual_capture_from_upload(raw, snapshot, screenshot)
+        delete_expired(repo)
         analysis_id = str(uuid.uuid4())
-        repo.create(analysis_id)
+        with admission:
+            if repo.count_unfinished() >= settings.max_pending_analyses:
+                raise ApiError(429, "too_busy", headers={"Retry-After": "60"})
+            repo.create(analysis_id)
         runner.submit(analysis_id, raw, visual=visual)
         logger.info("analysis %s queued (%d bytes)", analysis_id, len(raw))
         return AnalysisCreated(id=analysis_id, status="queued")
@@ -366,21 +424,23 @@ def create_app(
             raise ApiError(404, "not_found", "No analysis with this id exists.")
         return view
 
-    # ---- optional local test page ----
+    # ---- optional local test page (local mode only) ----
     # frontend/ is not in the shared repository, so a fresh clone has no such
     # folder. StaticFiles refuses to start on a missing folder, so mount it only
     # when it is really there; the API works the same either way.
-    if (frontend_dir / "index.html").is_file():
-        @app.get("/", include_in_schema=False)
-        def index() -> FileResponse:
-            return FileResponse(frontend_dir / "index.html")
+    # In remote mode "/" is not served at all: it would only lead to the hidden docs.
+    if not settings.remote_mode:
+        if (frontend_dir / "index.html").is_file():
+            @app.get("/", include_in_schema=False)
+            def index() -> FileResponse:
+                return FileResponse(frontend_dir / "index.html")
 
-        app.mount("/static", StaticFiles(directory=frontend_dir), name="static")
-    else:
-        @app.get("/", include_in_schema=False)
-        def index_without_frontend() -> RedirectResponse:
-            # A friendlier landing than a 404: the built-in page for trying the API.
-            return RedirectResponse("/docs")
+            app.mount("/static", StaticFiles(directory=frontend_dir), name="static")
+        else:
+            @app.get("/", include_in_schema=False)
+            def index_without_frontend() -> RedirectResponse:
+                # A friendlier landing than a 404: the built-in page for trying the API.
+                return RedirectResponse("/docs")
     return app
 
 
@@ -389,5 +449,6 @@ app = create_app()
 if __name__ == "__main__":
     import uvicorn
 
-    # 127.0.0.1 = reachable only from this PC. Don't use 0.0.0.0 until authentication exists.
+    # 127.0.0.1 = reachable only from this PC. To share it with a partner, keep this and
+    # let Tailscale forward to it (README, "Sharing the server with a partner").
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000)

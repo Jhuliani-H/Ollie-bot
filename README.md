@@ -101,8 +101,37 @@ Good to know:
 
 - There are 50 example emails in `examples/raw_datasets/` (30 phishing, 20 legitimate). Read [section 9](#9-rules-everyone-should-know) before opening them.
 - To get your own `.eml` file: in Gmail, open the message, then ⋮ → **Download message**. In Outlook (desktop) or Thunderbird, use **File → Save As**.
-- **Keep the server on your own computer.** There is no login yet, so never start it with `--host 0.0.0.0`.
-- The database file `phish_analyzer.db` keeps every report, including short excerpts of the analyzed emails. Delete it (with the server stopped) to start fresh.
+- **Keep the server on your own computer:** never start it with `--host 0.0.0.0`. To let someone else use it, see [Sharing the server with a partner](#sharing-the-server-with-a-partner) below.
+- The database file `phish_analyzer.db` keeps reports, including short excerpts of the analyzed emails, for **7 days**; older analyses are deleted automatically (`RETENTION_DAYS` in `.env`, `0` = keep forever). Delete the file (with the server stopped) to start fresh.
+- If several emails are still being analyzed, new uploads are refused with "too busy" (`429`) until one finishes (`MAX_PENDING_ANALYSES`, default 3).
+
+### Sharing the server with a partner
+
+The server never listens on your network directly. It stays on `127.0.0.1`, and **Tailscale** (a private encrypted network between your PC and your partner's device) forwards your partner's requests to it with `tailscale serve`. Nothing is opened on your router.
+
+Two settings for a shared session. Set them in the PowerShell window you start the shared server from. `API_TOKEN` may also live in `.env` (it is git-ignored), but keep `REMOTE_MODE` out of `.env`: it hides the API docs and the visual test page for your local work too, and the server then refuses to start whenever the token isn't set.
+
+| Setting | What it does |
+|---|---|
+| `API_TOKEN` | Every `/v1/analyses` request must send `Authorization: Bearer <token>`; others get `401`. Generate a token with `python -c "import secrets; print(secrets.token_urlsafe(32))"`. |
+| `REMOTE_MODE=true` | Refuses to start without a token of at least 32 characters, hides `/docs`, `/redoc` and `/openapi.json`, and switches off the visual test page and visual routes. Only `/v1/analyses` (and `/v1/health`) remain. |
+
+```powershell
+$env:API_TOKEN = "<the token>"
+$env:REMOTE_MODE = "true"
+uvicorn app.main:app --host 127.0.0.1 --port 8000      # no --reload while shared
+```
+
+Your partner then uploads with their own copy of the token, at the HTTPS address `tailscale serve` shows:
+
+```
+curl -H "Authorization: Bearer <the token>" -F "file=@mail.eml;type=message/rfc822" https://<your-pc>.<tailnet>.ts.net/v1/analyses
+curl -H "Authorization: Bearer <the token>" https://<your-pc>.<tailnet>.ts.net/v1/analyses/<id>
+```
+
+Share the token privately (not by email or in the repository), and change it if it ever leaks: stop the server, set a new `API_TOKEN`, start it again.
+
+Teammates can also scan from the Chrome extension: they enter your `https://…ts.net` address and the token in Ollie's settings ([section 3](#3-use-the-chrome-extension)). So can you, on your own PC, while the server runs with a token: keep the address `http://127.0.0.1:8000` and enter the token.
 
 ---
 
@@ -115,7 +144,33 @@ The extension needs the backend from [section 2](#2-run-the-backend) to be runni
 3. If the OAuth consent screen is in testing mode, add your Gmail account as a test user. Use the Gmail account that Chrome authorizes.
 4. Reload Gmail, open one message, open Ollie's side panel (the Ollie button in Chrome's toolbar), and click **Scan This Email**. Approve the Gmail access request the first time. If several messages of a thread are expanded, collapse the others first.
 
-Ollie asks Gmail only for **read-only** access (`gmail.readonly`). The extension talks only to Gmail and to your local backend at `http://127.0.0.1:8000`.
+Ollie asks Gmail only for **read-only** access (`gmail.readonly`). The extension talks only to Gmail and to the Ollie server chosen in its settings (by default your local backend at `http://127.0.0.1:8000`).
+
+### Ollie's settings: which server to use
+
+Right-click the Ollie icon in Chrome's toolbar → **Options** (or `chrome://extensions` → Ollie → **Details** → **Extension options**). The settings stay on that computer (Chrome's local extension storage); they are never synced or written into the code.
+
+| Setting | What to enter |
+|---|---|
+| **Server address** | `http://127.0.0.1:8000` for the server on your own PC (the default). For a teammate's shared server, the `https://….ts.net` address they gave you. Only these two kinds of address are accepted. |
+| **Access token** | Only if the server was started with `API_TOKEN`. Leave it empty otherwise. |
+| **Include the visual check … when the server is not on this computer** | Off by default: a shared server then receives only the email, not a screenshot of how Gmail shows it. Your own server always gets the visual check. |
+
+Click **Save and test**. For a shared address, Chrome asks once for permission to reach **exactly that address**; the extension has no access to any other `ts.net` site, and switching to another shared server removes the old permission. The page then checks that the server answers and accepts the token.
+
+**To use a teammate's shared server**, you also need: Tailscale connected on your PC with their machine shared to you (see [Sharing the server with a partner](#sharing-the-server-with-a-partner)), and your Gmail account added as a test user (below).
+
+### Adding teammates as test users (Google Cloud)
+
+The extension's Gmail sign-in is registered in a Google Cloud project whose consent screen is in **testing** mode, so only listed Gmail accounts can sign in. The project owner adds each teammate once:
+
+1. Sign in at https://console.cloud.google.com with the account that owns the project, and select the project whose OAuth client ID is the `client_id` in `ollie-chrome-extensio/manifest.json` (it is listed under **APIs & Services → Credentials**).
+2. Open **Google Auth Platform → Audience**. (In older consoles: **APIs & Services → OAuth consent screen**.)
+3. Check that **Publishing status** is **Testing** and the user type is **External**.
+4. Under **Test users**, click **+ Add users**, enter the teammate's Gmail address (several at once are fine, up to 100 in total), and click **Save**.
+5. Check that the Gmail API is on: **APIs & Services → Enabled APIs & services** lists **Gmail API**.
+
+On their first scan, Google shows "Google hasn't verified this app": that is expected in testing mode; they click **Continue** and allow read-only Gmail access. In testing mode Google may ask them to sign in again after about 7 days. Publishing the app instead would require Google's security review for Gmail access.
 
 **Rebuilding the side panel** after changing its source (`src/`): inside `ollie-chrome-extensio`, run `npm ci`; on the first build, copy `dist/assets/OllieWink.png` and `dist/assets/ollie_background.jpg` into that folder; then run `npm run build`. Keep copies of those two images outside `dist`, because each build empties `dist`. Afterwards reload the extension in `chrome://extensions` and reload Gmail.
 
@@ -341,6 +396,8 @@ The visual checker also has `POST /v1/visual-checks` (the same capture checked o
 
 **Status** moves through `queued → parsing → analyzing → judging → done`, or becomes `failed` at any point. You can show the current status as progress.
 
+**Access:** when the server runs with `API_TOKEN`, `POST` and `GET /v1/analyses` need an `Authorization: Bearer <token>` header and answer `401 unauthorized` without it (`/v1/health` never needs it). The extension sends the token saved in its settings. Uploads can also get `429 too_busy` (with a `Retry-After` header) while too many analyses are unfinished.
+
 **Errors** always look like this. The `message` is written for people, so you can show it as it is:
 
 ```json
@@ -397,7 +454,7 @@ Possible values: `verdict` is `phishing` or `legitimate`, never anything else; r
 **Two things to get right:**
 
 1. **Show all text from the server as plain text, never as HTML.** Evidence excerpts are copied from the attacker's email and could contain code. In plain JavaScript, use `textContent`, never `innerHTML`. In React, normal `{value}` is safe; never use `dangerouslySetInnerHTML`.
-2. **Where the requests come from.** The extension can call the API because `manifest.json` grants it `http://127.0.0.1:8000/*`; Chrome doesn't apply cross-origin (CORS) blocking to extensions with that permission. A normal web page served from another address would be blocked, because the API doesn't enable CORS. Keep API calls in the extension, and keep that permission.
+2. **Where the requests come from.** All API calls run in extension pages: the side panel (`src/scan.js`) and the settings page (`options.js`), never in the content scripts inside Gmail. Chrome doesn't apply cross-origin (CORS) blocking to extension pages for addresses the extension has permission for: `http://127.0.0.1:8000/*` is in the manifest, and a shared `https://….ts.net` address is granted on the settings page (an optional permission, `https://*.ts.net/*`, requested for one exact address at a time). The API doesn't enable CORS, so a call from a content script or a normal web page would be blocked. Keep API calls in extension pages.
 
 ---
 
@@ -421,7 +478,7 @@ Possible values: `verdict` is `phishing` or `legitimate`, never anything else; r
 - **Never download or open anything found in an email**, such as links or images. Ollie only looks at the text (the visual checker blocks remote images too).
 - **Never log email content**: no bodies, addresses or excerpts. Log only analysis ids, counts and timings.
 - **Never paste real invisible or look-alike characters into the code.** They can't be seen in reviews and break things in confusing ways. Type an escape instead, for example `\N{ZERO WIDTH SPACE}` in Python.
-- **Keep the server on your own computer.** There is no login yet. The place where the login check will go is marked `require_api_token` in `app/main.py`.
+- **Keep the server on `127.0.0.1`.** To share it, use remote mode with Tailscale ([section 2](#sharing-the-server-with-a-partner)), never `--host 0.0.0.0`. The token check is `require_api_token` in `app/main.py`.
 - **The extension's `.css` and `.html` files are Carrie's**: read her [note below](#from-carrie) before changing anything there.
 - Follow the existing style: every module and public function has a docstring, type hints everywhere, and comments that explain *why*.
 - Every change comes with tests, and all tests must pass with the mock judge, offline.
@@ -448,10 +505,11 @@ Then open a **Pull Request** on GitHub so a teammate can review your change befo
 
 ## 11. Known limits
 
-- **No login yet.** Anyone who can reach the server can use it, which is why it only listens on your own computer.
+- **One shared token, no user accounts.** Everyone with the token can upload and read any analysis by its id (ids are random and unguessable). Without `API_TOKEN` there is no check at all, which is why the server only listens on your own computer.
 - **CORS is not enabled**, so only the extension (not a normal web page) can call the API from a browser (see [section 8](#8-for-extension-developers)).
 - **The extension's visual capture covers only the part of the message visible on screen**; it doesn't scroll, so long emails are checked partially (the `visual_capture` row says so). The `/visual-test` page captures whole emails up to 15,000 pixels tall.
 - **The capture needs the Ollie button.** Chrome allows the screenshot only after you click Ollie's toolbar button on the Gmail tab. If you opened the side panel another way, or switched tabs during the scan, the email is scanned without the visual check (the browser console says why).
+- **Scans sent to a shared server have no visual check by default** (email only), unless the screenshot switch in Ollie's settings is on.
 - **OCR reads English only**, and can misread words, especially small or low-contrast text. Visual differences are reported as low-severity warnings, never as proof of phishing.
 - **Gmail's page structure can change.** The extension finds the open message with Gmail's internal names (`.a3s`, `data-legacy-message-id`); if Gmail changes them, the capture needs updating.
 - **Domain endings** like `.co.uk` are recognized from a small built-in list, not the full official list, so rare endings may be handled less precisely.
@@ -478,6 +536,12 @@ Then open a **Pull Request** on GitHub so a teammate can review your change befo
 | `Ollama does not have model 'qwen3:8b'` | Run `ollama pull qwen3:8b`. |
 | `LLM_MODEL must be set when LLM_PROVIDER=openai` | Put a model name in `LLM_MODEL` in your `.env`. |
 | An analysis failed with `interrupted` | The server restarted during the analysis. Scan or upload the email again. |
+| `401` "A valid API token is required" | The server was started with `API_TOKEN`: send `Authorization: Bearer <token>`. In the extension, enter the token in Ollie's settings and click **Save and test**. |
+| Extension: "Ollie isn't allowed to reach …" | Open Ollie's settings and click **Save and test**, then allow the permission Chrome asks for. |
+| Extension: "Tailscale reached the shared computer, but the Ollie server isn't running there right now" | The shared PC is on, but its server isn't started. Ask your teammate to start it. |
+| A `…ts.net` address works with `curl` but not in Chrome | Chrome's **Secure DNS** with a custom provider bypasses Tailscale's name lookup. In `chrome://settings/security`, set "Use secure DNS" to "With your current service provider" (or turn it off). |
+| `429` "Several emails are already being analyzed" | Wait for the running analyses to finish (the answer says to retry after 60 seconds). |
+| Server won't start: "REMOTE_MODE=true needs an API_TOKEN of at least 32 characters" | Generate a token (see [Sharing the server with a partner](#sharing-the-server-with-a-partner)) and set `API_TOKEN` in the same window. |
 | Antivirus warns about files in `examples/` | Expected: see [section 9](#9-rules-everyone-should-know). Let it quarantine them. |
 
 ---

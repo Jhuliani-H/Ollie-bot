@@ -71,6 +71,10 @@ Why it exists: it is the job record. The API creates it with status `queued` bef
 
 At startup, any analysis that is not `done` or `failed` is marked `failed` with error `interrupted`. Its raw email existed only in memory, so it can never finish.
 
+**Retention:** analyses whose `created_at` is older than `RETENTION_DAYS` (default 7; `0` keeps them forever) are deleted at startup and whenever an email is uploaded (`AnalysisRepository.delete_older_than`). Their evidence rows and report go with them through `ON DELETE CASCADE`.
+
+**Job cap:** while `MAX_PENDING_ANALYSES` analyses (default 3) are not yet `done` or `failed` (`AnalysisRepository.count_unfinished`), new uploads are refused with `429` and nothing is stored.
+
 ### `evidence_rows`: the evidence table, one row per finding
 
 Why it exists: the evidence is the core output. The frontend shows it, and the report's reasons point into it by `evidence_id`. It is saved **before** the judge runs, so if the LLM is unreachable you still get the evidence (status `failed`, error `llm_unavailable`).
@@ -117,6 +121,7 @@ Why it exists: it holds the verdict shown to the user, after the guardrails have
 ## SQLite settings and moving to PostgreSQL
 
 - `PRAGMA journal_mode=WAL`: the polling GET requests can read while a job is writing.
+- `PRAGMA secure_delete=ON`: deleted rows (retention) are overwritten with zeros instead of only being marked as free space, so old email excerpts can't be read back from the file. With WAL, older copies of a page can stay in the `-wal` file until SQLite writes it back into the database (automatically every 1,000 pages, and when the server stops).
 - `check_same_thread=False`: background jobs use worker threads.
 - To move to PostgreSQL, set `DATABASE_URL=postgresql+psycopg://user:password@host/dbname` and install `psycopg`. Then replace `init_db`'s `create_all` with Alembic migrations. No repository code changes.
-- Not built yet: a retention job. Analyses are kept forever; production should delete old rows (the cascade removes their evidence and reports).
+- Retention runs inside the server (at startup and on each upload), so nothing is deleted while the server is stopped. A production deployment would run it on a schedule instead.

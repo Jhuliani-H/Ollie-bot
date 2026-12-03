@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import JSON, DateTime, Engine, Float, ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy import create_engine, event, select, update
+from sqlalchemy import create_engine, delete, event, func, select, update
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, selectinload, sessionmaker
 
 from app.errors import error_detail
@@ -105,6 +105,9 @@ def _configure_sqlite(dbapi_connection: Any, _record: Any) -> None:
     cursor = dbapi_connection.cursor()
     cursor.execute("PRAGMA foreign_keys=ON")  # SQLite ignores foreign keys unless asked
     cursor.execute("PRAGMA journal_mode=WAL")  # readers (polling GETs) don't block the writing job
+    # Deleted analyses (retention) are overwritten with zeros instead of only being
+    # marked as free space, so old email excerpts can't be recovered from the file.
+    cursor.execute("PRAGMA secure_delete=ON")
     cursor.close()
 
 
@@ -210,6 +213,27 @@ class AnalysisRepository:
             result = session.execute(
                 update(AnalysisRecord).where(AnalysisRecord.status.not_in(FINAL_STATUSES))
                 .values(status="failed", finished_at=_now(), error=error_code))
+            return result.rowcount or 0
+
+    def count_unfinished(self) -> int:
+        """How many analyses are queued or still running (used to cap the job queue)."""
+        with self._sessions() as session:
+            return session.scalar(select(func.count()).select_from(AnalysisRecord)
+                                  .where(AnalysisRecord.status.not_in(FINAL_STATUSES))) or 0
+
+    def delete_older_than(self, cutoff: datetime) -> int:
+        """Delete analyses created before ``cutoff``, with their evidence and report.
+
+        The evidence and report rows go too, through the tables' ON DELETE CASCADE.
+
+        Args:
+            cutoff: A timezone-aware UTC time.
+
+        Returns:
+            How many analyses were deleted.
+        """
+        with self._sessions.begin() as session:
+            result = session.execute(delete(AnalysisRecord).where(AnalysisRecord.created_at < cutoff))
             return result.rowcount or 0
 
     def get(self, analysis_id: str) -> AnalysisView | None:

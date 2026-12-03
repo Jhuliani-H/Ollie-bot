@@ -20,6 +20,7 @@ ERROR_MESSAGES: dict[str, str] = {
     "not_found": "Nothing exists at this address.",
     "method_not_allowed": "This HTTP method is not allowed here.",
     "unauthorized": "A valid API token is required.",
+    "too_busy": "Several emails are already being analyzed. Please try again in a minute.",
     # Why an analysis ended with status "failed"
     "not_an_email": "The file does not look like an email.",
     "too_complex": "The email's structure is nested too deeply to analyze safely.",
@@ -43,11 +44,16 @@ def error_detail(code: str, message: str | None = None) -> ErrorDetail:
 class ApiError(Exception):
     """Raise inside a route to return a JSON error with the given HTTP status.
 
+    ``headers`` are extra HTTP response headers, for example ``WWW-Authenticate``
+    on a 401 or ``Retry-After`` on a 429.
+
     Example:
         raise ApiError(404, "not_found", "No analysis with this id exists.")
     """
 
-    def __init__(self, status_code: int, code: str, message: str | None = None) -> None:
+    def __init__(self, status_code: int, code: str, message: str | None = None,
+                 headers: dict[str, str] | None = None) -> None:
         self.status_code = status_code
         self.detail = error_detail(code, message)
+        self.headers = headers
         super().__init__(self.detail.message)
